@@ -140,6 +140,21 @@ nav.navigation-principale {
     text-align: center;
 }
 
+/* ALIGNEMENT DU BOUTON ACCUEIL AVEC LES RUBRIQUES */
+
+nav.navigation-principale {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+nav.navigation-principale > .bouton-accueil {
+    align-self: center;
+    margin: 0;
+    position: relative;
+    top: 0;
+}
+
 /* Chaque rubrique */
 
 .menu-deroulant {
@@ -235,7 +250,6 @@ article > header {
     margin-bottom: 50px;
 }
 
-
 /* BOUTON RETOUR À L'ACCUEIL */
 
 .bouton-accueil,
@@ -253,6 +267,10 @@ article > header {
 
     border-radius: 50%;
     text-decoration: none;
+
+    margin: 0;
+    padding: 0;
+    vertical-align: middle;
 
     transition: all 0.3s ease;
 }
