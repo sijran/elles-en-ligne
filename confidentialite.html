@@ -1,0 +1,860 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Politique de confidentialité du site Elles en Ligne : données personnelles, cookies, services externes et droits des visiteurs.">
+
+    <title>Politique de confidentialité - Elles en Ligne</title>
+
+    <!-- Feuille de style commune au site -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Fonctionnement des menus déroulants -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const menus = document.querySelectorAll(".menu-deroulant");
+
+            menus.forEach(function (menu) {
+
+                menu.addEventListener("mouseenter", function () {
+                    menus.forEach(function (autreMenu) {
+                        autreMenu.open = (autreMenu === menu);
+                    });
+                });
+
+                menu.addEventListener("mouseleave", function () {
+                    menu.open = false;
+                });
+
+                menu.addEventListener("toggle", function () {
+                    if (menu.open) {
+                        menus.forEach(function (autreMenu) {
+                            if (autreMenu !== menu) {
+                                autreMenu.open = false;
+                            }
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</head>
+
+<body>
+
+    <!-- EN-TÊTE DU SITE -->
+    <header class="entete-site">
+
+        <div class="presentation-site">
+            <h1>Elles en Ligne</h1>
+            <p>
+                S'informer, se protéger et trouver de l'aide
+                face aux cyberviolences.
+            </p>
+        </div>
+
+        <!-- MENU PRINCIPAL -->
+        <nav class="navigation-principale"
+             aria-label="Navigation principale">
+
+            <!-- Bouton Accueil -->
+            <a href="index.html"
+               class="bouton-accueil"
+               aria-label="Retour à l'accueil"
+               title="Accueil">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="23"
+                     height="23"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="m3 10 9-7 9 7"/>
+                    <path d="M5 9v12h14V9"/>
+                    <path d="M9 21v-7h6v7"/>
+                </svg>
+            </a>
+
+            <details class="menu-deroulant">
+                <summary>Trouver de l'aide</summary>
+                <ul>
+                    <li>
+                        <a href="associations.html">
+                            Associations
+                        </a>
+                    </li>
+                    <li>
+                        <a href="ressources.html">
+                            Ressources
+                        </a>
+                    </li>
+                </ul>
+            </details>
+
+            <details class="menu-deroulant">
+                <summary>Comprendre ses droits</summary>
+                <ul>
+                    <li>
+                        <a href="droits.html">
+                            Comprendre ses droits
+                        </a>
+                    </li>
+                    <li>
+                        <a href="chronologie.html">
+                            Chronologie
+                        </a>
+                    </li>
+                </ul>
+            </details>
+
+            <details class="menu-deroulant">
+                <summary>Se protéger et prévenir</summary>
+                <ul>
+                    <li>
+                        <a href="prevention.html">
+                            Prévention
+                        </a>
+                    </li>
+                    <li>
+                        <a href="protegersescomptes.html">
+                            Protéger ses comptes
+                        </a>
+                    </li>
+                </ul>
+            </details>
+
+            <details class="menu-deroulant">
+                <summary>Faire face aux violences</summary>
+                <ul>
+                    <li>
+                        <a href="victimedeviolence.html">
+                            Victime de violences
+                        </a>
+                    </li>
+                    <li>
+                        <a href="demarchespoursignaler.html">
+                            Signaler les violences
+                        </a>
+                    </li>
+                    <li>
+                        <a href="violenceenligne.html">
+                            Violences en ligne
+                        </a>
+                    </li>
+                </ul>
+            </details>
+
+        </nav>
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="pages-contenu">
+
+        <article>
+
+            <!-- INTRODUCTION -->
+            <header class="introduction-page">
+
+                <h2>Politique de confidentialité</h2>
+
+                <p>
+                    La protection des données personnelles
+                    est importante pour Elles en Ligne.
+                    Cette page explique quelles informations
+                    peuvent être traitées lors de la consultation
+                    du site et comment les visiteurs
+                    peuvent exercer leurs droits.
+                </p>
+
+                <p>
+                    Dernière mise à jour :
+                    <time datetime="2026-11-29">
+                        29 novembre 2026
+                    </time>.
+                </p>
+
+            </header>
+
+            <!-- SOMMAIRE -->
+            <nav aria-label="Sommaire de la politique de confidentialité">
+
+                <h2>Sur cette page</h2>
+
+                <ol>
+                    <li>
+                        <a href="#responsables">
+                            Responsables du site
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#collecte">
+                            Données personnelles
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#utilisation">
+                            Utilisation des données
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#conservation">
+                            Durée de conservation
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#services">
+                            Services externes
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#traceurs">
+                            Cookies et traceurs
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#securite">
+                            Protection des informations
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#droits">
+                            Droits des visiteurs
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#contact">
+                            Contact
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#mise-a-jour">
+                            Mise à jour de cette politique
+                        </a>
+                    </li>
+                </ol>
+
+            </nav>
+
+            <!-- 1. RESPONSABLES -->
+            <section id="responsables">
+
+                <h2>1. Responsables du site</h2>
+
+                <p>
+                    Elles en Ligne est un projet universitaire
+                    non commercial, réalisé dans le cadre
+                    d'un enseignement à l'Université
+                    Paris 1 Panthéon-Sorbonne.
+                </p>
+
+                <p>
+                    Le site est édité par :
+                </p>
+
+                <ul>
+                    <li>
+                        <strong>Narjis Nouri</strong>
+                    </li>
+                    <li>
+                        <strong>Ann Jessica Dunston</strong>
+                    </li>
+                </ul>
+
+                <p>
+                    Les éditrices assurent la gestion
+                    des éventuels messages reçus
+                    par les adresses électroniques
+                    de contact du projet.
+                </p>
+
+                <p>
+                    Pour plus d'informations concernant
+                    l'édition et l'hébergement du site,
+                    consultez les
+                    <a href="mentions-legales.html">
+                        mentions légales
+                    </a>.
+                </p>
+
+            </section>
+
+            <!-- 2. DONNÉES PERSONNELLES -->
+            <section id="collecte">
+
+                <h2>2. Quelles données personnelles peuvent être traitées ?</h2>
+
+                <p>
+                    Elles en Ligne est un site documentaire
+                    gratuit. Il ne propose pas de création
+                    de compte utilisateur,
+                    d'espace personnel ou de paiement.
+                </p>
+
+                <h3>Lors d'un contact par e-mail</h3>
+
+                <p>
+                    Si un visiteur contacte les éditrices,
+                    les informations suivantes peuvent
+                    être reçues :
+                </p>
+
+                <ul>
+                    <li>
+                        son adresse électronique ;
+                    </li>
+                    <li>
+                        son nom, s'il est indiqué
+                        dans le message ;
+                    </li>
+                    <li>
+                        le contenu de sa demande ;
+                    </li>
+                    <li>
+                        les documents éventuellement joints
+                        au message.
+                    </li>
+                </ul>
+
+                <p>
+                    Ces informations sont transmises
+                    volontairement par la personne
+                    qui prend contact.
+                </p>
+
+                <h3>Lors de la consultation du site</h3>
+
+                <p>
+                    Certaines données techniques,
+                    comme l'adresse IP,
+                    peuvent être traitées
+                    par les prestataires externes
+                    nécessaires au fonctionnement
+                    du site et de ses contenus intégrés.
+                </p>
+
+                <p>
+                    Ces traitements sont décrits
+                    dans la rubrique consacrée
+                    aux services externes.
+                </p>
+
+            </section>
+
+            <!-- 3. UTILISATION -->
+            <section id="utilisation">
+
+                <h2>3. Pourquoi les données sont-elles utilisées ?</h2>
+
+                <p>
+                    Les informations reçues par e-mail
+                    sont utilisées uniquement
+                    pour les finalités suivantes :
+                </p>
+
+                <ul>
+                    <li>
+                        prendre connaissance
+                        des demandes des visiteurs ;
+                    </li>
+                    <li>
+                        répondre aux questions
+                        concernant le site ;
+                    </li>
+                    <li>
+                        corriger ou actualiser
+                        des informations publiées ;
+                    </li>
+                    <li>
+                        assurer le suivi d'un échange,
+                        lorsque cela est nécessaire.
+                    </li>
+                </ul>
+
+                <p>
+                    Le traitement des messages repose
+                    sur l'intérêt légitime des éditrices
+                    à répondre aux demandes
+                    adressées volontairement au site.
+                </p>
+
+                <p>
+                    Les informations reçues
+                    ne sont pas utilisées
+                    par les éditrices
+                    à des fins de prospection commerciale
+                    ou de publicité.
+                </p>
+
+                <p>
+                    Elles ne sont pas vendues
+                    à des tiers.
+                </p>
+
+            </section>
+
+            <!-- 4. CONSERVATION -->
+            <section id="conservation">
+
+                <h2>4. Durée de conservation des données</h2>
+
+                <p>
+                    Les messages reçus par courrier
+                    électronique sont conservés
+                    pendant la durée nécessaire
+                    au traitement de la demande
+                    et à son éventuel suivi.
+                </p>
+
+                <p>
+                    Une fois ce suivi terminé,
+                    les messages sont destinés
+                    à être supprimés au plus tard
+                    six mois après le dernier échange,
+                    sauf nécessité particulière
+                    de conservation justifiée
+                    par une obligation légale
+                    ou un litige.
+                </p>
+
+                <p>
+                    Cette durée concerne les messages
+                    gérés par les éditrices.
+                    Les données techniques traitées
+                    par les prestataires externes
+                    suivent leurs propres règles
+                    de conservation.
+                </p>
+
+            </section>
+
+            <!-- 5. SERVICES EXTERNES -->
+            <section id="services">
+
+                <h2>5. Services externes utilisés</h2>
+
+                <p>
+                    Le fonctionnement d'Elles en Ligne
+                    repose sur plusieurs services
+                    fournis par des organismes tiers.
+                </p>
+
+                <h3>GitHub Pages</h3>
+
+                <p>
+                    Le site est hébergé
+                    par GitHub Pages,
+                    un service de GitHub, Inc.
+                </p>
+
+                <p>
+                    Selon la documentation de GitHub,
+                    les adresses IP des visiteurs
+                    des sites GitHub Pages
+                    sont enregistrées
+                    à des fins de sécurité.
+                </p>
+
+                <p>
+                    Pour en savoir plus :
+                    <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">
+                        Déclaration de confidentialité
+                        de GitHub
+                    </a>.
+                </p>
+
+                <h3>uMap et OpenStreetMap</h3>
+
+                <p>
+                    Elles en Ligne utilise une carte
+                    interactive créée avec uMap
+                    pour présenter des associations
+                    et des structures d'accompagnement
+                    en Île-de-France.
+                </p>
+
+                <p>
+                    Lorsque la carte est chargée,
+                    le navigateur du visiteur
+                    peut se connecter aux serveurs
+                    du service cartographique
+                    et aux fournisseurs
+                    de fonds de carte.
+                </p>
+
+                <p>
+                    Ces connexions peuvent entraîner
+                    la transmission de données techniques,
+                    notamment l'adresse IP.
+                </p>
+
+                <p>
+                    Pour en savoir plus :
+                    <a href="https://umap.openstreetmap.fr/">
+                        uMap
+                    </a>
+                    et
+                    <a href="https://osmfoundation.org/wiki/Privacy_Policy">
+                        politique de confidentialité
+                        de la fondation OpenStreetMap
+                    </a>.
+                </p>
+
+                <h3>YouTube</h3>
+
+                <p>
+                    Certaines pages du site
+                    intègrent des vidéos
+                    hébergées par YouTube,
+                    un service de Google.
+                </p>
+
+                <p>
+                    L'intégration utilise
+                    le domaine youtube-nocookie.com,
+                    qui correspond au mode
+                    de confidentialité renforcée
+                    proposé par YouTube.
+                </p>
+
+                <p>
+                    Ce mode ne garantit toutefois pas
+                    l'absence de tout traitement
+                    de données personnelles.
+                </p>
+
+                <p>
+                    Pour en savoir plus :
+                    <a href="https://policies.google.com/privacy?hl=fr">
+                        politique de confidentialité
+                        de Google
+                    </a>.
+                </p>
+
+                <h3>Transferts de données</h3>
+
+                <p>
+                    Certains prestataires externes,
+                    notamment GitHub et Google,
+                    peuvent traiter des données
+                    en dehors de l'Espace
+                    économique européen.
+                </p>
+
+                <p>
+                    Les informations relatives
+                    à ces traitements et aux garanties
+                    applicables sont précisées
+                    dans les politiques
+                    de confidentialité
+                    des prestataires concernés.
+                </p>
+
+            </section>
+
+            <!-- 6. COOKIES -->
+            <section id="traceurs">
+
+                <h2>6. Cookies et autres traceurs</h2>
+
+                <p>
+                    Les éditrices n'ont pas intégré
+                    volontairement de cookies publicitaires
+                    ni d'outil de mesure d'audience
+                    dans le cadre du projet.
+                </p>
+
+                <p>
+                    Certains services externes,
+                    notamment les vidéos intégrées
+                    et les cartes interactives,
+                    peuvent cependant utiliser
+                    des traceurs ou accéder
+                    à certaines informations techniques.
+                </p>
+
+                <p>
+                    Le fonctionnement de ces services
+                    dépend de leur configuration
+                    et des technologies utilisées.
+                </p>
+
+                <p>
+                    Lorsque des traceurs nécessitent
+                    légalement un consentement préalable,
+                    celui-ci doit être recueilli
+                    avant leur activation.
+                </p>
+
+                <p>
+                    Les visiteurs peuvent également
+                    consulter les paramètres
+                    de leur navigateur
+                    pour gérer certains cookies
+                    et traceurs.
+                </p>
+
+                <p>
+                    Les recommandations applicables
+                    sont présentées sur le site de la
+                    <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi">
+                        CNIL
+                    </a>.
+                </p>
+
+            </section>
+
+            <!-- 7. SÉCURITÉ -->
+            <section id="securite">
+
+                <h2>7. Protection des informations</h2>
+
+                <p>
+                    Les éditrices s'efforcent
+                    de limiter les données personnelles
+                    reçues et conservées
+                    aux informations nécessaires
+                    au fonctionnement du projet
+                    et au traitement des demandes.
+                </p>
+
+                <p>
+                    Elles en Ligne n'est pas
+                    un service d'assistance spécialisé
+                    et ne propose pas
+                    de prise en charge individuelle
+                    des situations de violence.
+                </p>
+
+                <p>
+                    Les visiteurs sont invités
+                    à ne pas transmettre
+                    par courrier électronique
+                    de mots de passe,
+                    de documents d'identité,
+                    de photographies intimes
+                    ou d'autres informations
+                    particulièrement sensibles.
+                </p>
+
+                <p>
+                    En cas de besoin d'accompagnement,
+                    les visiteurs peuvent consulter
+                    notre
+                    <a href="associations.html">
+                        répertoire d'associations
+                    </a>.
+                </p>
+
+                <p>
+                    En cas de danger immédiat,
+                    contactez le
+                    <a href="tel:17">17</a>
+                    ou le
+                    <a href="tel:112">112</a>.
+                </p>
+
+            </section>
+
+            <!-- 8. DROITS DES VISITEURS -->
+            <section id="droits">
+
+                <h2>8. Quels sont les droits des visiteurs ?</h2>
+
+                <p>
+                    Conformément à la réglementation
+                    applicable à la protection
+                    des données personnelles,
+                    les personnes concernées
+                    peuvent bénéficier,
+                    selon leur situation,
+                    des droits suivants :
+                </p>
+
+                <ul>
+                    <li>
+                        <strong>Droit d'accès :</strong>
+                        demander quelles données personnelles
+                        sont traitées à leur sujet.
+                    </li>
+                    <li>
+                        <strong>Droit de rectification :</strong>
+                        demander la correction
+                        d'informations inexactes.
+                    </li>
+                    <li>
+                        <strong>Droit à l'effacement :</strong>
+                        demander la suppression
+                        de données dans les conditions
+                        prévues par la réglementation.
+                    </li>
+                    <li>
+                        <strong>Droit d'opposition :</strong>
+                        s'opposer à certains traitements
+                        de leurs données.
+                    </li>
+                    <li>
+                        <strong>Droit à la limitation :</strong>
+                        demander la restriction
+                        d'un traitement
+                        dans certains cas.
+                    </li>
+                </ul>
+
+                <p>
+                    Pour exercer leurs droits
+                    concernant les messages
+                    reçus par les éditrices,
+                    les visiteurs peuvent
+                    les contacter par e-mail.
+                </p>
+
+                <p>
+                    Une réponse sera apportée
+                    dans les délais prévus
+                    par la réglementation applicable.
+                </p>
+
+                <h3>Réclamation auprès de la CNIL</h3>
+
+                <p>
+                    Si une personne estime
+                    que ses droits relatifs
+                    à ses données personnelles
+                    ne sont pas respectés,
+                    elle peut introduire
+                    une réclamation auprès
+                    de la Commission nationale
+                    de l'informatique
+                    et des libertés (CNIL).
+                </p>
+
+                <p>
+                    Site officiel :
+                    <a href="https://www.cnil.fr/fr/adresser-une-plainte">
+                        Déposer une plainte auprès de la CNIL
+                    </a>.
+                </p>
+
+            </section>
+
+            <!-- 9. CONTACT -->
+            <section id="contact">
+
+                <h2>9. Nous contacter</h2>
+
+                <p>
+                    Pour toute question
+                    concernant cette politique
+                    ou l'utilisation
+                    de vos données personnelles,
+                    vous pouvez contacter
+                    les éditrices du site.
+                </p>
+
+                <dl>
+                    <dt>Narjis Nouri</dt>
+                    <dd>
+                        <a href="mailto:Narjis.Nouri@etu.univ-paris1.fr">
+                            Narjis.Nouri@etu.univ-paris1.fr
+                        </a>
+                    </dd>
+
+                    <dt>Ann Jessica Dunston</dt>
+                    <dd>
+                        <a href="mailto:Ann-Jessica.Dunston-Jeyakumar@etu.univ-paris1.fr">
+                            Ann-Jessica.Dunston-Jeyakumar@etu.univ-paris1.fr
+                        </a>
+                    </dd>
+                </dl>
+
+                <p>
+                    Pour contacter simultanément
+                    les deux éditrices :
+                </p>
+
+                <!-- Ouverture de la messagerie avec les deux destinataires -->
+                <p>
+                    <a href="mailto:Narjis.Nouri@etu.univ-paris1.fr,Ann-Jessica.Dunston-Jeyakumar@etu.univ-paris1.fr?subject=Confidentialite%20-%20Elles%20en%20Ligne&amp;body=Bonjour%20Narjis%20et%20Jessica%2C%0A%0AJe%20vous%20contacte%20au%20sujet%20de%20la%20confidentialite%20sur%20Elles%20en%20Ligne.%0A%0A">
+                        <strong>
+                            Écrire à Narjis et Jessica
+                        </strong>
+                    </a>
+                </p>
+
+            </section>
+
+            <!-- 10. MISE À JOUR -->
+            <section id="mise-a-jour">
+
+                <h2>10. Mise à jour de cette politique</h2>
+
+                <p>
+                    Cette politique de confidentialité
+                    peut évoluer afin de tenir compte
+                    des modifications apportées au site,
+                    de ses fonctionnalités
+                    ou de la réglementation applicable.
+                </p>
+
+                <p>
+                    La date de dernière mise à jour
+                    est indiquée en haut de cette page.
+                </p>
+
+            </section>
+
+        </article>
+
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer id="pied-de-page">
+
+        <p>
+            © 2026 - Elles en Ligne -
+            Projet universitaire de Narjis Nouri
+            et Ann Jessica Dunston.
+        </p>
+
+        <p>
+            <a href="mentions-legales.html">
+                Mentions légales
+            </a>
+        </p>
+
+        <p>
+            <a href="confidentialite.html"
+               aria-current="page">
+                Politique de confidentialité
+            </a>
+        </p>
+
+        <p>
+            <a href="mailto:Narjis.Nouri@etu.univ-paris1.fr,Ann-Jessica.Dunston-Jeyakumar@etu.univ-paris1.fr?subject=Contact%20-%20Elles%20en%20Ligne&amp;body=Bonjour%20Narjis%20et%20Jessica%2C%0A%0A">
+                Nous contacter
+            </a>
+        </p>
+
+        <p>
+            <a rel="license"
+               href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">
+                CC BY-NC-SA 4.0
+            </a>
+            — contenus originaux du site,
+            sauf mention contraire.
+        </p>
+
+    </footer>
+
+</body>
+</html>
