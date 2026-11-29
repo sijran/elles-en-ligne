@@ -628,6 +628,12 @@ body > footer#pied-de-page a:hover {
     color: var(--blanc);
 }
 
+/* HARMONISATION FINALE DES PAGES */
+
+main.pages-contenu article p {
+    text-align: justify;
+}
+
 /* 16. ADAPTATION AUX PETITS TÉLÉPHONES */
 
 @media (max-width: 500px) {
