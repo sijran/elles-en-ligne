@@ -140,19 +140,25 @@ nav.navigation-principale {
     text-align: center;
 }
 
-/* ALIGNEMENT DU BOUTON ACCUEIL AVEC LES RUBRIQUES */
-
+/* Centrer ensemble le bouton Accueil et les quatre rubriques */
 nav.navigation-principale {
     display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: center;
+    gap: 25px;
+    width: 100%;
 }
 
+/* Garder le bouton Accueil sur la même ligne */
 nav.navigation-principale > .bouton-accueil {
-    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 38px;
     margin: 0;
-    position: relative;
-    top: 0;
+    position: static;
 }
 
 /* Chaque rubrique */
