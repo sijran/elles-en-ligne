@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -6,132 +7,122 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Répertoire des associations et dispositifs d'aide face aux cyberviolences faites aux femmes, accessibles en Île-de-France.">
     <title>Associations d'aide - Femmes et cyberviolences</title>
-</head>
 
-      <!-- Lien vers la feuille de style CSS -->
+    <!-- Feuille de style actuelle du site -->
     <link rel="stylesheet" href="style.css">
-</head>
 
     <script>
-document.addEventListener("DOMContentLoaded", function () {
+    document.addEventListener("DOMContentLoaded", function () {
+        const menus = document.querySelectorAll(".menu-deroulant");
 
-    const menus = document.querySelectorAll(".menu-deroulant");
+        menus.forEach(function (menu) {
+            menu.addEventListener("mouseenter", function () {
+                menus.forEach(function (autreMenu) {
+                    autreMenu.open = (autreMenu === menu);
+                });
+            });
 
-    menus.forEach(function (menu) {
+            menu.addEventListener("mouseleave", function () {
+                menu.open = false;
+            });
 
-        // Ouverture au passage de la souris
-        menu.addEventListener("mouseenter", function () {
-            menus.forEach(function (autreMenu) {
-                autreMenu.open = (autreMenu === menu);
+            menu.addEventListener("toggle", function () {
+                if (menu.open) {
+                    menus.forEach(function (autreMenu) {
+                        if (autreMenu !== menu) {
+                            autreMenu.open = false;
+                        }
+                    });
+                }
             });
         });
-
-        // Fermeture lorsque la souris quitte la rubrique
-        menu.addEventListener("mouseleave", function () {
-            menu.open = false;
-        });
-
-        // Fermeture des autres menus lorsqu'un menu est ouvert
-        menu.addEventListener("toggle", function () {
-            if (menu.open) {
-                menus.forEach(function (autreMenu) {
-                    if (autreMenu !== menu) {
-                        autreMenu.open = false;
-                    }
-                });
-            }
-        });
-
     });
+    </script>
+</head>
 
-});
-</script>
+<body>
 
-         <!-- EN-TÊTE : TITRE ET TEXTE  -->
-
+    <!-- EN-TÊTE DU SITE -->
     <header class="entete-site">
 
-    <div class="presentation-site">
-        <h1>Femmes et cyberviolences</h1>
-        <p>S'informer, se protéger et trouver de l'aide en Île-de-France.</p>
-    </div>
+        <div class="presentation-site">
+            <h1>Femmes et cyberviolences</h1>
+            <p>S'informer, se protéger et trouver de l'aide en Île-de-France.</p>
+        </div>
 
-    <!-- MENU PRINCIPAL -->
-    <nav class="navigation-principale" aria-label="Navigation principale">
+        <!-- MENU PRINCIPAL -->
+        <nav class="navigation-principale" aria-label="Navigation principale">
 
-         <!-- BOUTON ACCUEIL AVEC LOGO MAISON -->
-    <a href="index.html"
-       class="bouton-accueil"
-       aria-label="Retour à l'accueil"
-       title="Accueil">
+            <a href="index.html"
+               class="bouton-accueil"
+               aria-label="Retour à l'accueil"
+               title="Accueil">
 
-        <svg xmlns="http://www.w3.org/2000/svg"
-             width="23"
-             height="23"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="1.8"
-             stroke-linecap="round"
-             stroke-linejoin="round"
-             aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="23"
+                     height="23"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="m3 10 9-7 9 7"/>
+                    <path d="M5 9v12h14V9"/>
+                    <path d="M9 21v-7h6v7"/>
+                </svg>
+            </a>
 
-            <path d="m3 10 9-7 9 7"/>
-            <path d="M5 9v12h14V9"/>
-            <path d="M9 21v-7h6v7"/>
+            <details class="menu-deroulant">
+                <summary>Trouver de l'aide</summary>
+                <ul>
+                    <li><a href="associations.html" aria-current="page">Associations</a></li>
+                    <li><a href="ressources.html">Ressources</a></li>
+                </ul>
+            </details>
 
-        </svg>
+            <details class="menu-deroulant">
+                <summary>Comprendre ses droits</summary>
+                <ul>
+                    <li><a href="droits.html">Comprendre ses droits</a></li>
+                    <li><a href="chronologie.html">Chronologie</a></li>
+                </ul>
+            </details>
 
-    </a>
+            <details class="menu-deroulant">
+                <summary>Se protéger et prévenir</summary>
+                <ul>
+                    <li><a href="prevention.html">Prévention</a></li>
+                    <li><a href="protegersescomptes.html">Protéger ses comptes</a></li>
+                </ul>
+            </details>
 
-        <details class="menu-deroulant">
-            <summary>Trouver de l'aide</summary>
-            <ul>
-                <li><a href="associations.html">Associations</a></li>
-                <li><a href="ressources.html">Ressources</a></li>
-            </ul>
-        </details>
+            <details class="menu-deroulant">
+                <summary>Faire face aux violences</summary>
+                <ul>
+                    <li><a href="victimedeviolence.html">Victime de violences</a></li>
+                    <li><a href="demarchespoursignaler.html">Signaler les violences</a></li>
+                    <li><a href="violenceenligne.html">Violences en ligne</a></li>
+                </ul>
+            </details>
 
-        <details class="menu-deroulant">
-            <summary>Comprendre ses droits</summary>
-            <ul>
-                <li><a href="droits.html">Comprendre ses droits</a></li>
-                <li><a href="chronologie.html">Chronologie</a></li>
-            </ul>
-        </details>
+        </nav>
+    </header>
 
-        <details class="menu-deroulant">
-            <summary>Se protéger et prévenir</summary>
-            <ul>
-                <li><a href="prevention.html">Prévention</a></li>
-                <li><a href="protegersescomptes.html">Protéger ses comptes</a></li>
-            </ul>
-        </details>
-
-        <details class="menu-deroulant">
-            <summary>Faire face aux violences</summary>
-            <ul>
-                <li><a href="victimedeviolence.html">Victime de violences</a></li>
-                <li><a href="demarchespoursignaler.html">Signaler les violences</a></li>
-                <li><a href="violenceenligne.html">Violences en ligne</a></li>
-            </ul>
-        </details>
-         </nav>
-</header>
-
-     <!-- CONTENU SPÉCIFIQUE À CETTE PAGE -->
+    <!-- CONTENU PRINCIPAL -->
     <main class="pages-contenu">
-    
-    <main>
         <article>
 
             <header>
-                <h1>Associations d'aide face aux cyberviolences</h1>
+                <h2>Associations d'aide face aux cyberviolences</h2>
+
                 <p>
                     Retrouvez des associations et des dispositifs
-                    d'accompagnement accessibles depuis
-                    Paris et l'Île-de-France.
+                    d'accompagnement accessibles depuis Paris
+                    et l'Île-de-France.
                 </p>
+
                 <p>
                     Ce répertoire a pour objectif de vous aider
                     à identifier les structures adaptées
@@ -139,181 +130,1053 @@ document.addEventListener("DOMContentLoaded", function () {
                 </p>
             </header>
 
+            <!-- SOMMAIRE DE LA PAGE -->
             <nav aria-label="Sommaire des associations">
                 <h2>Sur cette page</h2>
                 <ul>
-                    <li><a href="#repertoire">Répertoire des associations</a></li>
                     <li><a href="#carte">Carte des associations</a></li>
+                    <li><a href="#repertoire">Répertoire des associations</a></li>
                     <li><a href="#urgence">Besoin d'aide rapidement ?</a></li>
                     <li><a href="#fiabilite">Fiabilité des informations</a></li>
                 </ul>
             </nav>
 
-            <section id="repertoire">
-                <h2>Répertoire des associations</h2>
-                <p>
-                    Les structures suivantes proposent
-                    différentes formes d'aide : écoute,
-                    information, orientation ou accompagnement.
-                    Certaines sont accessibles à distance
-                    depuis toute l'Île-de-France.
-                </p>
-
-                <article id="en-avant-toutes">
-                    <header>
-                        <h3>En avant toute(s)</h3>
-                    </header>
-
-                    <p>
-                        Association basée à Paris,
-                        En avant toute(s) propose notamment
-                        un espace d'écoute en ligne pour
-                        les personnes confrontées à des violences.
-                    </p>
-
-                    <dl>
-                        <dt>Public concerné</dt>
-                        <dd>
-                            Notamment les jeunes, les femmes
-                            et les personnes LGBTQIA+.
-                        </dd>
-
-                        <dt>Type d'aide</dt>
-                        <dd>
-                            Écoute, soutien et orientation
-                            par des professionnel·les.
-                        </dd>
-
-                        <dt>Modalités d'accès</dt>
-                        <dd>
-                            Tchat en ligne. Les horaires
-                            sont disponibles sur le site officiel.
-                        </dd>
-                    </dl>
-
-                    <p>
-                        <a href="https://commentonsaime.fr/besoin-daide/le-tchat-pour-discuter/">
-                            Accéder au tchat d'En avant toute(s)
-                        </a>
-                    </p>
-
-                    <footer>
-                        <p>
-                            Source :
-                            <a href="https://commentonsaime.fr/">
-                                Comment on s'aime
-                            </a>
-                            — consultée le
-                            <time datetime="2026-11-22">22 novembre 2026</time>.
-                        </p>
-                    </footer>
-                </article>
-
-                <article id="e-enfance">
-                    <header>
-                        <h3>Association e-Enfance / 3018</h3>
-                    </header>
-
-                    <p>
-                        L'association e-Enfance accompagne
-                        les jeunes confrontés au cyberharcèlement
-                        et aux violences numériques.
-                    </p>
-
-                    <dl>
-                        <dt>Public concerné</dt>
-                        <dd>
-                            Jeunes victimes ou témoins
-                            de harcèlement et de violences numériques.
-                        </dd>
-
-                        <dt>Type d'aide</dt>
-                        <dd>
-                            Écoute, conseils et accompagnement
-                            dans le signalement de contenus
-                            préjudiciables en ligne.
-                        </dd>
-
-                        <dt>Modalités d'accès</dt>
-                        <dd>
-                            Service national gratuit et confidentiel,
-                            accessible par téléphone et par tchat,
-                            7 jours sur 7, de 9 h à 23 h.
-                        </dd>
-                    </dl>
-
-                    <p>
-                        Téléphone :
-                        <a href="tel:3018">3018</a>.
-                    </p>
-
-                    <p>
-                        <a href="https://e-enfance.org/le3018/">
-                            Consulter le dispositif 3018
-                        </a>
-                    </p>
-
-                    <footer>
-                        <p>
-                            Source :
-                            <a href="https://e-enfance.org/">
-                                Association e-Enfance
-                            </a>
-                            — consultée le
-                            <time datetime="2026-11-22">22 novembre 2026</time>.
-                        </p>
-                    </footer>
-                </article>
-
-                <!-- Ajouter ici les prochaines fiches d'associations -->
-
-            </section>
-
+            <!-- CARTE INTERACTIVE -->
             <section id="carte">
                 <h2>Carte des associations en Île-de-France</h2>
-        
-<section id="carte">
-    <h2>Carte des associations en Île-de-France</h2>
 
-    <p>
-        Explorez notre carte interactive pour localiser les associations
-        d'aide aux femmes en Île-de-France. Cliquez sur un marqueur
-        pour consulter les informations sur la structure.
-    </p>
+                <p>
+                    Explorez notre carte interactive pour localiser
+                    les associations d'aide aux femmes en Île-de-France.
+                    Cliquez sur un marqueur pour consulter les informations
+                    sur la structure.
+                </p>
 
-    <!-- Carte interactive créée sur uMap et intégrée en HTML5 -->
-    <figure>
-        <iframe
-            src="https://umap.openstreetmap.fr/fr/map/associations-daide-aux-femmes-en-ile-de-france_1491455?scaleControl=false&amp;miniMapControl=false&amp;scrollWheelZoom=false&amp;zoomControl=true&amp;editMode=disabled&amp;moreControl=true&amp;searchControl=null&amp;tilelayersControl=null&amp;embedControl=null&amp;datalayersControl=true&amp;onLoadPanel=none&amp;captionBar=false&amp;captionMenus=true"
-            width="100%"
-            height="500"
-            style="border: 0;"
-            title="Carte interactive des associations d'aide aux femmes en Île-de-France"
-            loading="lazy"
-            allowfullscreen>
-        </iframe>
+                <figure>
+                    <iframe
+                        src="https://umap.openstreetmap.fr/fr/map/associations-daide-aux-femmes-en-ile-de-france_1491455?scaleControl=false&amp;miniMapControl=false&amp;scrollWheelZoom=false&amp;zoomControl=true&amp;editMode=disabled&amp;moreControl=true&amp;searchControl=null&amp;tilelayersControl=null&amp;embedControl=null&amp;datalayersControl=true&amp;onLoadPanel=none&amp;captionBar=false&amp;captionMenus=true"
+                        width="100%"
+                        height="500"
+                        style="border: 0;"
+                        title="Carte interactive des associations d'aide aux femmes en Île-de-France"
+                        loading="lazy"
+                        allowfullscreen>
+                    </iframe>
 
-        <figcaption>
-            Carte réalisée avec uMap, sur fond cartographique OpenStreetMap,
-            à partir de notre annuaire d'associations.
-        </figcaption>
-    </figure>
+                    <figcaption>
+                        Carte réalisée avec uMap, sur fond cartographique
+                        OpenStreetMap, à partir de notre annuaire d'associations.
+                    </figcaption>
+                </figure>
 
-    <p>
-        <a href="https://umap.openstreetmap.fr/fr/map/associations-daide-aux-femmes-en-ile-de-france_1491455?scaleControl=false&amp;miniMapControl=false&amp;scrollWheelZoom=true&amp;zoomControl=true&amp;editMode=disabled&amp;moreControl=true&amp;searchControl=null&amp;tilelayersControl=null&amp;embedControl=null&amp;datalayersControl=true&amp;onLoadPanel=none&amp;captionBar=false&amp;captionMenus=true">
-            Voir la carte en plein écran
-        </a>
-    </p>
+                <p>
+                    <a href="https://umap.openstreetmap.fr/fr/map/associations-daide-aux-femmes-en-ile-de-france_1491455">
+                        Voir la carte en plein écran
+                    </a>
+                </p>
 
-    <p>
-        Avant de vous déplacer, vérifiez les horaires et les conditions
-        d'accueil directement auprès de l'association : certaines adresses
-        correspondent à des permanences ou à des accueils sur rendez-vous.
-    </p>
-</section>
-            
+                <p>
+                    Avant de vous déplacer, vérifiez les horaires et
+                    les conditions d'accueil auprès de l'association.
+                    Certaines adresses correspondent à des permanences
+                    ou à des accueils sur rendez-vous.
+                </p>
             </section>
 
+            <!-- RÉPERTOIRE DES ASSOCIATIONS -->
+            <section id="repertoire">
+                <h2>Répertoire des associations</h2>
+
+                <p>
+                    Retrouvez les 21 associations et structures de notre annuaire,
+                    classées par département. Certaines proposent une aide à distance,
+                    tandis que d'autres disposent de lieux d'accueil ou de permanences.
+                </p>
+
+                <p>
+                    <strong>Avant de vous déplacer :</strong>
+                    vérifiez directement auprès de l'association si l'adresse
+                    correspond à un lieu d'accueil et quelles sont les modalités d'accès.
+                </p>
+
+                <!-- NAVIGATION PAR DÉPARTEMENT -->
+                <nav aria-label="Accès rapide aux associations par département">
+                    <h3>Accéder à un département</h3>
+                    <ul>
+                        <li><a href="#departement-75">Paris (75)</a></li>
+                        <li><a href="#departement-77">Seine-et-Marne (77)</a></li>
+                        <li><a href="#departement-78">Yvelines (78)</a></li>
+                        <li><a href="#departement-91">Essonne (91)</a></li>
+                        <li><a href="#departement-92">Hauts-de-Seine (92)</a></li>
+                        <li><a href="#departement-93">Seine-Saint-Denis (93)</a></li>
+                        <li><a href="#departement-94">Val-de-Marne (94)</a></li>
+                        <li><a href="#departement-95">Val-d'Oise (95)</a></li>
+                    </ul>
+                </nav>
+
+                <!-- PARIS -->
+                <section id="departement-75">
+                    <h3>Paris (75)</h3>
+
+                    <article id="association-e-enfance-3018">
+                        <h4>e-Enfance / 3018</h4>
+                        <p>
+                            Accompagnement des jeunes, parents et professionnels
+                            face au cyberharcèlement, au chantage, à la diffusion
+                            d'images intimes et à l'usurpation d'identité.
+                        </p>
+
+                        <dl>
+                            <dt>Domaine d'aide</dt>
+                            <dd>Cyberharcèlement et harcèlement scolaire</dd>
+
+                            <dt>Type d'accueil</dt>
+                            <dd>Siège administratif et aide à distance</dd>
+
+                            <dt>Adresse indiquée</dt>
+                            <dd>11 rue des Halles, 75001 Paris</dd>
+
+                            <dt>Téléphone</dt>
+                            <dd><a href="tel:3018">3018</a></dd>
+
+                            <dt>Horaires et modalités</dt>
+                            <dd>
+                                Tous les jours de 9 h à 23 h.
+                                Téléphone, tchat et application.
+                            </dd>
+                        </dl>
+
+                        <p>
+                            <a href="https://e-enfance.org/besoin-daide/">
+                                Consulter le site officiel
+                            </a>
+                        </p>
+                        <p>
+                            Source complémentaire :
+                            <a href="https://www.pappers.fr/entreprise/e-enfance-484561949">
+                                fiche de l'association
+                            </a>
+                        </p>
+                    </article>
+
+                    <article id="association-en-avant-toutes">
+                        <h4>En avant toute(s)</h4>
+                        <p>
+                            Écoute et orientation, notamment pour les jeunes.
+                            Accompagnement gratuit à distance sur les questions
+                            juridiques, sociales ou psychologiques.
+                        </p>
+
+                        <dl>
+                            <dt>Domaine d'aide</dt>
+                            <dd>Violences relationnelles et familiales</dd>
+
+                            <dt>Type d'accueil</dt>
+                            <dd>Siège administratif et aide à distance</dd>
+
+                            <dt>Adresse indiquée</dt>
+                            <dd>27 rue Abel-Hovelacque, 75013 Paris</dd>
+
+                            <dt>Horaires et modalités</dt>
+                            <dd>
+                                Tchat anonyme du lundi au jeudi de 10 h à minuit,
+                                vendredi et samedi de 10 h à 21 h.
+                                Visio sur rendez-vous.
+                            </dd>
+                        </dl>
+
+                        <p>
+                            <a href="https://commentonsaime.fr/besoin-daide/">
+                                Consulter le site officiel
+                            </a>
+                        </p>
+                        <p>
+                            Source complémentaire :
+                            <a href="https://commentonsaime.fr/mentions-legales/">
+                                mentions légales
+                            </a>
+                        </p>
+                    </article>
+
+                    <article id="association-stop-fisha">
+                        <h4>Stop Fisha</h4>
+                        <p>
+                            Aide aux victimes de diffusion d'images intimes
+                            sans consentement et de cyberharcèlement sexiste
+                            ou sexuel. Soutien psychologique et juridique,
+                            signalement et retrait de contenus.
+                        </p>
+
+                        <dl>
+                            <dt>Domaine d'aide</dt>
+                            <dd>Cyberharcèlement sexiste ou sexuel</dd>
+
+                            <dt>Type d'accueil</dt>
+                            <dd>Siège administratif et aide à distance</dd>
+
+                            <dt>Adresse indiquée</dt>
+                            <dd>28 rue Michel-Le-Comte, 75003 Paris</dd>
+
+                            <dt>Modalités</dt>
+                            <dd>
+                                Formulaire d'aide aux victimes et de signalement.
+                            </dd>
+                        </dl>
+
+                        <p>
+                            <a href="https://stopfisha.org/contact-stop-fisha/">
+                                Consulter le site officiel
+                            </a>
+                        </p>
+                        <p>
+                            Source complémentaire :
+                            <a href="https://stopfisha.org/mentions-legales-stop-fisha/">
+                                mentions légales
+                            </a>
+                        </p>
+                    </article>
+
+                    <article id="association-feministes-cyberharcelement">
+                        <h4>Féministes contre le cyberharcèlement</h4>
+                        <p>
+                            Association féministe intersectionnelle proposant
+                            des actions de sensibilisation, des informations
+                            sur les droits et des ressources pratiques pour
+                            lutter contre les cyberviolences.
+                        </p>
+
+                        <dl>
+                            <dt>Domaine d'aide</dt>
+                            <dd>Cyberharcèlement et cyberviolences</dd>
+
+                            <dt>Type d'accueil</dt>
+                            <dd>Adresse administrative et ressources en ligne</dd>
+
+                            <dt>Adresse indiquée</dt>
+                            <dd>9 rue de Vaugirard, 75006 Paris</dd>
+
+                            <dt>Courriel</dt>
+                            <dd>
+                                <a href="mailto:feminismvscyberb@gmail.com">
+                                    feminismvscyberb@gmail.com
+                                </a>
+                            </dd>
+
+                            <dt>Modalités</dt>
+                            <dd>
+                                Contact par courriel et guide accessible en ligne.
+                            </dd>
+                        </dl>
+
+                        <p>
+                            <a href="https://www.vscyberh.org/contact">
+                                Consulter le site officiel
+                            </a>
+                        </p>
+                    </article>
+
+                    <article id="association-hafb">
+                        <h4>Halte Aide aux Femmes Battues (HAFB)</h4>
+                        <p>
+                            Écoute, accompagnement, accueil de jour
+                            et hébergement des femmes victimes de violences.
+                        </p>
+
+                        <dl>
+                            <dt>Domaine d'aide</dt>
+                            <dd>Violences conjugales</dd>
+
+                            <dt>Type d'accueil</dt>
+                            <dd>Accueil Help Femmes</dd>
+
+                            <dt>Adresse</dt>
+                            <dd>17 rue Mendelssohn, 75020 Paris</dd>
+
+                            <dt>Téléphone</dt>
+                            <dd>
+                                <a href="tel:0143481866">01 43 48 18 66</a>
+                                et
+                                <a href="tel:0676385319">06 76 38 53 19</a>
+                            </dd>
+
+                            <dt>Modalités</dt>
+                            <dd>Help Femmes propose un accueil en soirée.</dd>
+                        </dl>
+
+                        <p>
+                            <a href="https://hafb.fr/nous-contacter/">
+                                Consulter le site officiel
+                            </a>
+                        </p>
+                    </article>
+
+                    <article id="association-libres-terres">
+                        <h4>Libres Terres des Femmes</h4>
+                        <p>
+                            Accueil, écoute, information juridique
+                            et activités de soutien pour les femmes.
+                        </p>
+
+                        <dl>
+                            <dt>Domaine d'aide</dt>
+                            <dd>Violences conjugales</dd>
+
+                            <dt>Type d'accueil</dt>
+                            <dd>Accueil physique</dd>
+
+                            <dt>Adresse</dt>
+                            <dd>111 boulevard Macdonald, 75019 Paris</dd>
+
+                            <dt>Téléphone</dt>
+                            <dd>
+                                <a href="tel:0626669570">06 26 66 95 70</a>
+                                et
+                                <a href="tel:0140353667">01 40 35 36 67</a>
+                            </dd>
+
+                            <dt>Courriel</dt>
+                            <dd>
+                                <a href="mailto:ltdf@orange.fr">
+                                    ltdf@orange.fr
+                                </a>
+                            </dd>
+                        </dl>
+
+                        <p>
+                            <a href="https://www.ltdf.fr/">
+                                Consulter le site officiel
+                            </a>
+                        </p>
+                    </article>
+
+                    <article id="association-maison-femmes-paris">
+                        <h4>Maison des femmes de Paris</h4>
+                        <p>
+                            Accueil, écoute et orientation des femmes.
+                            Une permanence spécifique est consacrée
+                            aux femmes sourdes.
+                        </p>
+
+                        <dl>
+                            <dt>Domaine d'aide</dt>
+                            <dd>Violences faites aux femmes</dd>
+
+                            <dt>Type d'accueil</dt>
+                            <dd>Accueil physique</dd>
+
+                            <dt>Adresse</dt>
+                            <dd>163 rue de Charenton, 75012 Paris</dd>
+
+                            <dt>Téléphone</dt>
+                            <dd>
+                                <a href="tel:0143434113">01 43 43 41 13</a>
+                                et
+                                <a href="tel:0643947348">06 43 94 73 48</a>
+                                (femmes sourdes)
+                            </dd>
+
+                            <dt>Courriel</dt>
+                            <dd>
+                                <a href="mailto:mdfparis.actionviolences@gmail.com">
+                                    mdfparis.actionviolences@gmail.com
+                                </a>
+                            </dd>
+                        </dl>
+
+                        <p>
+                            <a href="https://mdfparis.wordpress.com/">
+                                Consulter le site officiel
+                            </a>
+                        </p>
+                    </article>
+                </section>
+
+                <!-- SEINE-ET-MARNE -->
+                <section id="departement-77">
+                    <h3>Seine-et-Marne (77)</h3>
+
+                    <article id="association-sos-femmes-77">
+                        <h4>SOS Femmes 77</h4>
+                        <p>
+                            Accueil, accompagnement et hébergement
+                            des femmes victimes de violences
+                            et de leurs enfants.
+                        </p>
+
+                        <dl>
+                            <dt>Domaine d'aide</dt>
+                            <dd>Violences conjugales</dd>
+
+                            <dt>Type d'accueil</dt>
+                            <dd>Adresse de contact</dd>
+
+                            <dt>Adresse indiquée</dt>
+                            <dd>13 rue Georges-Courteline, 77100 Meaux</dd>
+
+                            <dt>Téléphone</dt>
+                            <dd><a href="tel:0160092799">01 60 09 27 99</a></dd>
+
+                            <dt>Courriel</dt>
+                            <dd>
+                                <a href="mailto:contact@sos-femmes.com">
+                                    contact@sos-femmes.com
+                                </a>
+                            </dd>
+
+                            <dt>Horaires</dt>
+                            <dd>
+                                Du lundi au vendredi, de 9 h à 13 h
+                                et de 14 h à 17 h.
+                            </dd>
+                        </dl>
+
+                        <p>
+                            <a href="https://sos-femmes77.com/contact/">
+                                Consulter le site officiel
+                            </a>
+                        </p>
+                    </article>
+
+                    <article id="association-le-relais">
+                        <h4>Paroles de Femmes – Le Relais</h4>
+                        <p>
+                            Écoute, entretiens individuels et groupes de parole.
+                            L'association dispose de plusieurs antennes
+                            en Seine-et-Marne et en Essonne.
+                        </p>
+
+                        <dl>
+                            <dt>Domaine d'aide</dt>
+                            <dd>Violences conjugales</dd>
+
+                            <dt>Type d'accueil</dt>
+                            <dd>Antennes et permanences</dd>
+
+                            <dt>Départements concernés</dt>
+                            <dd>Seine-et-Marne (77) et Essonne (91)</dd>
+
+                            <dt>Adresses</dt>
+                            <dd>
+                                <ul>
+                                    <li>
+                                        27 rue de l'Étang,
+                                        77240 Vert-Saint-Denis
+                                    </li>
+                                    <li>
+                                        5 avenue du Général-de-Gaulle,
+                                        77130 Montereau-Fault-Yonne
+                                    </li>
+                                    <li>
+                                        11 avenue du Noyer-Lambert,
+                                        91300 Massy
+                                    </li>
+                                </ul>
+                            </dd>
+
+                            <dt>Téléphones</dt>
+                            <dd>
+                                <ul>
+                                    <li>
+                                        Vert-Saint-Denis :
+                                        <a href="tel:0164897640">01 64 89 76 40</a>
+                                    </li>
+                                    <li>
+                                        Montereau :
+                                        <a href="tel:0160969594">01 60 96 95 94</a>
+                                    </li>
+                                    <li>
+                                        Massy :
+                                        <a href="tel:0160119797">01 60 11 97 97</a>
+                                    </li>
+                                </ul>
+                            </dd>
+
+                            <dt>Courriels</dt>
+                            <dd>
+                                <ul>
+                                    <li>
+                                        <a href="mailto:antenne.senart@parolesdefemmes-lerelais.fr">
+                                            Antenne Sénart
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="mailto:antenne.sud77@parolesdefemmes-lerelais.fr">
+                                            Antenne Sud 77
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="mailto:antenne.91@parolesdefemmes-lerelais.fr">
+                                            Antenne 91
+                                        </a>
+                                    </li>
+                                </ul>
+                            </dd>
+                        </dl>
+
+                        <p>
+                            <a href="https://www.parolesdefemmes-lerelais.com/">
+                                Consulter le site officiel
+                            </a>
+                        </p>
+                    </article>
+                </section>
+
+                <!-- YVELINES -->
+                <section id="departement-78">
+                    <h3>Yvelines (78)</h3>
+
+                    <article id="association-women-safe">
+                        <h4>Women Safe &amp; Children – Yvelines</h4>
+                        <p>
+                            Accompagnement psychologique, juridique
+                            et médical par une équipe pluridisciplinaire.
+                        </p>
+
+                        <dl>
+                            <dt>Domaine d'aide</dt>
+                            <dd>Violences faites aux femmes et aux enfants</dd>
+
+                            <dt>Type d'accueil</dt>
+                            <dd>Accueil sur rendez-vous</dd>
+
+                            <dt>Adresse</dt>
+                            <dd>9 rue Armagis, 78100 Saint-Germain-en-Laye</dd>
+
+                            <dt>Téléphone</dt>
+                            <dd><a href="tel:0139108535">01 39 10 85 35</a></dd>
+
+                            <dt>Modalités</dt>
+                            <dd>
+                                Demande de rendez-vous via le site officiel.
+                            </dd>
+                        </dl>
+
+                        <p>
+                            <a href="https://www.women-safe.org/yvelines">
+                                Consulter le site officiel
+                            </a>
+                        </p>
+                    </article>
+
+                    <article id="association-cidff-yvelines">
+                        <h4>CIDFF des Yvelines</h4>
+                        <p>
+                            Information juridique, accompagnement
+                            et orientation dans les démarches.
+                        </p>
+
+                        <dl>
+                            <dt>Domaine d'aide</dt>
+                            <dd>Accès aux droits et violences</dd>
+
+                            <dt>Type d'accueil</dt>
+                            <dd>Adresse de contact et permanences</dd>
+
+                            <dt>Adresse indiquée</dt>
+                            <dd>
+                                Espace Média, Le Technoparc,
+                                3 rue Gustave-Eiffel, 78300 Poissy
+                            </dd>
+
+                            <dt>Téléphone</dt>
+                            <dd><a href="tel:0130742101">01 30 74 21 01</a></dd>
+
+                            <dt>Courriel</dt>
+                            <dd>
+                                <a href="mailto:cidffdesyvelines@gmail.com">
+                                    cidffdesyvelines@gmail.com
+                                </a>
+                            </dd>
+
+                            <dt>Horaires</dt>
+                            <dd>
+                                Accueil téléphonique du lundi au vendredi,
+                                de 9 h à 12 h 30.
+                                Plusieurs permanences dans le département.
+                            </dd>
+                        </dl>
+
+                        <p>
+                            <a href="https://yvelines.cidff.info/liste-des-permanences/">
+                                Consulter les permanences
+                            </a>
+                        </p>
+                    </article>
+                </section>
+
+                <!-- ESSONNE -->
+                <section id="departement-91">
+                    <h3>Essonne (91)</h3>
+
+                    <article id="association-lea">
+                        <h4>Léa Solidarité Femmes</h4>
+                        <p>
+                            Accueil de jour et accompagnement
+                            des femmes victimes de violences
+                            et de leurs enfants.
+                        </p>
+
+                        <dl>
+                            <dt>Domaine d'aide</dt>
+                            <dd>Violences conjugales et intrafamiliales</dd>
+
+                            <dt>Type d'accueil</dt>
+                            <dd>Accueil de jour</dd>
+
+                            <dt>Adresse</dt>
+                            <dd>21 rue d'Yerres, 91230 Montgeron</dd>
+
+                            <dt>Téléphone</dt>
+                            <dd>
+                                <a href="tel:0650179179">06 50 17 91 79</a>
+                                (écoute)
+                                et
+                                <a href="tel:0169459095">01 69 45 90 95</a>
+                                (standard)
+                            </dd>
+
+                            <dt>Courriel</dt>
+                            <dd>
+                                <a href="mailto:contact@leasolidaritefemmes.fr">
+                                    contact@leasolidaritefemmes.fr
+                                </a>
+                            </dd>
+
+                            <dt>Horaires</dt>
+                            <dd>
+                                Écoute 7 jours sur 7, de 9 h à 17 h.
+                                Accueil du lundi au vendredi,
+                                avec ou sans rendez-vous.
+                            </dd>
+                        </dl>
+
+                        <p>
+                            <a href="https://solidaritefemmes-idf.org/les-associations-membres/">
+                                Consulter la page de l'association
+                            </a>
+                        </p>
+                    </article>
+
+                    <article id="association-femmes-solidarite-91">
+                        <h4>Communauté Jeunesse – Femmes Solidarité 91</h4>
+                        <p>
+                            Écoute, accompagnement social,
+                            soutien psychologique et hébergement
+                            des femmes, avec ou sans enfants.
+                        </p>
+
+                        <dl>
+                            <dt>Domaine d'aide</dt>
+                            <dd>Violences conjugales</dd>
+
+                            <dt>Type d'accueil</dt>
+                            <dd>Accueil sur rendez-vous</dd>
+
+                            <dt>Adresse</dt>
+                            <dd>
+                                10 quai de la Borde, bâtiment A2,
+                                91130 Ris-Orangis
+                            </dd>
+
+                            <dt>Téléphone</dt>
+                            <dd>
+                                <a href="tel:0170589330">01 70 58 93 30</a>
+                                (écoute)
+                                et
+                                <a href="tel:0170589337">01 70 58 93 37</a>
+                                (rendez-vous)
+                            </dd>
+
+                            <dt>Courriel</dt>
+                            <dd>
+                                <a href="mailto:femmes-solidarite91@comjeun.fr">
+                                    femmes-solidarite91@comjeun.fr
+                                </a>
+                            </dd>
+                        </dl>
+
+                        <p>
+                            <a href="https://www.comjeun.fr/">
+                                Consulter le site officiel
+                            </a>
+                        </p>
+                    </article>
+                </section>
+
+                <!-- HAUTS-DE-SEINE -->
+                <section id="departement-92">
+                    <h3>Hauts-de-Seine (92)</h3>
+
+                    <article id="association-lescale">
+                        <h4>L'Escale Solidarité Femmes</h4>
+                        <p>
+                            Écoute, accompagnement, mise à l'abri
+                            et hébergement des femmes victimes
+                            de violences.
+                        </p>
+
+                        <dl>
+                            <dt>Domaine d'aide</dt>
+                            <dd>Violences conjugales</dd>
+
+                            <dt>Type d'accueil</dt>
+                            <dd>Adresse de contact</dd>
+
+                            <dt>Adresse indiquée</dt>
+                            <dd>6 allée Frantz-Fanon, 92230 Gennevilliers</dd>
+
+                            <dt>Téléphone</dt>
+                            <dd>
+                                <a href="tel:0147330953">01 47 33 09 53</a>
+                                (standard)
+                                et
+                                <a href="tel:0147914844">01 47 91 48 44</a>
+                                (écoute)
+                            </dd>
+
+                            <dt>Courriel</dt>
+                            <dd>
+                                <a href="mailto:lescale@lescale92.org">
+                                    lescale@lescale92.org
+                                </a>
+                            </dd>
+                        </dl>
+
+                        <p>
+                            <a href="https://www.lescale.asso.fr/">
+                                Consulter le site officiel
+                            </a>
+                        </p>
+                    </article>
+
+                    <article id="association-flora-tristan">
+                        <h4>SOS Femmes Alternative – Centre Flora Tristan</h4>
+                        <p>
+                            Écoute, accompagnement, mise à l'abri
+                            et hébergement selon la situation.
+                        </p>
+
+                        <dl>
+                            <dt>Domaine d'aide</dt>
+                            <dd>Violences conjugales</dd>
+
+                            <dt>Type d'accueil</dt>
+                            <dd>Adresse de contact</dd>
+
+                            <dt>Adresse indiquée</dt>
+                            <dd>142 avenue de Verdun, 92320 Châtillon</dd>
+
+                            <dt>Téléphone</dt>
+                            <dd>
+                                <a href="tel:0147369648">01 47 36 96 48</a>
+                                (standard)
+                                et
+                                <a href="tel:0147914844">01 47 91 48 44</a>
+                                (écoute)
+                            </dd>
+
+                            <dt>Courriel</dt>
+                            <dd>
+                                <a href="mailto:accueil@centrefloratristan.org">
+                                    accueil@centrefloratristan.org
+                                </a>
+                            </dd>
+                        </dl>
+
+                        <p>
+                            <a href="https://www.centrefloratristan.org/">
+                                Consulter le site officiel
+                            </a>
+                        </p>
+                    </article>
+                </section>
+
+                <!-- SEINE-SAINT-DENIS -->
+                <section id="departement-93">
+                    <h3>Seine-Saint-Denis (93)</h3>
+
+                    <article id="association-sos-femmes-93">
+                        <h4>SOS Femmes en Seine-Saint-Denis</h4>
+                        <p>
+                            Écoute confidentielle, accueil collectif
+                            et accompagnement dans les démarches.
+                            Possibilité de venir avec ses enfants.
+                        </p>
+
+                        <dl>
+                            <dt>Domaine d'aide</dt>
+                            <dd>Violences conjugales</dd>
+
+                            <dt>Type d'accueil</dt>
+                            <dd>Lieu d'accueil et d'orientation</dd>
+
+                            <dt>Adresse</dt>
+                            <dd>3 allée du Moulin, 93140 Bondy</dd>
+
+                            <dt>Téléphone</dt>
+                            <dd><a href="tel:0148486227">01 48 48 62 27</a></dd>
+
+                            <dt>Courriel</dt>
+                            <dd>
+                                <a href="mailto:association@sosfemmes93.fr">
+                                    association@sosfemmes93.fr
+                                </a>
+                            </dd>
+
+                            <dt>Horaires</dt>
+                            <dd>
+                                Écoute du lundi au vendredi,
+                                de 14 h à 17 h.
+                                Accueil collectif sans rendez-vous.
+                            </dd>
+                        </dl>
+
+                        <p>
+                            <a href="https://sosfemmes93.fr/vous-etes-victime/">
+                                Consulter le site officiel
+                            </a>
+                        </p>
+                    </article>
+
+                    <article id="association-powher">
+                        <h4>Association Pow'Her</h4>
+                        <p>
+                            Accompagnement éducatif, psychologique
+                            et juridique des filles et jeunes femmes
+                            de 15 à 25 ans, à Paris et en Seine-Saint-Denis.
+                        </p>
+
+                        <dl>
+                            <dt>Domaine d'aide</dt>
+                            <dd>Violences sexistes et sexuelles</dd>
+
+                            <dt>Type d'accueil</dt>
+                            <dd>Lieu d'accueil et d'orientation</dd>
+
+                            <dt>Départements concernés</dt>
+                            <dd>Paris (75) et Seine-Saint-Denis (93)</dd>
+
+                            <dt>Adresse</dt>
+                            <dd>
+                                Maison des associations,
+                                79 bis avenue Galliéni,
+                                93170 Bagnolet
+                            </dd>
+
+                            <dt>Téléphone</dt>
+                            <dd><a href="tel:0171295002">01 71 29 50 02</a></dd>
+
+                            <dt>Courriel</dt>
+                            <dd>
+                                <a href="mailto:accueil@lao.associationpowher.org">
+                                    accueil@lao.associationpowher.org
+                                </a>
+                            </dd>
+                        </dl>
+
+                        <p>
+                            <a href="https://associationpowher.org/">
+                                Consulter le site officiel
+                            </a>
+                        </p>
+                    </article>
+                </section>
+
+                <!-- VAL-DE-MARNE -->
+                <section id="departement-94">
+                    <h3>Val-de-Marne (94)</h3>
+
+                    <article id="association-tremplin-94">
+                        <h4>Tremplin 94 – Solidarité Femmes</h4>
+                        <p>
+                            Accueil de jour, soutien social,
+                            juridique et psychologique
+                            et dispositifs d'hébergement.
+                        </p>
+
+                        <dl>
+                            <dt>Domaine d'aide</dt>
+                            <dd>Violences conjugales</dd>
+
+                            <dt>Type d'accueil</dt>
+                            <dd>Maison Solidarité Femmes 94</dd>
+
+                            <dt>Adresse</dt>
+                            <dd>136 rue de Paris, 94220 Charenton-le-Pont</dd>
+
+                            <dt>Téléphone</dt>
+                            <dd>
+                                <a href="tel:0149771034">01 49 77 10 34</a>
+                                (écoute)
+                                et
+                                <a href="tel:0149775212">01 49 77 52 12</a>
+                                (standard)
+                            </dd>
+
+                            <dt>Courriel</dt>
+                            <dd>
+                                <a href="mailto:contact@tremplin94.org">
+                                    contact@tremplin94.org
+                                </a>
+                            </dd>
+
+                            <dt>Horaires</dt>
+                            <dd>
+                                Écoute du lundi au vendredi, de 13 h à 17 h.
+                                Accueil de jour de 9 h à 13 h
+                                et de 13 h 30 à 17 h.
+                            </dd>
+                        </dl>
+
+                        <p>
+                            <a href="https://tremplin94-solidaritefemmes.org/">
+                                Consulter le site officiel
+                            </a>
+                        </p>
+                    </article>
+
+                    <article id="association-cidff-94">
+                        <h4>CIDFF du Val-de-Marne</h4>
+                        <p>
+                            Information juridique, consultations
+                            psychologiques et permanences
+                            dans le département.
+                        </p>
+
+                        <dl>
+                            <dt>Domaine d'aide</dt>
+                            <dd>Accès aux droits et violences</dd>
+
+                            <dt>Type d'accueil</dt>
+                            <dd>Permanence</dd>
+
+                            <dt>Adresse indiquée</dt>
+                            <dd>
+                                5–7 rue Paul-Vaillant-Couturier,
+                                94380 Bonneuil-sur-Marne
+                            </dd>
+
+                            <dt>Téléphone</dt>
+                            <dd><a href="tel:0143979690">01 43 97 96 90</a></dd>
+
+                            <dt>Courriel</dt>
+                            <dd>
+                                <a href="mailto:contact@cidff94.fr">
+                                    contact@cidff94.fr
+                                </a>
+                            </dd>
+
+                            <dt>Modalités</dt>
+                            <dd>
+                                Consulter la liste des permanences
+                                pour connaître les horaires.
+                            </dd>
+                        </dl>
+
+                        <p>
+                            <a href="https://valdemarne.cidff.info/liste-des-permanences/">
+                                Consulter les permanences
+                            </a>
+                        </p>
+                    </article>
+                </section>
+
+                <!-- VAL-D'OISE -->
+                <section id="departement-95">
+                    <h3>Val-d'Oise (95)</h3>
+
+                    <article id="association-du-cote-des-femmes">
+                        <h4>Du Côté des Femmes</h4>
+                        <p>
+                            Accueil, soutien psychologique,
+                            information juridique et groupes de parole,
+                            notamment autour des cyberviolences.
+                        </p>
+
+                        <dl>
+                            <dt>Domaine d'aide</dt>
+                            <dd>Violences et cyberviolences</dd>
+
+                            <dt>Type d'accueil</dt>
+                            <dd>Maison des Femmes</dd>
+
+                            <dt>Adresse</dt>
+                            <dd>21 avenue des Genottes, 95800 Cergy</dd>
+
+                            <dt>Téléphone</dt>
+                            <dd>
+                                <a href="tel:0130731833">01 30 73 18 33</a>
+                                (Maison des Femmes),
+                                <a href="tel:0184244234">01 84 24 42 34</a>
+                                (urgence)
+                                et
+                                <a href="tel:0633849784">06 33 84 97 84</a>
+                                (SMS)
+                            </dd>
+
+                            <dt>Courriel</dt>
+                            <dd>
+                                <a href="mailto:direction@ducotedesfemmes.asso.fr">
+                                    direction@ducotedesfemmes.asso.fr
+                                </a>
+                            </dd>
+                        </dl>
+
+                        <p>
+                            <a href="https://www.ducotedesfemmes.asso.fr/">
+                                Consulter le site officiel
+                            </a>
+                        </p>
+                    </article>
+
+                    <article id="association-msf-95">
+                        <h4>Maison Solidarité Femmes 95</h4>
+                        <p>
+                            Accueil, écoute et accompagnement
+                            des femmes victimes de violences
+                            et de leurs enfants.
+                        </p>
+
+                        <dl>
+                            <dt>Domaine d'aide</dt>
+                            <dd>Violences faites aux femmes</dd>
+
+                            <dt>Type d'accueil</dt>
+                            <dd>Accueil physique</dd>
+
+                            <dt>Adresse</dt>
+                            <dd>
+                                12 avenue des Béguines,
+                                bâtiment Cervier 2, 95800 Cergy
+                            </dd>
+
+                            <dt>Téléphone</dt>
+                            <dd><a href="tel:0185770100">01 85 77 01 00</a></dd>
+
+                            <dt>Courriel</dt>
+                            <dd>
+                                <a href="mailto:contact@maisonsolidaritefemmes95.fr">
+                                    contact@maisonsolidaritefemmes95.fr
+                                </a>
+                            </dd>
+
+                            <dt>Modalités</dt>
+                            <dd>
+                                Permanence à Sarcelles sur rendez-vous.
+                            </dd>
+                        </dl>
+
+                        <p>
+                            <a href="https://maisonsolidaritefemmes95.fr/index.php/contactez-nous/">
+                                Consulter le site officiel
+                            </a>
+                        </p>
+                    </article>
+                </section>
+
+            </section>
+
+            <!-- NUMÉROS D'AIDE -->
             <aside id="urgence">
                 <h2>Besoin d'aide rapidement ?</h2>
 
@@ -331,31 +1194,35 @@ document.addEventListener("DOMContentLoaded", function () {
                 </p>
             </aside>
 
+            <!-- FIABILITÉ DES SOURCES -->
             <section id="fiabilite">
                 <h2>Fiabilité des informations</h2>
+
                 <p>
-                    Les informations du répertoire sont
-                    issues des sites officiels des structures.
-                    Nous indiquons les sources et les dates
-                    de consultation pour faciliter leur vérification.
+                    Les informations de ce répertoire proviennent
+                    de notre annuaire documentaire et des références
+                    associées aux différentes structures.
                 </p>
+
                 <p>
-                    Avant de vous déplacer, consultez le site
-                    officiel de l'association pour vérifier
-                    ses modalités d'accueil.
+                    Les coordonnées, horaires et modalités d'accueil
+                    peuvent évoluer. Avant de vous déplacer,
+                    consultez le site officiel de l'association
+                    et contactez-la directement.
                 </p>
             </section>
 
         </article>
     </main>
-<!-- FOOTER -->
-<footer id="pied-de-page">
 
-    <p>© 2026 - Projet universitaire - Femmes et cyberviolences.</p>
-    <p><a href="mentions-legales.html">Mentions légales</a></p>
-    <p><a href="confidentialite.html">Politique de confidentialité</a> </p>
+    <!-- PIED DE PAGE -->
+    <footer id="pied-de-page">
+        <p>© 2026 - Projet universitaire - Femmes et cyberviolences.</p>
+        <p><a href="mentions-legales.html">Mentions légales</a></p>
+        <p><a href="confidentialite.html">Politique de confidentialité</a></p>
         <p><a href="contacts.html">Nous contacter</a></p>
-         <!-- Mentions légales et licence de réutilisation à compléter. -->
-</footer>
+        <!-- Licence de réutilisation à compléter -->
+    </footer>
+
 </body>
 </html>
