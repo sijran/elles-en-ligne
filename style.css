@@ -33,7 +33,7 @@ body {
 
 /* Menu intégré dans le header */
 body > header.entete-site nav.navigation-principale {
-    justify-content: center;
+    justify-content: flex-start;
     background-color: transparent;
     border-bottom: none;
     margin-top: 25px;
