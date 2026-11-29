@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -5,134 +6,207 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Découvrez des ressources sur les cyberviolences faites aux femmes et les associations d'aide en Île-de-France.">
+    <meta name="description" content="Elles en Ligne : comprendre les cyberviolences faites aux femmes, se protéger et trouver des associations d'aide en Île-de-France.">
 
-    <title>Accueil - Femmes et cyberviolences</title>
+    <title>Elles en Ligne - Femmes et cyberviolences</title>
 
-    <!-- Lien vers la feuille de style CSS -->
+    <!-- Feuille de style actuelle du site -->
     <link rel="stylesheet" href="style.css">
-</head>
 
+    <!-- Styles réservés à la page d'accueil -->
+    <style>
+        .entete-site .accueil-sous-titre {
+            color: var(--violet-encre, #28134A);
+            font-size: 24px;
+            font-weight: bold;
+            line-height: 1.4;
+            margin: 0 auto 7px;
+            text-align: center;
+        }
+
+        .entete-site .accueil-signature {
+            font-size: 16px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        #carte-accueil iframe {
+            display: block;
+            max-width: 100%;
+        }
+
+        #carte-accueil figure {
+            margin: 20px 0;
+        }
+
+        #carte-accueil figcaption {
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 500px) {
+            .entete-site .accueil-sous-titre {
+                font-size: 20px;
+            }
+        }
+    </style>
+
+    <!-- Fonctionnement des menus déroulants -->
     <script>
-document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function () {
+            const menus = document.querySelectorAll(".menu-deroulant");
 
-    const menus = document.querySelectorAll(".menu-deroulant");
+            menus.forEach(function (menu) {
 
-    menus.forEach(function (menu) {
+                menu.addEventListener("mouseenter", function () {
+                    menus.forEach(function (autreMenu) {
+                        autreMenu.open = (autreMenu === menu);
+                    });
+                });
 
-        // Ouverture au passage de la souris
-        menu.addEventListener("mouseenter", function () {
-            menus.forEach(function (autreMenu) {
-                autreMenu.open = (autreMenu === menu);
-            });
-        });
+                menu.addEventListener("mouseleave", function () {
+                    menu.open = false;
+                });
 
-        // Fermeture lorsque la souris quitte la rubrique
-        menu.addEventListener("mouseleave", function () {
-            menu.open = false;
-        });
-
-        // Fermeture des autres menus lorsqu'un menu est ouvert
-        menu.addEventListener("toggle", function () {
-            if (menu.open) {
-                menus.forEach(function (autreMenu) {
-                    if (autreMenu !== menu) {
-                        autreMenu.open = false;
+                menu.addEventListener("toggle", function () {
+                    if (menu.open) {
+                        menus.forEach(function (autreMenu) {
+                            if (autreMenu !== menu) {
+                                autreMenu.open = false;
+                            }
+                        });
                     }
                 });
-            }
+            });
         });
-
-    });
-
-});
-</script>
+    </script>
+</head>
 
 <body>
 
-    <!-- EN-TÊTE : TITRE ET TEXTE  -->
-
+    <!-- EN-TÊTE DU SITE -->
     <header class="entete-site">
 
-    <div class="presentation-site">
-        <h1>Femmes et cyberviolences</h1>
-        <p>S'informer, se protéger et trouver de l'aide en Île-de-France.</p>
-    </div>
+        <div class="presentation-site">
+            <h1>Elles en Ligne</h1>
 
- 
-<!-- MENU PRINCIPAL -->
+            <p class="accueil-sous-titre">
+                Femmes et cyberviolences
+            </p>
 
-<nav class="navigation-principale" aria-label="Navigation principale">
+            <p class="accueil-signature">
+                S'informer, se protéger et trouver de l'aide en Île-de-France.
+            </p>
+        </div>
 
-    <!-- BOUTON ACCUEIL AVEC LOGO MAISON -->
-    <a href="index.html"
-       class="bouton-accueil"
-       aria-label="Retour à l'accueil"
-       title="Accueil">
+        <!-- MENU PRINCIPAL -->
+        <nav class="navigation-principale"
+             aria-label="Navigation principale">
 
-        <svg xmlns="http://www.w3.org/2000/svg"
-             width="23"
-             height="23"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="1.8"
-             stroke-linecap="round"
-             stroke-linejoin="round"
-             aria-hidden="true">
+            <a href="index.html"
+               class="bouton-accueil"
+               aria-label="Retour à l'accueil"
+               title="Accueil">
 
-            <path d="m3 10 9-7 9 7"/>
-            <path d="M5 9v12h14V9"/>
-            <path d="M9 21v-7h6v7"/>
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="23"
+                     height="23"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
 
-        </svg>
+                    <path d="m3 10 9-7 9 7"/>
+                    <path d="M5 9v12h14V9"/>
+                    <path d="M9 21v-7h6v7"/>
+                </svg>
+            </a>
 
-    </a>
+            <details class="menu-deroulant">
+                <summary>Trouver de l'aide</summary>
+                <ul>
+                    <li>
+                        <a href="associations.html">
+                            Associations
+                        </a>
+                    </li>
+                    <li>
+                        <a href="ressources.html">
+                            Ressources
+                        </a>
+                    </li>
+                </ul>
+            </details>
 
-        <details class="menu-deroulant">
-            <summary>Trouver de l'aide</summary>
-            <ul>
-                <li><a href="associations.html">Associations</a></li>
-                <li><a href="ressources.html">Ressources</a></li>
-            </ul>
-        </details>
+            <details class="menu-deroulant">
+                <summary>Comprendre ses droits</summary>
+                <ul>
+                    <li>
+                        <a href="droits.html">
+                            Comprendre ses droits
+                        </a>
+                    </li>
+                    <li>
+                        <a href="chronologie.html">
+                            Chronologie
+                        </a>
+                    </li>
+                </ul>
+            </details>
 
-        <details class="menu-deroulant">
-            <summary>Comprendre ses droits</summary>
-            <ul>
-                <li><a href="droits.html">Comprendre ses droits</a></li>
-                <li><a href="chronologie.html">Chronologie</a></li>
-            </ul>
-        </details>
+            <details class="menu-deroulant">
+                <summary>Se protéger et prévenir</summary>
+                <ul>
+                    <li>
+                        <a href="prevention.html">
+                            Prévention
+                        </a>
+                    </li>
+                    <li>
+                        <a href="protegersescomptes.html">
+                            Protéger ses comptes
+                        </a>
+                    </li>
+                </ul>
+            </details>
 
-        <details class="menu-deroulant">
-            <summary>Se protéger et prévenir</summary>
-            <ul>
-                <li><a href="prevention.html">Prévention</a></li>
-                <li><a href="protegersescomptes.html">Protéger ses comptes</a></li>
-            </ul>
-        </details>
+            <details class="menu-deroulant">
+                <summary>Faire face aux violences</summary>
+                <ul>
+                    <li>
+                        <a href="victimedeviolence.html">
+                            Victime de violences
+                        </a>
+                    </li>
+                    <li>
+                        <a href="demarchespoursignaler.html">
+                            Signaler les violences
+                        </a>
+                    </li>
+                    <li>
+                        <a href="violenceenligne.html">
+                            Violences en ligne
+                        </a>
+                    </li>
+                </ul>
+            </details>
 
-        <details class="menu-deroulant">
-            <summary>Faire face aux violences</summary>
-            <ul>
-                <li><a href="victimedeviolence.html">Victime de violences</a></li>
-                <li><a href="demarchespoursignaler.html">Signaler les violences</a></li>
-                <li><a href="violenceenligne.html">Violences en ligne</a></li>
-            </ul>
-        </details>
-         </nav>
+        </nav>
 
-</header>
-        
-    <!-- CONTENU PRINCIPAL DE LA PAGE -->
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
     <main>
 
         <article>
 
             <!-- PRÉSENTATION DU SITE -->
-
             <header>
+
                 <h2>Comprendre les cyberviolences et agir</h2>
 
                 <p>
@@ -148,7 +222,60 @@ document.addEventListener("DOMContentLoaded", function () {
                     identifier des structures d'accompagnement
                     en Île-de-France.
                 </p>
+
             </header>
+
+            <!-- CARTE INTERACTIVE SUR L'ACCUEIL -->
+            <section id="carte-accueil">
+
+                <h3>Trouver une association près de chez vous</h3>
+
+                <p>
+                    Explorez notre carte interactive des associations
+                    d'aide aux femmes en Île-de-France.
+                    Cliquez sur un marqueur pour consulter
+                    les informations sur une structure.
+                </p>
+
+                <figure>
+
+                    <iframe
+                        src="https://umap.openstreetmap.fr/fr/map/associations-daide-aux-femmes-en-ile-de-france_1491455?scaleControl=false&amp;miniMapControl=false&amp;scrollWheelZoom=false&amp;zoomControl=true&amp;editMode=disabled&amp;moreControl=true&amp;searchControl=null&amp;tilelayersControl=null&amp;embedControl=null&amp;datalayersControl=true&amp;onLoadPanel=none&amp;captionBar=false&amp;captionMenus=true"
+                        width="100%"
+                        height="500"
+                        style="border: 0;"
+                        title="Carte interactive des associations d'aide aux femmes en Île-de-France"
+                        loading="lazy"
+                        allowfullscreen>
+                    </iframe>
+
+                    <figcaption>
+                        Carte réalisée avec uMap à partir de notre annuaire,
+                        sur fond cartographique OpenStreetMap.
+                    </figcaption>
+
+                </figure>
+
+                <p>
+                    <a href="https://umap.openstreetmap.fr/fr/map/associations-daide-aux-femmes-en-ile-de-france_1491455">
+                        Voir la carte en plein écran
+                    </a>
+                    ou
+                    <a href="associations.html#repertoire">
+                        consulter les 21 associations de notre répertoire
+                    </a>.
+                </p>
+
+                <p>
+                    Avant tout déplacement, vérifiez directement
+                    auprès de l'association les horaires
+                    et modalités d'accueil.
+                    Certaines adresses peuvent être administratives
+                    ou correspondre à des permanences
+                    sur rendez-vous.
+                </p>
+
+            </section>
 
             <!-- RUBRIQUE : TROUVER DE L'AIDE -->
             <section id="aide">
@@ -168,8 +295,6 @@ document.addEventListener("DOMContentLoaded", function () {
                         Consulter le répertoire des associations
                     </a>
                 </p>
-
-                <!-- Informations d'urgence -->
 
                 <h4>En cas de danger immédiat</h4>
 
@@ -194,7 +319,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             </section>
 
-            <!-- RUBRIQUE : COMPRENDRE LES CYBERVIOLENCES -->
+            <!-- RUBRIQUE : COMPRENDRE -->
             <section id="comprendre">
 
                 <h3>Comprendre les cyberviolences</h3>
@@ -294,24 +419,27 @@ document.addEventListener("DOMContentLoaded", function () {
     <!-- PIED DE PAGE -->
     <footer id="pied-de-page">
 
-        <p>© 2026 - Projet universitaire - Femmes et cyberviolences.</p>
-
-        <!-- Mentions légales -->
         <p>
-            <a href="mentions-legales.html">Mentions légales</a>
+            © 2026 - Elles en Ligne - Projet universitaire.
         </p>
 
-        <!-- Politique de confidentialité -->
         <p>
-            <a href="confidentialite.html">Politique de confidentialité</a>
+            <a href="mentions-legales.html">
+                Mentions légales
+            </a>
         </p>
 
-        <!-- Contact -->
         <p>
-            <a href="contacts.html">Nous contacter</a>
+            <a href="confidentialite.html">
+                Politique de confidentialité
+            </a>
         </p>
 
-        <!-- Mentions légales et licence de réutilisation à compléter -->
+        <p>
+            <a href="mailto:Narjis.Nouri@etu.univ-paris1.fr,Ann-Jessica.Dunston-Jeyakumar@etu.univ-paris1.fr?subject=Contact%20-%20Elles%20en%20Ligne&amp;body=Bonjour%20Narjis%20et%20Jessica%2C%0A%0A">
+                Nous contacter
+            </a>
+        </p>
 
     </footer>
 
