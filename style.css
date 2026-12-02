@@ -1,299 +1,283 @@
-/* 1. COULEURS DU SITE */
 
+/* ===========================================================
+   ELLES EN LIGNE — FEUILLE DE STYLE COMMUNE
+   Étape 1 : identité visuelle + première adaptation mobile.
+   HTML5 : les éléments sémantiques restent dans les pages HTML.
+   Aucun JavaScript supplémentaire n'est nécessaire ici.
+   =========================================================== */
+
+/* 1. POLICE : alors comment dire... ici, Montserrat est chargée par Google Fonts.
+   Apparemment, une version hébergée sur GitHub sera préférable avant publication
+   pour éviter la connexion du navigateur aux serveurs Google. Si ça rend trop mal, je m'en occuperai - Narjis */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+/* 2. PALETTE ET MOTIF FLORAL
+   Le motif est un petit dessin SVG intégré au CSS : aucun fichier
+   image supplémentaire n'est à ajouter au dépôt GitHub. */
 :root {
-    --violet: #2D00AD;
+    --violet: #593776;
     --violet-encre: #28134A;
     --lilas: #EAE1F2;
     --lilas-moyen: #CDBBDD;
     --rose-poudre: #F5E7ED;
-    --rose-accent: #B66B91;
+    --rose-accent: #945677;
     --ivoire: #FFFCFA;
     --blanc: #FFFFFF;
-    --texte: #51475A;
+    --texte: #453A4C;
+    --bordure: #E3D8EA;
+    --ombre: 0 12px 35px rgba(40, 19, 74, 0.10);
+    --fleurs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%23FFFFFF' opacity='.67'%3E%3Ccircle cx='48' cy='32' r='7'/%3E%3Ccircle cx='63' cy='43' r='7'/%3E%3Ccircle cx='57' cy='60' r='7'/%3E%3Ccircle cx='39' cy='60' r='7'/%3E%3Ccircle cx='33' cy='43' r='7'/%3E%3Ccircle cx='138' cy='107' r='5'/%3E%3Ccircle cx='149' cy='116' r='5'/%3E%3Ccircle cx='145' cy='130' r='5'/%3E%3Ccircle cx='131' cy='130' r='5'/%3E%3Ccircle cx='127' cy='116' r='5'/%3E%3C/g%3E%3Cg fill='%23F5E7ED'%3E%3Ccircle cx='48' cy='47' r='5'/%3E%3Ccircle cx='138' cy='119' r='3.7'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* 2. MISE EN PAGE GÉNÉRALE */
-
-* {
+/* 3. BASE DU DOCUMENT */
+*, *::before, *::after {
     box-sizing: border-box;
 }
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 20px;
 }
 
 body {
     margin: 0;
-    background-color: var(--ivoire);
+    min-width: 280px;
+    background-color: var(--lilas-moyen);
+    background-image: var(--fleurs);
+    background-repeat: repeat;
     color: var(--texte);
-    font-family: Georgia, serif;
-    font-size: 17px;
-    line-height: 1.8;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-wrap: break-word;
 }
 
-/* Menu intégré dans le header */
-body > header.entete-site nav.navigation-principale {
-    justify-content: center;
-    background-color: transparent;
-    border-bottom: none;
-    margin-top: 25px;
-    flex-wrap: nowrap;
+p {
+    margin: 0 0 18px;
+    text-align: left;
 }
 
-/* Centrage du contenu du header */
-.presentation-site {
-    text-align: center;
+img, svg, video {
+    max-width: 100%;
 }
 
-/* Centrage des rubriques */
-.menu-deroulant {
-    text-align: center;
+img {
+    height: auto;
 }
 
-/* 3. TITRES */
+iframe {
+    max-width: 100%;
+    border: 0;
+}
 
+figure {
+    max-width: 100%;
+}
+
+figcaption {
+    color: #5B5162;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+/* Lisibilité au clavier : le focus reste visible. */
+a:focus-visible,
+summary:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--rose-accent);
+    outline-offset: 3px;
+}
+
+/* 4. TITRES : violet foncé, jamais le bleu des liens. */
 h1, h2, h3, h4 {
     color: var(--violet-encre);
-    font-family: "Times New Roman", serif;
-    font-weight: normal;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: break-word;
 }
 
 h1 {
-    font-size: 50px;
-    margin: 0 0 20px;
+    font-size: clamp(2.1rem, 4vw, 3.3rem);
+    margin: 0 0 12px;
 }
 
 h2 {
-    font-size: 38px;
-    margin-bottom: 24px;
+    font-size: clamp(1.45rem, 2.5vw, 2rem);
+    margin: 0 0 20px;
 }
 
 h3 {
-    color: var(--violet);
-    font-size: 28px;
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    margin: 26px 0 14px;
 }
 
 h4 {
-    color: var(--rose-accent);
-    font-size: 22px;
+    font-size: 1.1rem;
+    margin: 22px 0 12px;
 }
 
-/* 4. PARAGRAPHES */
-
-p {
-    margin-bottom: 18px;
-}
-/* Justification des paragraphes */
-p {
-    text-align: justify;
-}
-
-/* 5. EN-TÊTE DU SITE */
-
+/* 5. EN-TÊTE : le violet/lilas devient la couleur dominante. */
 body > header.entete-site {
     background-color: var(--lilas);
-    background-image: linear-gradient(
-        130deg,
-        var(--rose-poudre),
-        var(--lilas),
-        var(--lilas-moyen)
-    );
-
-    padding: 55px 30px;
+    background-image:
+        var(--fleurs),
+        linear-gradient(
+            130deg,
+            #F5E7ED 0%,
+            #EAE1F2 55%,
+            #D7C6E5 100%
+        );
+    padding: 38px 24px 24px;
     text-align: center;
+    border-bottom: 1px solid rgba(40, 19, 74, .14);
 }
 
-/* Titre du site */
+.presentation-site {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
 
 .entete-site h1 {
+    margin: 0 0 12px;
     color: var(--violet-encre);
-    font-size: 50px;
-    margin: 0 0 15px;
     text-align: center;
+    font-weight: 800;
+    letter-spacing: -.025em;
 }
-
-/* Texte sous le titre */
 
 .entete-site p {
-    max-width: 670px;
+    max-width: 720px;
     margin: 0 auto;
-    color: var(--texte);
+    color: var(--violet-encre);
     text-align: center;
+    line-height: 1.6;
 }
 
-/* 6. MENU PRINCIPAL HORIZONTAL */
+/* Les deux lignes de signature de l'accueil restent distinctes. */
+.entete-site .accueil-sous-titre {
+    color: var(--violet-encre);
+    font-weight: 700;
+}
 
+.entete-site .accueil-signature {
+    color: var(--texte);
+}
+
+/* 6. MENU PRINCIPAL : mêmes classes pour toutes les pages. */
 nav.navigation-principale {
     display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 35px;
-    width: 100%;
-    margin: 0;
-    padding: 12px 20px;
-    background-color: var(--blanc);
-    border-bottom: 1px solid var(--lilas-moyen);
+    gap: 8px 15px;
     position: relative;
-    z-index: 100;
+    z-index: 20;
+    width: fit-content;
+    max-width: 100%;
+    margin: 26px auto 0;
+    padding: 12px 15px;
+    background: rgba(255, 252, 250, .96);
+    border: 1px solid var(--bordure);
+    border-radius: 20px;
+    box-shadow: 0 5px 16px rgba(40, 19, 74, .08);
     text-align: center;
 }
-
-
-
-/* Chaque rubrique */
 
 .menu-deroulant {
     position: relative;
-    flex: 0 0 auto;
+    flex: 0 1 auto;
+    text-align: center;
 }
-
-/* Titres des rubriques */
 
 .menu-deroulant summary {
     list-style: none;
     cursor: pointer;
+    padding: 9px 10px;
+    border-radius: 9px;
     color: var(--violet-encre);
-    font-size: 16px;
-    font-weight: bold;
-    padding: 8px 0;
-    white-space: nowrap;
+    font-size: .88rem;
+    font-weight: 700;
+    line-height: 1.5;
     text-align: center;
 }
-
-/* Suppression de la flèche par défaut */
 
 .menu-deroulant summary::-webkit-details-marker {
     display: none;
 }
 
-/* Petite flèche personnalisée */
-
 .menu-deroulant summary::after {
-    content: "⌄";
-    margin-left: 8px;
+    content: '⌄';
+    display: inline-block;
+    margin-left: 7px;
 }
-
-/* Flèche lorsque le menu est ouvert */
 
 .menu-deroulant[open] summary::after {
-    content: "⌃";
+    content: '⌃';
 }
 
-/* Couleur au survol */
-
-.menu-deroulant summary:hover {
-    color: var(--rose-accent);
+.menu-deroulant summary:hover,
+.menu-deroulant[open] > summary {
+    background-color: var(--lilas);
+    color: var(--violet-encre);
 }
-
-/* 7. SOUS-MENUS DÉROULANTS */
 
 .menu-deroulant ul {
     position: absolute;
-    top: 100%;
+    top: calc(100% + 6px);
     left: 50%;
     transform: translateX(-50%);
-    min-width: 230px;
+    min-width: 220px;
+    max-width: min(320px, 90vw);
     margin: 0;
-    padding: 10px 0;
+    padding: 7px;
     list-style: none;
-    background-color: var(--blanc);
-    border: 1px solid var(--lilas-moyen);
+    background: var(--ivoire);
+    border: 1px solid var(--bordure);
     border-radius: 12px;
-    box-shadow: 0 5px 20px rgba(55, 25, 82, 0.12);
-    z-index: 200;
+    box-shadow: var(--ombre);
+    z-index: 30;
 }
 
-/* Liens des sous-menus */
-
-.menu-deroulant ul li a {
-    display: block;
-    padding: 12px 20px;
-    color: var(--violet-encre);
-    text-decoration: none;
-    font-size: 15px;
-}
-
-/* Effet au survol des liens */
-
-.menu-deroulant ul li a:hover {
-    background-color: var(--rose-poudre);
-    color: var(--violet);
-}
-
-/* 8. CONTENU PRINCIPAL */
-
-main {
-    width: 90%;
-    max-width: 1080px;
-    margin: 70px auto;
-}
-
-/* Présentation de la page d'accueil */
-
-article > header {
-    text-align: center;
-    margin-bottom: 50px;
-}
-
-/* MENU PRINCIPAL : bouton Accueil et quatre rubriques centrés */
-nav.navigation-principale {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    align-items: center;
-    justify-content: center;
-    gap: 25px;
-    width: 100%;
+.menu-deroulant ul li {
     margin: 0;
-    padding: 12px 20px;
-    background-color: var(--blanc);
-    border-bottom: 1px solid var(--lilas-moyen);
-    position: relative;
-    z-index: 100;
-    text-align: center;
 }
 
-/* Bouton Accueil */
+.menu-deroulant ul a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    text-align: left;
+    color: var(--violet-encre);
+    font-size: .88rem;
+    font-weight: 500;
+}
+
+.menu-deroulant ul a:hover,
+.menu-deroulant ul a[aria-current='page'] {
+    background-color: var(--lilas);
+    color: var(--violet-encre);
+}
+
+/* Icône maison : lien sémantique <a>, sans script. */
+.bouton-accueil,
+.bouton-accueil:visited,
 nav.navigation-principale > .bouton-accueil {
     display: inline-flex;
-    align-items: center;
     justify-content: center;
-    flex: 0 0 38px;
-    width: 38px;
-    height: 38px;
+    align-items: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
     margin: 0;
     padding: 0;
-    position: static;
-}
-
-/* BOUTON RETOUR À L'ACCUEIL */
-
-.bouton-accueil,
-.bouton-accueil:visited {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 38px;
-    height: 38px;
-    flex: 0 0 38px;
-
-    color: var(--violet-encre);
-    background-color: var(--rose-poudre);
-
+    background: var(--lilas);
     border-radius: 50%;
+    color: var(--violet-encre);
     text-decoration: none;
-
-    margin: 0;
-    padding: 0;
-    vertical-align: middle;
-
-    transition: all 0.3s ease;
 }
-
-/* LOGO MAISON */
 
 .bouton-accueil svg {
     display: block;
@@ -301,31 +285,200 @@ nav.navigation-principale > .bouton-accueil {
     height: 21px;
 }
 
-/* EFFET AU SURVOL */
-
 .bouton-accueil:hover {
+    background: var(--violet-encre);
     color: var(--blanc);
-    background-color: var(--rose-accent);
-    transform: scale(1.08);
 }
 
+/* 7. CONTENEUR CENTRAL : blanc sur fond lilas fleuri. */
+body > main {
+    width: calc(100% - 48px);
+    max-width: 1110px;
+    margin: 38px auto 68px;
+    padding: clamp(22px, 4.4vw, 58px);
+    background: rgba(255, 252, 250, .97);
+    border: 1px solid rgba(255, 255, 255, .9);
+    border-radius: 24px;
+    box-shadow: var(--ombre);
+}
 
-/* VIDÉO YOUTUBE RESPONSIVE Adaptation de la vidéo aux écrans d'ordinateur, de tablette et de téléphone */
-   
-/* VIDÉO YOUTUBE RESPONSIVE */
-
-main #video {
-    position: relative;
-    display: block;
+/* Certaines anciennes pages contiennent un second main imbriqué.
+   La mise en page ne doit pas créer une seconde carte par erreur.
+   On corrigera leur structure HTML lors de l'harmonisation. */
+body > main main {
     width: 100%;
     max-width: none;
-    margin: 35px 0 45px;
+    margin: 0;
     padding: 0;
     background: transparent;
-    border: none;
+    border: 0;
     border-radius: 0;
     box-shadow: none;
-    z-index: auto;
+}
+
+article > header {
+    margin: 0 0 35px;
+}
+
+article > header h1,
+article > header h2 {
+    margin-bottom: 16px;
+}
+
+/* Sections de l'accueil : cartes douces, distinctes et espacées. */
+body > main:not(.pages-contenu) article > section {
+    margin: 26px 0;
+    padding: clamp(18px, 3vw, 30px);
+    background-color: #F8F3FA;
+    border: 1px solid var(--bordure);
+    border-radius: 17px;
+}
+
+body > main:not(.pages-contenu)
+article > section:nth-of-type(even) {
+    background-color: #FFF8FB;
+}
+
+/* Pages de contenu : une seule grande surface claire et des
+   séparateurs discrets plutôt qu'une multitude de cadres. */
+main.pages-contenu article > section {
+    margin: 0 0 32px;
+    padding: 28px 0 0;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--bordure);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+main.pages-contenu article > section:first-of-type {
+    border-top: 0;
+    padding-top: 0;
+}
+
+main.pages-contenu .introduction-page {
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+
+/* Sommaires : <nav> indépendant du menu principal. */
+main article > nav {
+    margin: 24px 0 35px;
+    padding: 23px 27px;
+    border: 1px solid var(--bordure);
+    border-radius: 16px;
+    background: #F5EDF8;
+}
+
+main article > nav h2 {
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+}
+
+main article > nav ol,
+main article > nav ul {
+    margin: 0;
+    padding-left: 23px;
+}
+
+main article > nav li {
+    margin-bottom: 6px;
+}
+
+main article > nav li:last-child {
+    margin-bottom: 0;
+}
+
+/* 8. LIENS : soulignés pour être distingués des titres. */
+a {
+    color: #63387C;
+    text-decoration: underline;
+    text-underline-offset: .15em;
+}
+
+a:hover {
+    color: #8A3E71;
+}
+
+/* Listes et définitions. */
+article ul,
+article ol {
+    padding-left: 24px;
+}
+
+article li {
+    margin: 0 0 9px;
+}
+
+dl {
+    margin: 20px 0;
+}
+
+dt {
+    color: var(--violet-encre);
+    font-weight: 700;
+    margin-top: 16px;
+}
+
+dd {
+    margin: 5px 0 12px 18px;
+}
+
+/* Encadrés d'urgence et d'information. */
+#urgence {
+    margin: 24px 0 35px;
+    padding: 20px 24px;
+    background: #FFF1F6;
+    border: 1px solid #EEC7D8;
+    border-left: 5px solid var(--rose-accent);
+    border-radius: 14px;
+}
+
+#urgence h2,
+#urgence h3 {
+    color: var(--violet-encre);
+    margin-top: 0;
+}
+
+/* Même traitement pour la zone contact, sans changer son contenu. */
+main.pages-contenu #contact {
+    border-top: 1px solid var(--bordure);
+}
+
+/* 9. QUIZ HTML5 : <details> / <summary> sans JavaScript. */
+#quiz details {
+    margin: 12px 0;
+    padding: 15px 19px;
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+    background-color: #F8F3FA;
+}
+
+#quiz summary {
+    cursor: pointer;
+    color: var(--violet-encre);
+    font-weight: 700;
+}
+
+#quiz details p {
+    margin: 13px 0 0;
+}
+
+/* 10. IMAGES, CARTE ET VIDÉO */
+main figure {
+    max-width: 100%;
+}
+
+#carte iframe,
+#carte-accueil iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 475px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--lilas);
 }
 
 .video-container {
@@ -333,395 +486,230 @@ main #video {
     width: 100%;
     max-width: 100%;
     aspect-ratio: 16 / 9;
-    height: auto;
-    padding: 0;
-    margin: 25px auto;
+    margin: 20px auto;
     overflow: hidden;
     border-radius: 12px;
+    background: var(--lilas);
 }
 
 .video-container iframe {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
     border: 0;
-    border-radius: 12px;
 }
-/* Le lecteur vidéo occupe toute la zone prévue */
 
-.video-container iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
+/* 11. PIED DE PAGE : apparence commune sur toutes les pages.
+   Son contenu HTML sera uniformisé lors de l'étape dédiée. */
+#pied-de-page,
+body > footer#pied-de-page {
+    display: block;
     width: 100%;
-    height: 100%;
-    border: 0;
-    border-radius: 12px;
-}
-
-/* 9. SECTIONS DU SITE */
-
-article > section {
-    background-color: var(--blanc);
-    margin-bottom: 25px;
-    padding: 35px;
-    border: 1px solid var(--lilas-moyen);
-    border-left: 5px solid var(--rose-accent);
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(55, 25, 82, 0.07);
-}
-
-/* Alternance des couleurs des sections */
-
-article > section:nth-of-type(even) {
-    background-color: var(--rose-poudre);
-}
-
-/* =========================================
-   PRÉSENTATION COMMUNE DES PAGES DE CONTENU
-   Sans encadrés autour des sections
-========================================= */
-
-/* Sections sans fond, bordure ni ombre */
-
-main.pages-contenu article > section {
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
-    padding: 0;
-    margin-bottom: 35px;
-}
-
-/* Suppression de l'alternance des couleurs */
-
-main.pages-contenu article > section:nth-of-type(even) {
-    background: transparent;
-}
-
-/* Paragraphes sans encadrés */
-
-main.pages-contenu article p {
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    padding: 0;
-    margin: 15px 0;
-    text-align: justify;
-}
-
-/* Listes sans encadrés */
-
-main.pages-contenu article ul,
-main.pages-contenu article ol {
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    padding-left: 30px;
-}
-
-/* Introduction sans encadré */
-
-main.pages-contenu .introduction-page {
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    padding: 0;
-}
-
-/* Rubrique urgence sans encadré */
-
-main.pages-contenu #urgence {
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
-    padding: 0;
-}
-
-/* Rubrique contact sans encadré */
-
-main.pages-contenu #contact {
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
-    padding: 0;
-}
-
-/* 10. INFORMATIONS IMPORTANTES ET URGENCE */
-
-#urgence {
-    background-color: var(--rose-poudre);
-    border-left: 5px solid var(--rose-accent);
-    padding: 30px;
-    margin-top: 35px;
-    border-radius: 15px;
-}
-
-#urgence h3 {
-    color: var(--rose-accent);
-}
-
-/* 11. LIENS */
-
-a {
-    color: var(--violet);
-    text-decoration: underline;
-}
-
-a:hover {
-    color: var(--rose-accent);
-}
-
-/* 12. LISTES */
-
-article ul {
-    padding-left: 25px;
-}
-
-article li {
-    margin-bottom: 10px;
-}
-
-/* 13. RUBRIQUE CONTACT */
-
-#contact {
-    background-color: var(--lilas);
-    padding: 35px;
-    border-radius: 20px;
-    margin-top: 35px;
-}
-
-/* 14. PIED DE PAGE */
-
-#pied-de-page {
-    background-color: var(--violet-encre);
+    max-width: none;
+    margin: 0;
+    padding: 34px 22px;
+    background: var(--violet-encre);
     color: var(--blanc);
-    padding: 40px 20px;
     text-align: center;
 }
 
+#pied-de-page p,
+body > footer#pied-de-page p {
+    margin: 0 0 10px;
+    text-align: center;
+}
+
+#pied-de-page p:last-child {
+    margin-bottom: 0;
+}
+
 #pied-de-page a {
-    color: var(--lilas);
+    color: #F0DBFA;
+    text-decoration: underline;
 }
 
 #pied-de-page a:hover {
     color: var(--blanc);
 }
 
-
-/* 15. ADAPTATION AUX TABLETTES ET TÉLÉPHONES */
-
-@media (max-width: 850px) {
-
-    /* En-tête */
+/* 12. TABLETTES : réduction des espacements sans masquer le menu. */
+@media (max-width: 900px) {
     body > header.entete-site {
-        padding: 40px 20px;
+        padding: 30px 18px 22px;
     }
 
-    .entete-site h1 {
-        font-size: 38px;
-    }
-
-    /* Navigation */
     nav.navigation-principale {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px 22px;
-        padding: 12px;
+        gap: 6px 9px;
+        padding: 10px;
+        margin-top: 20px;
     }
 
     .menu-deroulant summary {
+        font-size: .82rem;
+        padding: 9px 8px;
+    }
+
+    body > main {
+        width: calc(100% - 32px);
+        margin: 25px auto 45px;
+        padding: 28px;
+    }
+}
+
+/* 13. TÉLÉPHONES : menu empilé et sous-menus dans le flux normal.
+   Ainsi, les sous-menus ne débordent pas hors de l'écran. */
+@media (max-width: 650px) {
+    body {
         font-size: 15px;
+        line-height: 1.65;
     }
 
-    /* Contenu */
-    main {
-        width: 92%;
-        margin: 40px auto;
-    }
-
-    article > section {
-        padding: 25px;
-    }
-}
-
-/* MISE EN FORME DES PAGES DE CONTENU */
-
-/* Paragraphes justifiés dans le contenu principal */
-main article p {
-    text-align: justify;
-}
-
-/* Sections avec bordure latérale rose */
-main article > section {
-    background-color: var(--blanc);
-    margin-bottom: 25px;
-    padding: 35px;
-    border: 1px solid var(--lilas-moyen);
-    border-left: 5px solid var(--rose-accent);
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(55, 25, 82, 0.07);
-}
-
-/* Alternance des couleurs */
-main article > section:nth-of-type(even) {
-    background-color: var(--rose-poudre);
-}
-
-/* Adaptation aux petits écrans */
-@media (max-width: 850px) {
-    main article > section {
-        padding: 25px;
-    }
-}
-
-@media (max-width: 500px) {
-    main article > section {
-        padding: 20px;
-    }
-}
-
-/* 16. ADAPTATION AUX PETITS TÉLÉPHONES */
-
-@media (max-width: 500px) {
-
-    body {
-        font-size: 16px;
+    body > header.entete-site {
+        padding: 25px 14px 18px;
     }
 
     .entete-site h1 {
-        font-size: 32px;
+        font-size: clamp(1.9rem, 9vw, 2.55rem);
     }
 
-    h2 {
-        font-size: 30px;
-    }
-
-    h3 {
-        font-size: 24px;
+    .entete-site p {
+        font-size: .9rem;
     }
 
     nav.navigation-principale {
-        justify-content: center;
-        gap: 8px 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        max-width: 440px;
+        gap: 7px;
+        margin: 20px auto 0;
+        padding: 11px;
+        border-radius: 15px;
+    }
+
+    nav.navigation-principale > .bouton-accueil {
+        align-self: center;
+        flex: 0 0 42px;
+        width: 42px;
+    }
+
+    .menu-deroulant {
+        width: 100%;
+        text-align: left;
+    }
+
+    .menu-deroulant summary {
+        padding: 12px 13px;
+        font-size: .9rem;
+        background: #F8F3FA;
+        border: 1px solid var(--bordure);
+        border-radius: 9px;
+        text-align: left;
+    }
+
+    .menu-deroulant summary::after {
+        float: right;
     }
 
     .menu-deroulant ul {
-        min-width: 200px;
+        position: static;
+        transform: none;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 4px 0 0;
+        box-shadow: none;
+        border-radius: 9px;
     }
 
-    article > section {
-        padding: 20px;
+    .menu-deroulant ul a {
+        font-size: .9rem;
+        padding: 12px 14px;
+    }
+
+    body > main {
+        width: calc(100% - 24px);
+        margin: 18px auto 32px;
+        padding: 22px 17px;
+        border-radius: 17px;
+    }
+
+    h2 {
+        font-size: 1.45rem;
+    }
+
+    h3 {
+        font-size: 1.18rem;
+    }
+
+    article > header {
+        margin-bottom: 23px;
+    }
+
+    body > main:not(.pages-contenu) article > section {
+        margin: 18px 0;
+        padding: 18px 14px;
+        border-radius: 12px;
+    }
+
+    main article > nav {
+        padding: 17px;
+        margin: 18px 0 26px;
+        border-radius: 12px;
+    }
+
+    main.pages-contenu article > section {
+        padding-top: 22px;
+        margin-bottom: 24px;
+    }
+
+    #urgence {
+        padding: 18px;
+    }
+
+    #carte iframe,
+    #carte-accueil iframe {
+        height: 365px;
+    }
+
+    article ul,
+    article ol {
+        padding-left: 21px;
+    }
+
+    dd {
+        margin-left: 10px;
+    }
+
+    #pied-de-page,
+    body > footer#pied-de-page {
+        padding: 30px 18px;
+        font-size: .85rem;
     }
 }
 
-/* PIED DE PAGE COMMUN À TOUTES LES PAGES */
-
-body > footer#pied-de-page {
-    display: block;
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    padding: 40px 20px;
-    background-color: var(--violet-encre);
-    color: var(--blanc);
-    text-align: center;
-}
-
-body > footer#pied-de-page p {
-    text-align: center;
-    margin: 0 0 12px;
-}
-
-body > footer#pied-de-page a {
-    color: var(--lilas);
-    text-align: center;
-}
-
-body > footer#pied-de-page a:hover {
-    color: var(--blanc);
-}
-
-/* HARMONISATION FINALE DES PAGES */
-
-main.pages-contenu article p {
-    text-align: justify;
-}
-
-/* 16. ADAPTATION AUX PETITS TÉLÉPHONES */
-
-@media (max-width: 500px) {
-
-    body {
-        font-size: 16px;
+/* 14. TOUT PETITS ÉCRANS */
+@media (max-width: 360px) {
+    body > main {
+        width: calc(100% - 14px);
+        padding: 17px 12px;
     }
 
     .entete-site h1 {
-        font-size: 32px;
+        font-size: 1.75rem;
     }
 
-    h2 {
-        font-size: 30px;
+    #carte iframe,
+    #carte-accueil iframe {
+        height: 300px;
     }
-
-    h3 {
-        font-size: 24px;
-    }
-
-    nav.navigation-principale {
-        justify-content: center;
-        gap: 8px 18px;
-    }
-
-    .menu-deroulant ul {
-        min-width: 200px;
-    }
-
-    article > section {
-        padding: 20px;
-    }
-    }
-
-/* 17. FOOTER : pleine largeur et texte centré */
-
-#pied-de-page {
-    display: block;
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    padding: 40px 20px;
-    background-color: var(--violet-encre);
-    color: var(--blanc);
-    text-align: center;
 }
 
-#pied-de-page p {
-    text-align: center !important;
-    margin: 0 0 12px;
-}
-
-#pied-de-page a {
-    color: var(--lilas);
-    text-align: center;
-}
-    
-/* FOOTER : centrage du contenu */
-
-body > footer#pied-de-page {
-    width: 100%;
-    text-align: center !important;
-}
-
-body > footer#pied-de-page p {
-    text-align: center !important;
-    margin: 0 0 12px;
-}
-
-body > footer#pied-de-page a {
-    display: inline-block;
-    text-align: center;
+/* 15. ACCESSIBILITÉ : respecter la réduction des animations. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }
