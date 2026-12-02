@@ -5,53 +5,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Répertoire des associations et dispositifs d'aide face aux cyberviolences faites aux femmes, accessibles en Île-de-France.">
-    <title>Associations d'aide - Femmes et cyberviolences</title>
 
-    <!-- Feuille de style actuelle du site -->
+    <meta name="description"
+          content="Répertoire des associations et dispositifs d'aide face aux cyberviolences faites aux femmes, accessibles en Île-de-France.">
+
+    <title>Associations d'aide - Elles en Ligne</title>
+
+    <!-- Feuille de style commune -->
     <link rel="stylesheet" href="style.css">
 
+    <!-- Gestion des menus déroulants existants -->
     <script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const menus = document.querySelectorAll(".menu-deroulant");
+        document.addEventListener("DOMContentLoaded", function () {
+            const menus = document.querySelectorAll(".menu-deroulant");
 
-        menus.forEach(function (menu) {
-            menu.addEventListener("mouseenter", function () {
-                menus.forEach(function (autreMenu) {
-                    autreMenu.open = (autreMenu === menu);
+            menus.forEach(function (menu) {
+                menu.addEventListener("mouseenter", function () {
+                    menus.forEach(function (autreMenu) {
+                        autreMenu.open = (autreMenu === menu);
+                    });
+                });
+
+                menu.addEventListener("mouseleave", function () {
+                    menu.open = false;
+                });
+
+                menu.addEventListener("toggle", function () {
+                    if (menu.open) {
+                        menus.forEach(function (autreMenu) {
+                            if (autreMenu !== menu) {
+                                autreMenu.open = false;
+                            }
+                        });
+                    }
                 });
             });
-
-            menu.addEventListener("mouseleave", function () {
-                menu.open = false;
-            });
-
-            menu.addEventListener("toggle", function () {
-                if (menu.open) {
-                    menus.forEach(function (autreMenu) {
-                        if (autreMenu !== menu) {
-                            autreMenu.open = false;
-                        }
-                    });
-                }
-            });
         });
-    });
     </script>
 </head>
 
 <body>
 
-    <!-- EN-TÊTE DU SITE -->
+    <!-- EN-TÊTE COMMUN -->
     <header class="entete-site">
 
         <div class="presentation-site">
-            <h1>Femmes et cyberviolences</h1>
-            <p>S'informer, se protéger et trouver de l'aide en Île-de-France.</p>
+            <h1>Elles en Ligne</h1>
+            <p>
+                S'informer, se protéger et trouver de l'aide
+                en Île-de-France.
+            </p>
         </div>
 
-        <!-- MENU PRINCIPAL -->
-        <nav class="navigation-principale" aria-label="Navigation principale">
+        <!-- MENU PRINCIPAL HARMONISÉ -->
+        <nav class="navigation-principale"
+             aria-label="Navigation principale">
 
             <a href="index.html"
                class="bouton-accueil"
@@ -59,8 +67,7 @@
                title="Accueil">
 
                 <svg xmlns="http://www.w3.org/2000/svg"
-                     width="23"
-                     height="23"
+                     width="23" height="23"
                      viewBox="0 0 24 24"
                      fill="none"
                      stroke="currentColor"
@@ -77,33 +84,49 @@
             <details class="menu-deroulant">
                 <summary>Trouver de l'aide</summary>
                 <ul>
-                    <li><a href="associations.html" aria-current="page">Associations</a></li>
-                    <li><a href="ressources.html">Ressources</a></li>
+                    <li>
+                        <a href="associations.html"
+                           aria-current="page">
+                            Associations
+                        </a>
+                    </li>
+                    <li>
+                        <a href="ressources.html">Ressources</a>
+                    </li>
                 </ul>
             </details>
 
             <details class="menu-deroulant">
                 <summary>Comprendre ses droits</summary>
                 <ul>
-                    <li><a href="droits.html">Comprendre ses droits</a></li>
-                    <li><a href="chronologie.html">Chronologie</a></li>
+                    <li>
+                        <a href="droits.html">Comprendre ses droits</a>
+                    </li>
+                    <li>
+                        <a href="chronologie.html">Chronologie</a>
+                    </li>
                 </ul>
             </details>
 
             <details class="menu-deroulant">
                 <summary>Se protéger et prévenir</summary>
                 <ul>
-                    <li><a href="prevention.html">Prévention</a></li>
-                    <li><a href="protegersescomptes.html">Protéger ses comptes</a></li>
+                    <li>
+                        <a href="prevention.html">
+                            Prévention et protection
+                        </a>
+                    </li>
                 </ul>
             </details>
 
             <details class="menu-deroulant">
                 <summary>Faire face aux violences</summary>
                 <ul>
-                    <li><a href="victimedeviolence.html">Victime de violences</a></li>
-                    <li><a href="demarchespoursignaler.html">Signaler les violences</a></li>
-                    <li><a href="violenceenligne.html">Violences en ligne</a></li>
+                    <li>
+                        <a href="victimedeviolence.html">
+                            Victime de violences
+                        </a>
+                    </li>
                 </ul>
             </details>
 
@@ -130,7 +153,7 @@
                 </p>
             </header>
 
-            <!-- SOMMAIRE DE LA PAGE -->
+            <!-- SOMMAIRE -->
             <nav aria-label="Sommaire des associations">
                 <h2>Sur cette page</h2>
                 <ul>
@@ -183,8 +206,9 @@
                 </p>
             </section>
 
-            <!-- RÉPERTOIRE DES ASSOCIATIONS -->
+            <!-- RÉPERTOIRE -->
             <section id="repertoire">
+
                 <h2>Répertoire des associations</h2>
 
                 <p>
@@ -225,27 +249,21 @@
                             face au cyberharcèlement, au chantage, à la diffusion
                             d'images intimes et à l'usurpation d'identité.
                         </p>
-
                         <dl>
                             <dt>Domaine d'aide</dt>
                             <dd>Cyberharcèlement et harcèlement scolaire</dd>
-
                             <dt>Type d'accueil</dt>
                             <dd>Siège administratif et aide à distance</dd>
-
                             <dt>Adresse indiquée</dt>
                             <dd>11 rue des Halles, 75001 Paris</dd>
-
                             <dt>Téléphone</dt>
                             <dd><a href="tel:3018">3018</a></dd>
-
                             <dt>Horaires et modalités</dt>
                             <dd>
                                 Tous les jours de 9 h à 23 h.
                                 Téléphone, tchat et application.
                             </dd>
                         </dl>
-
                         <p>
                             <a href="https://e-enfance.org/besoin-daide/">
                                 Consulter le site officiel
@@ -266,17 +284,13 @@
                             Accompagnement gratuit à distance sur les questions
                             juridiques, sociales ou psychologiques.
                         </p>
-
                         <dl>
                             <dt>Domaine d'aide</dt>
                             <dd>Violences relationnelles et familiales</dd>
-
                             <dt>Type d'accueil</dt>
                             <dd>Siège administratif et aide à distance</dd>
-
                             <dt>Adresse indiquée</dt>
                             <dd>27 rue Abel-Hovelacque, 75013 Paris</dd>
-
                             <dt>Horaires et modalités</dt>
                             <dd>
                                 Tchat anonyme du lundi au jeudi de 10 h à minuit,
@@ -284,7 +298,6 @@
                                 Visio sur rendez-vous.
                             </dd>
                         </dl>
-
                         <p>
                             <a href="https://commentonsaime.fr/besoin-daide/">
                                 Consulter le site officiel
@@ -306,23 +319,16 @@
                             ou sexuel. Soutien psychologique et juridique,
                             signalement et retrait de contenus.
                         </p>
-
                         <dl>
                             <dt>Domaine d'aide</dt>
                             <dd>Cyberharcèlement sexiste ou sexuel</dd>
-
                             <dt>Type d'accueil</dt>
                             <dd>Siège administratif et aide à distance</dd>
-
                             <dt>Adresse indiquée</dt>
                             <dd>28 rue Michel-Le-Comte, 75003 Paris</dd>
-
                             <dt>Modalités</dt>
-                            <dd>
-                                Formulaire d'aide aux victimes et de signalement.
-                            </dd>
+                            <dd>Formulaire d'aide aux victimes et de signalement.</dd>
                         </dl>
-
                         <p>
                             <a href="https://stopfisha.org/contact-stop-fisha/">
                                 Consulter le site officiel
@@ -344,30 +350,22 @@
                             sur les droits et des ressources pratiques pour
                             lutter contre les cyberviolences.
                         </p>
-
                         <dl>
                             <dt>Domaine d'aide</dt>
                             <dd>Cyberharcèlement et cyberviolences</dd>
-
                             <dt>Type d'accueil</dt>
                             <dd>Adresse administrative et ressources en ligne</dd>
-
                             <dt>Adresse indiquée</dt>
                             <dd>9 rue de Vaugirard, 75006 Paris</dd>
-
                             <dt>Courriel</dt>
                             <dd>
                                 <a href="mailto:feminismvscyberb@gmail.com">
                                     feminismvscyberb@gmail.com
                                 </a>
                             </dd>
-
                             <dt>Modalités</dt>
-                            <dd>
-                                Contact par courriel et guide accessible en ligne.
-                            </dd>
+                            <dd>Contact par courriel et guide accessible en ligne.</dd>
                         </dl>
-
                         <p>
                             <a href="https://www.vscyberh.org/contact">
                                 Consulter le site officiel
@@ -381,28 +379,22 @@
                             Écoute, accompagnement, accueil de jour
                             et hébergement des femmes victimes de violences.
                         </p>
-
                         <dl>
                             <dt>Domaine d'aide</dt>
                             <dd>Violences conjugales</dd>
-
                             <dt>Type d'accueil</dt>
                             <dd>Accueil Help Femmes</dd>
-
                             <dt>Adresse</dt>
                             <dd>17 rue Mendelssohn, 75020 Paris</dd>
-
                             <dt>Téléphone</dt>
                             <dd>
                                 <a href="tel:0143481866">01 43 48 18 66</a>
                                 et
                                 <a href="tel:0676385319">06 76 38 53 19</a>
                             </dd>
-
                             <dt>Modalités</dt>
                             <dd>Help Femmes propose un accueil en soirée.</dd>
                         </dl>
-
                         <p>
                             <a href="https://hafb.fr/nous-contacter/">
                                 Consulter le site officiel
@@ -416,24 +408,19 @@
                             Accueil, écoute, information juridique
                             et activités de soutien pour les femmes.
                         </p>
-
                         <dl>
                             <dt>Domaine d'aide</dt>
                             <dd>Violences conjugales</dd>
-
                             <dt>Type d'accueil</dt>
                             <dd>Accueil physique</dd>
-
                             <dt>Adresse</dt>
                             <dd>111 boulevard Macdonald, 75019 Paris</dd>
-
                             <dt>Téléphone</dt>
                             <dd>
                                 <a href="tel:0626669570">06 26 66 95 70</a>
                                 et
                                 <a href="tel:0140353667">01 40 35 36 67</a>
                             </dd>
-
                             <dt>Courriel</dt>
                             <dd>
                                 <a href="mailto:ltdf@orange.fr">
@@ -441,7 +428,6 @@
                                 </a>
                             </dd>
                         </dl>
-
                         <p>
                             <a href="https://www.ltdf.fr/">
                                 Consulter le site officiel
@@ -456,17 +442,13 @@
                             Une permanence spécifique est consacrée
                             aux femmes sourdes.
                         </p>
-
                         <dl>
                             <dt>Domaine d'aide</dt>
                             <dd>Violences faites aux femmes</dd>
-
                             <dt>Type d'accueil</dt>
                             <dd>Accueil physique</dd>
-
                             <dt>Adresse</dt>
                             <dd>163 rue de Charenton, 75012 Paris</dd>
-
                             <dt>Téléphone</dt>
                             <dd>
                                 <a href="tel:0143434113">01 43 43 41 13</a>
@@ -474,7 +456,6 @@
                                 <a href="tel:0643947348">06 43 94 73 48</a>
                                 (femmes sourdes)
                             </dd>
-
                             <dt>Courriel</dt>
                             <dd>
                                 <a href="mailto:mdfparis.actionviolences@gmail.com">
@@ -482,7 +463,6 @@
                                 </a>
                             </dd>
                         </dl>
-
                         <p>
                             <a href="https://mdfparis.wordpress.com/">
                                 Consulter le site officiel
@@ -502,34 +482,27 @@
                             des femmes victimes de violences
                             et de leurs enfants.
                         </p>
-
                         <dl>
                             <dt>Domaine d'aide</dt>
                             <dd>Violences conjugales</dd>
-
                             <dt>Type d'accueil</dt>
                             <dd>Adresse de contact</dd>
-
                             <dt>Adresse indiquée</dt>
                             <dd>13 rue Georges-Courteline, 77100 Meaux</dd>
-
                             <dt>Téléphone</dt>
                             <dd><a href="tel:0160092799">01 60 09 27 99</a></dd>
-
                             <dt>Courriel</dt>
                             <dd>
                                 <a href="mailto:contact@sos-femmes.com">
                                     contact@sos-femmes.com
                                 </a>
                             </dd>
-
                             <dt>Horaires</dt>
                             <dd>
-                                Du lundi au vendredi, de 9 h à 13 h
-                                et de 14 h à 17 h.
+                                Du lundi au vendredi,
+                                de 9 h à 13 h et de 14 h à 17 h.
                             </dd>
                         </dl>
-
                         <p>
                             <a href="https://sos-femmes77.com/contact/">
                                 Consulter le site officiel
@@ -544,35 +517,21 @@
                             L'association dispose de plusieurs antennes
                             en Seine-et-Marne et en Essonne.
                         </p>
-
                         <dl>
                             <dt>Domaine d'aide</dt>
                             <dd>Violences conjugales</dd>
-
                             <dt>Type d'accueil</dt>
                             <dd>Antennes et permanences</dd>
-
                             <dt>Départements concernés</dt>
                             <dd>Seine-et-Marne (77) et Essonne (91)</dd>
-
                             <dt>Adresses</dt>
                             <dd>
                                 <ul>
-                                    <li>
-                                        27 rue de l'Étang,
-                                        77240 Vert-Saint-Denis
-                                    </li>
-                                    <li>
-                                        5 avenue du Général-de-Gaulle,
-                                        77130 Montereau-Fault-Yonne
-                                    </li>
-                                    <li>
-                                        11 avenue du Noyer-Lambert,
-                                        91300 Massy
-                                    </li>
+                                    <li>27 rue de l'Étang, 77240 Vert-Saint-Denis</li>
+                                    <li>5 avenue du Général-de-Gaulle, 77130 Montereau-Fault-Yonne</li>
+                                    <li>11 avenue du Noyer-Lambert, 91300 Massy</li>
                                 </ul>
                             </dd>
-
                             <dt>Téléphones</dt>
                             <dd>
                                 <ul>
@@ -590,7 +549,6 @@
                                     </li>
                                 </ul>
                             </dd>
-
                             <dt>Courriels</dt>
                             <dd>
                                 <ul>
@@ -612,7 +570,6 @@
                                 </ul>
                             </dd>
                         </dl>
-
                         <p>
                             <a href="https://www.parolesdefemmes-lerelais.com/">
                                 Consulter le site officiel
@@ -628,29 +585,21 @@
                     <article id="association-women-safe">
                         <h4>Women Safe &amp; Children – Yvelines</h4>
                         <p>
-                            Accompagnement psychologique, juridique
-                            et médical par une équipe pluridisciplinaire.
+                            Accompagnement psychologique, juridique et médical
+                            par une équipe pluridisciplinaire.
                         </p>
-
                         <dl>
                             <dt>Domaine d'aide</dt>
                             <dd>Violences faites aux femmes et aux enfants</dd>
-
                             <dt>Type d'accueil</dt>
                             <dd>Accueil sur rendez-vous</dd>
-
                             <dt>Adresse</dt>
                             <dd>9 rue Armagis, 78100 Saint-Germain-en-Laye</dd>
-
                             <dt>Téléphone</dt>
                             <dd><a href="tel:0139108535">01 39 10 85 35</a></dd>
-
                             <dt>Modalités</dt>
-                            <dd>
-                                Demande de rendez-vous via le site officiel.
-                            </dd>
+                            <dd>Demande de rendez-vous via le site officiel.</dd>
                         </dl>
-
                         <p>
                             <a href="https://www.women-safe.org/yvelines">
                                 Consulter le site officiel
@@ -664,30 +613,24 @@
                             Information juridique, accompagnement
                             et orientation dans les démarches.
                         </p>
-
                         <dl>
                             <dt>Domaine d'aide</dt>
                             <dd>Accès aux droits et violences</dd>
-
                             <dt>Type d'accueil</dt>
                             <dd>Adresse de contact et permanences</dd>
-
                             <dt>Adresse indiquée</dt>
                             <dd>
                                 Espace Média, Le Technoparc,
                                 3 rue Gustave-Eiffel, 78300 Poissy
                             </dd>
-
                             <dt>Téléphone</dt>
                             <dd><a href="tel:0130742101">01 30 74 21 01</a></dd>
-
                             <dt>Courriel</dt>
                             <dd>
                                 <a href="mailto:cidffdesyvelines@gmail.com">
                                     cidffdesyvelines@gmail.com
                                 </a>
                             </dd>
-
                             <dt>Horaires</dt>
                             <dd>
                                 Accueil téléphonique du lundi au vendredi,
@@ -695,7 +638,6 @@
                                 Plusieurs permanences dans le département.
                             </dd>
                         </dl>
-
                         <p>
                             <a href="https://yvelines.cidff.info/liste-des-permanences/">
                                 Consulter les permanences
@@ -711,37 +653,29 @@
                     <article id="association-lea">
                         <h4>Léa Solidarité Femmes</h4>
                         <p>
-                            Accueil de jour et accompagnement
-                            des femmes victimes de violences
-                            et de leurs enfants.
+                            Accueil de jour et accompagnement des femmes
+                            victimes de violences et de leurs enfants.
                         </p>
-
                         <dl>
                             <dt>Domaine d'aide</dt>
                             <dd>Violences conjugales et intrafamiliales</dd>
-
                             <dt>Type d'accueil</dt>
                             <dd>Accueil de jour</dd>
-
                             <dt>Adresse</dt>
                             <dd>21 rue d'Yerres, 91230 Montgeron</dd>
-
                             <dt>Téléphone</dt>
                             <dd>
                                 <a href="tel:0650179179">06 50 17 91 79</a>
-                                (écoute)
-                                et
+                                (écoute) et
                                 <a href="tel:0169459095">01 69 45 90 95</a>
                                 (standard)
                             </dd>
-
                             <dt>Courriel</dt>
                             <dd>
                                 <a href="mailto:contact@leasolidaritefemmes.fr">
                                     contact@leasolidaritefemmes.fr
                                 </a>
                             </dd>
-
                             <dt>Horaires</dt>
                             <dd>
                                 Écoute 7 jours sur 7, de 9 h à 17 h.
@@ -749,7 +683,6 @@
                                 avec ou sans rendez-vous.
                             </dd>
                         </dl>
-
                         <p>
                             <a href="https://solidaritefemmes-idf.org/les-associations-membres/">
                                 Consulter la page de l'association
@@ -764,29 +697,23 @@
                             soutien psychologique et hébergement
                             des femmes, avec ou sans enfants.
                         </p>
-
                         <dl>
                             <dt>Domaine d'aide</dt>
                             <dd>Violences conjugales</dd>
-
                             <dt>Type d'accueil</dt>
                             <dd>Accueil sur rendez-vous</dd>
-
                             <dt>Adresse</dt>
                             <dd>
-                                10 quai de la Borde, bâtiment A2,
-                                91130 Ris-Orangis
+                                10 quai de la Borde,
+                                bâtiment A2, 91130 Ris-Orangis
                             </dd>
-
                             <dt>Téléphone</dt>
                             <dd>
                                 <a href="tel:0170589330">01 70 58 93 30</a>
-                                (écoute)
-                                et
+                                (écoute) et
                                 <a href="tel:0170589337">01 70 58 93 37</a>
                                 (rendez-vous)
                             </dd>
-
                             <dt>Courriel</dt>
                             <dd>
                                 <a href="mailto:femmes-solidarite91@comjeun.fr">
@@ -794,7 +721,6 @@
                                 </a>
                             </dd>
                         </dl>
-
                         <p>
                             <a href="https://www.comjeun.fr/">
                                 Consulter le site officiel
@@ -811,29 +737,22 @@
                         <h4>L'Escale Solidarité Femmes</h4>
                         <p>
                             Écoute, accompagnement, mise à l'abri
-                            et hébergement des femmes victimes
-                            de violences.
+                            et hébergement des femmes victimes de violences.
                         </p>
-
                         <dl>
                             <dt>Domaine d'aide</dt>
                             <dd>Violences conjugales</dd>
-
                             <dt>Type d'accueil</dt>
                             <dd>Adresse de contact</dd>
-
                             <dt>Adresse indiquée</dt>
                             <dd>6 allée Frantz-Fanon, 92230 Gennevilliers</dd>
-
                             <dt>Téléphone</dt>
                             <dd>
                                 <a href="tel:0147330953">01 47 33 09 53</a>
-                                (standard)
-                                et
+                                (standard) et
                                 <a href="tel:0147914844">01 47 91 48 44</a>
                                 (écoute)
                             </dd>
-
                             <dt>Courriel</dt>
                             <dd>
                                 <a href="mailto:lescale@lescale92.org">
@@ -841,7 +760,6 @@
                                 </a>
                             </dd>
                         </dl>
-
                         <p>
                             <a href="https://www.lescale.asso.fr/">
                                 Consulter le site officiel
@@ -855,26 +773,20 @@
                             Écoute, accompagnement, mise à l'abri
                             et hébergement selon la situation.
                         </p>
-
                         <dl>
                             <dt>Domaine d'aide</dt>
                             <dd>Violences conjugales</dd>
-
                             <dt>Type d'accueil</dt>
                             <dd>Adresse de contact</dd>
-
                             <dt>Adresse indiquée</dt>
                             <dd>142 avenue de Verdun, 92320 Châtillon</dd>
-
                             <dt>Téléphone</dt>
                             <dd>
                                 <a href="tel:0147369648">01 47 36 96 48</a>
-                                (standard)
-                                et
+                                (standard) et
                                 <a href="tel:0147914844">01 47 91 48 44</a>
                                 (écoute)
                             </dd>
-
                             <dt>Courriel</dt>
                             <dd>
                                 <a href="mailto:accueil@centrefloratristan.org">
@@ -882,7 +794,6 @@
                                 </a>
                             </dd>
                         </dl>
-
                         <p>
                             <a href="https://www.centrefloratristan.org/">
                                 Consulter le site officiel
@@ -902,35 +813,29 @@
                             et accompagnement dans les démarches.
                             Possibilité de venir avec ses enfants.
                         </p>
-
                         <dl>
                             <dt>Domaine d'aide</dt>
                             <dd>Violences conjugales</dd>
-
                             <dt>Type d'accueil</dt>
                             <dd>Lieu d'accueil et d'orientation</dd>
-
                             <dt>Adresse</dt>
                             <dd>3 allée du Moulin, 93140 Bondy</dd>
-
                             <dt>Téléphone</dt>
-                            <dd><a href="tel:0148486227">01 48 48 62 27</a></dd>
-
+                            <dd>
+                                <a href="tel:0148486227">01 48 48 62 27</a>
+                            </dd>
                             <dt>Courriel</dt>
                             <dd>
                                 <a href="mailto:association@sosfemmes93.fr">
                                     association@sosfemmes93.fr
                                 </a>
                             </dd>
-
                             <dt>Horaires</dt>
                             <dd>
-                                Écoute du lundi au vendredi,
-                                de 14 h à 17 h.
+                                Écoute du lundi au vendredi, de 14 h à 17 h.
                                 Accueil collectif sans rendez-vous.
                             </dd>
                         </dl>
-
                         <p>
                             <a href="https://sosfemmes93.fr/vous-etes-victime/">
                                 Consulter le site officiel
@@ -945,27 +850,22 @@
                             et juridique des filles et jeunes femmes
                             de 15 à 25 ans, à Paris et en Seine-Saint-Denis.
                         </p>
-
                         <dl>
                             <dt>Domaine d'aide</dt>
                             <dd>Violences sexistes et sexuelles</dd>
-
                             <dt>Type d'accueil</dt>
                             <dd>Lieu d'accueil et d'orientation</dd>
-
                             <dt>Départements concernés</dt>
                             <dd>Paris (75) et Seine-Saint-Denis (93)</dd>
-
                             <dt>Adresse</dt>
                             <dd>
                                 Maison des associations,
-                                79 bis avenue Galliéni,
-                                93170 Bagnolet
+                                79 bis avenue Galliéni, 93170 Bagnolet
                             </dd>
-
                             <dt>Téléphone</dt>
-                            <dd><a href="tel:0171295002">01 71 29 50 02</a></dd>
-
+                            <dd>
+                                <a href="tel:0171295002">01 71 29 50 02</a>
+                            </dd>
                             <dt>Courriel</dt>
                             <dd>
                                 <a href="mailto:accueil@lao.associationpowher.org">
@@ -973,7 +873,6 @@
                                 </a>
                             </dd>
                         </dl>
-
                         <p>
                             <a href="https://associationpowher.org/">
                                 Consulter le site officiel
@@ -993,33 +892,26 @@
                             juridique et psychologique
                             et dispositifs d'hébergement.
                         </p>
-
                         <dl>
                             <dt>Domaine d'aide</dt>
                             <dd>Violences conjugales</dd>
-
                             <dt>Type d'accueil</dt>
                             <dd>Maison Solidarité Femmes 94</dd>
-
                             <dt>Adresse</dt>
                             <dd>136 rue de Paris, 94220 Charenton-le-Pont</dd>
-
                             <dt>Téléphone</dt>
                             <dd>
                                 <a href="tel:0149771034">01 49 77 10 34</a>
-                                (écoute)
-                                et
+                                (écoute) et
                                 <a href="tel:0149775212">01 49 77 52 12</a>
                                 (standard)
                             </dd>
-
                             <dt>Courriel</dt>
                             <dd>
                                 <a href="mailto:contact@tremplin94.org">
                                     contact@tremplin94.org
                                 </a>
                             </dd>
-
                             <dt>Horaires</dt>
                             <dd>
                                 Écoute du lundi au vendredi, de 13 h à 17 h.
@@ -1027,7 +919,6 @@
                                 et de 13 h 30 à 17 h.
                             </dd>
                         </dl>
-
                         <p>
                             <a href="https://tremplin94-solidaritefemmes.org/">
                                 Consulter le site officiel
@@ -1038,41 +929,35 @@
                     <article id="association-cidff-94">
                         <h4>CIDFF du Val-de-Marne</h4>
                         <p>
-                            Information juridique, consultations
-                            psychologiques et permanences
-                            dans le département.
+                            Information juridique, consultations psychologiques
+                            et permanences dans le département.
                         </p>
-
                         <dl>
                             <dt>Domaine d'aide</dt>
                             <dd>Accès aux droits et violences</dd>
-
                             <dt>Type d'accueil</dt>
                             <dd>Permanence</dd>
-
                             <dt>Adresse indiquée</dt>
                             <dd>
                                 5–7 rue Paul-Vaillant-Couturier,
                                 94380 Bonneuil-sur-Marne
                             </dd>
-
                             <dt>Téléphone</dt>
-                            <dd><a href="tel:0143979690">01 43 97 96 90</a></dd>
-
+                            <dd>
+                                <a href="tel:0143979690">01 43 97 96 90</a>
+                            </dd>
                             <dt>Courriel</dt>
                             <dd>
                                 <a href="mailto:contact@cidff94.fr">
                                     contact@cidff94.fr
                                 </a>
                             </dd>
-
                             <dt>Modalités</dt>
                             <dd>
                                 Consulter la liste des permanences
                                 pour connaître les horaires.
                             </dd>
                         </dl>
-
                         <p>
                             <a href="https://valdemarne.cidff.info/liste-des-permanences/">
                                 Consulter les permanences
@@ -1088,32 +973,25 @@
                     <article id="association-du-cote-des-femmes">
                         <h4>Du Côté des Femmes</h4>
                         <p>
-                            Accueil, soutien psychologique,
-                            information juridique et groupes de parole,
-                            notamment autour des cyberviolences.
+                            Accueil, soutien psychologique, information juridique
+                            et groupes de parole, notamment autour des cyberviolences.
                         </p>
-
                         <dl>
                             <dt>Domaine d'aide</dt>
                             <dd>Violences et cyberviolences</dd>
-
                             <dt>Type d'accueil</dt>
                             <dd>Maison des Femmes</dd>
-
                             <dt>Adresse</dt>
                             <dd>21 avenue des Genottes, 95800 Cergy</dd>
-
                             <dt>Téléphone</dt>
                             <dd>
                                 <a href="tel:0130731833">01 30 73 18 33</a>
                                 (Maison des Femmes),
                                 <a href="tel:0184244234">01 84 24 42 34</a>
-                                (urgence)
-                                et
+                                (urgence) et
                                 <a href="tel:0633849784">06 33 84 97 84</a>
                                 (SMS)
                             </dd>
-
                             <dt>Courriel</dt>
                             <dd>
                                 <a href="mailto:direction@ducotedesfemmes.asso.fr">
@@ -1121,7 +999,6 @@
                                 </a>
                             </dd>
                         </dl>
-
                         <p>
                             <a href="https://www.ducotedesfemmes.asso.fr/">
                                 Consulter le site officiel
@@ -1136,36 +1013,29 @@
                             des femmes victimes de violences
                             et de leurs enfants.
                         </p>
-
                         <dl>
                             <dt>Domaine d'aide</dt>
                             <dd>Violences faites aux femmes</dd>
-
                             <dt>Type d'accueil</dt>
                             <dd>Accueil physique</dd>
-
                             <dt>Adresse</dt>
                             <dd>
                                 12 avenue des Béguines,
                                 bâtiment Cervier 2, 95800 Cergy
                             </dd>
-
                             <dt>Téléphone</dt>
-                            <dd><a href="tel:0185770100">01 85 77 01 00</a></dd>
-
+                            <dd>
+                                <a href="tel:0185770100">01 85 77 01 00</a>
+                            </dd>
                             <dt>Courriel</dt>
                             <dd>
                                 <a href="mailto:contact@maisonsolidaritefemmes95.fr">
                                     contact@maisonsolidaritefemmes95.fr
                                 </a>
                             </dd>
-
                             <dt>Modalités</dt>
-                            <dd>
-                                Permanence à Sarcelles sur rendez-vous.
-                            </dd>
+                            <dd>Permanence à Sarcelles sur rendez-vous.</dd>
                         </dl>
-
                         <p>
                             <a href="https://maisonsolidaritefemmes95.fr/index.php/contactez-nous/">
                                 Consulter le site officiel
@@ -1194,7 +1064,7 @@
                 </p>
             </aside>
 
-            <!-- FIABILITÉ DES SOURCES -->
+            <!-- FIABILITÉ DES INFORMATIONS -->
             <section id="fiabilite">
                 <h2>Fiabilité des informations</h2>
 
@@ -1215,13 +1085,41 @@
         </article>
     </main>
 
-    <!-- PIED DE PAGE -->
+    <!-- PIED DE PAGE COMMUN -->
     <footer id="pied-de-page">
-        <p>© 2026 - Projet universitaire - Femmes et cyberviolences.</p>
-        <p><a href="mentions-legales.html">Mentions légales</a></p>
-        <p><a href="confidentialite.html">Politique de confidentialité</a></p>
-        <p><a href="contacts.html">Nous contacter</a></p>
-        <!-- Licence de réutilisation à compléter -->
+
+        <p>
+            © 2026 - Elles en Ligne - Projet universitaire
+            de Narjis Nouri et Ann Jessica Dunston.
+        </p>
+
+        <p>
+            <a href="mentions-legales.html">
+                Mentions légales
+            </a>
+        </p>
+
+        <p>
+            <a href="confidentialite.html">
+                Politique de confidentialité
+            </a>
+        </p>
+
+        <p>
+            <a href="mailto:Narjis.Nouri@etu.univ-paris1.fr,Ann-Jessica.Dunston-Jeyakumar@etu.univ-paris1.fr?subject=Contact%20-%20Elles%20en%20Ligne&amp;body=Bonjour%20Narjis%20et%20Jessica%2C%0A%0A">
+                Nous contacter
+            </a>
+        </p>
+
+        <p>
+            Contenus originaux :
+            <a href="https://creativecommons.org/licenses/by/4.0/deed.fr"
+               rel="license">
+                CC BY 4.0
+            </a>.
+            Les ressources extérieures conservent leurs propres licences.
+        </p>
+
     </footer>
 
 </body>
