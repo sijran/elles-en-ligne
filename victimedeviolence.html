@@ -1,176 +1,1148 @@
+
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Premières démarches à effectuer en cas de violences en ligne : conserver les preuves, sécuriser vos comptes, signaler les contenus abusifs et demander de l’aide pour protéger vos droits et votre sécurité.">
-    <title>Victime de violences en ligne : quelles sont les premières démarches à entreprendre ?</title>
-	
-      <!-- Lien vers la feuille de style CSS -->
+
+    <meta name="description"
+          content="Victime de cyberviolences ? Découvrez les démarches pour vous protéger, conserver les preuves, signaler les violences, déposer plainte et trouver une association.">
+
+    <title>Victime de cyberviolences : que faire ? - Elles en Ligne</title>
+
+    <!-- Feuille de style actuelle du site -->
     <link rel="stylesheet" href="style.css">
-</head>
 
-	<script>
-document.addEventListener("DOMContentLoaded", function () {
+    <!-- JavaScript limité au fonctionnement des menus -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
 
-    const menus = document.querySelectorAll(".menu-deroulant");
+            const menus = document.querySelectorAll(".menu-deroulant");
 
-    menus.forEach(function (menu) {
+            menus.forEach(function (menu) {
 
-        // Ouverture au passage de la souris
-        menu.addEventListener("mouseenter", function () {
-            menus.forEach(function (autreMenu) {
-                autreMenu.open = (autreMenu === menu);
-            });
-        });
+                menu.addEventListener("mouseenter", function () {
+                    menus.forEach(function (autreMenu) {
+                        autreMenu.open = (autreMenu === menu);
+                    });
+                });
 
-        // Fermeture lorsque la souris quitte la rubrique
-        menu.addEventListener("mouseleave", function () {
-            menu.open = false;
-        });
+                menu.addEventListener("mouseleave", function () {
+                    menu.open = false;
+                });
 
-        // Fermeture des autres menus lorsqu'un menu est ouvert
-        menu.addEventListener("toggle", function () {
-            if (menu.open) {
-                menus.forEach(function (autreMenu) {
-                    if (autreMenu !== menu) {
-                        autreMenu.open = false;
+                menu.addEventListener("toggle", function () {
+                    if (menu.open) {
+                        menus.forEach(function (autreMenu) {
+                            if (autreMenu !== menu) {
+                                autreMenu.open = false;
+                            }
+                        });
                     }
                 });
-            }
+
+            });
+
         });
+    </script>
+</head>
 
-    });
+<body>
 
-});
-</script>
+    <!-- EN-TÊTE DU SITE -->
+    <header class="entete-site">
 
-	    <!-- EN-TÊTE : TITRE ET TEXTE  -->
+        <div class="presentation-site">
+            <h1>Elles en Ligne</h1>
+            <p>
+                S'informer, se protéger et trouver de l'aide
+                face aux cyberviolences.
+            </p>
+        </div>
 
-    <er class="entete-site">
+        <!-- NAVIGATION PRINCIPALE -->
+        <nav class="navigation-principale"
+             aria-label="Navigation principale">
 
-    <div class="presentation-site">
-        <h1>Femmes et cyberviolences</h1>
-        <p>S'informer, se protéger et trouver de l'aide en Île-de-France.</p>
-    </div>
+            <!-- Bouton Accueil -->
+            <a href="index.html"
+               class="bouton-accueil"
+               aria-label="Retour à l'accueil"
+               title="Accueil">
 
-    <!-- MENU PRINCIPAL -->
-    <nav class="navigation-principale" aria-label="Navigation principale">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="23"
+                     height="23"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
 
-		 <!-- BOUTON ACCUEIL AVEC LOGO MAISON -->
-    <a href="index.html"
-       class="bouton-accueil"
-       aria-label="Retour à l'accueil"
-       title="Accueil">
+                    <path d="m3 10 9-7 9 7"/>
+                    <path d="M5 9v12h14V9"/>
+                    <path d="M9 21v-7h6v7"/>
+                </svg>
+            </a>
 
-        <svg xmlns="http://www.w3.org/2000/svg"
-             width="23"
-             height="23"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="1.8"
-             stroke-linecap="round"
-             stroke-linejoin="round"
-             aria-hidden="true">
+            <details class="menu-deroulant">
+                <summary>Trouver de l'aide</summary>
+                <ul>
+                    <li>
+                        <a href="associations.html">Associations</a>
+                    </li>
+                    <li>
+                        <a href="ressources.html">Ressources</a>
+                    </li>
+                </ul>
+            </details>
 
-            <path d="m3 10 9-7 9 7"/>
-            <path d="M5 9v12h14V9"/>
-            <path d="M9 21v-7h6v7"/>
+            <details class="menu-deroulant">
+                <summary>Comprendre ses droits</summary>
+                <ul>
+                    <li>
+                        <a href="droits.html">Comprendre ses droits</a>
+                    </li>
+                    <li>
+                        <a href="chronologie.html">Chronologie</a>
+                    </li>
+                </ul>
+            </details>
 
-        </svg>
+            <details class="menu-deroulant">
+                <summary>Se protéger et prévenir</summary>
+                <ul>
+                    <li>
+                        <a href="prevention.html">
+                            Prévention et protection
+                        </a>
+                    </li>
+                </ul>
+            </details>
 
-    </a>
+            <details class="menu-deroulant">
+                <summary>Faire face aux violences</summary>
+                <ul>
+                    <li>
+                        <a href="victimedeviolence.html"
+                           aria-current="page">
+                            Victime de violences
+                        </a>
+                    </li>
+                </ul>
+            </details>
 
-        <details class="menu-deroulant">
-            <summary>Trouver de l'aide</summary>
-            <ul>
-                <li><a href="associations.html">Associations</a></li>
-                <li><a href="ressources.html">Ressources</a></li>
-            </ul>
-        </details>
+        </nav>
+    </header>
 
-        <details class="menu-deroulant">
-            <summary>Comprendre ses droits</summary>
-            <ul>
-                <li><a href="droits.html">Comprendre ses droits</a></li>
-                <li><a href="chronologie.html">Chronologie</a></li>
-            </ul>
-        </details>
-
-        <details class="menu-deroulant">
-            <summary>Se protéger et prévenir</summary>
-            <ul>
-                <li><a href="prevention.html">Prévention</a></li>
-                <li><a href="protegersescomptes.html">Protéger ses comptes</a></li>
-            </ul>
-        </details>
-
-        <details class="menu-deroulant">
-            <summary>Faire face aux violences</summary>
-            <ul>
-                <li><a href="victimedeviolence.html">Victime de violences</a></li>
-                <li><a href="demarchespoursignaler.html">Signaler les violences</a></li>
-                <li><a href="violenceenligne.html">Violences en ligne</a></li>
-            </ul>
-        </details>
-         </nav>
-	</header>
-
-	 <!-- CONTENU SPÉCIFIQUE À CETTE PAGE -->
+    <!-- CONTENU PRINCIPAL -->
     <main class="pages-contenu">
 
-<body> 
-    <article>
-		<h1>Victime de violences en ligne : quelles sont les premières démarches à entreprendre ?</h1>
-        <p>Cyberharcèlement, menaces, insultes sexistes, diffusion de photos intimes sans consentement, chantage ou usurpation d'identité… Les violences en ligne peuvent avoir des conséquences importantes sur la vie quotidienne et le sentiment de sécurité.</p>
- 		<p>Lorsqu'on en est victime, il n'est pas toujours facile de savoir comment réagir. Voici quelques premières démarches pour se protéger, conserver des preuves et obtenir de l'aide.</p>
-        <h2>1. Ne pas rester seule face aux violences</h2>
-        <p>La première étape est d'en parler à une personne de confiance ou à une association spécialisée. Être écoutée et accompagnée permet de mieux comprendre la situation et d'envisager les démarches adaptées.</p>
-        <p><strong>Vous n'êtes pas responsable des violences que vous subissez.</strong></p>
-        <h2>Conserver les preuves</h2>
-       <p>Avant de bloquer un compte ou de supprimer un contenu, pensez à conserver les éléments qui pourront être utiles :
-       <ul>
-       	<li>Faire des captures d'écran des messages, commentaires et publications.</li>
-       	<li>Conserver les liens des profils et des contenus concernés.</li>
-       	<li>Noter les dates et les heures des faits.</li>
-       	<li>Garder les courriels et les messages reçus.</li>
-       	<li>Recueillir les témoignages éventuels.</li>
-       </ul>
-       	Ces éléments pourront servir lors d'un signalement ou d'un dépôt de plainte.</p>
-        <h2>3. Signaler les contenus et les comptes</h2>
-        <p>Les réseaux sociaux disposent de dispositifs pour signaler les menaces, le harcèlement, les comptes malveillants et les publications diffusées sans consentement.</p>
-    	<p>Vous pouvez également demander le retrait des contenus auprès des plateformes.</p>
-		<p>Selon la nature des faits, un signalement peut être effectué sur PHAROS.</p>
-        <h2>4. Sécuriser ses comptes et ses appareils</h2>
-        <p>Si vous soupçonnez un piratage ou une surveillance :
-        	<ul>
-        		<li> Vérifiez les appareils connectés à vos comptes.</li>
-				<li> Modifiez vos mots de passe depuis un appareil sûr.</li>
-				<li> Activez la double authentification.</li>
-				<li> Contrôlez les paramètres de confidentialité et de géolocalisation.</li>
-			</ul>
-        <strong>Attention :</strong> si votre conjoint ou ex-conjoint surveille vos activités numériques, certains changements peuvent l'alerter. Avant d'agir, demandez conseil à une association spécialisée.</p>
-        <h2>5. Connaître ses droits et déposer plainte</h2>
-		<p>Les violences en ligne peuvent constituer des infractions pénales. Vous pouvez déposer plainte dans un commissariat ou une brigade de gendarmerie, même si vous ne connaissez pas l'identité de l'auteur (plainte contre X).</p>
-		<p>Vous pouvez également demander conseil aux forces de l'ordre via le tchat de signalement du cyberharcèlement.</p>
-		<p> Où trouver de l'aide ?
-			<ul> 
-				<li>3919 – Violences Femmes Info : écoute et orientation des femmes victimes de violences. Ce numéro n'est pas un service d'urgence.</li>
-				<li>116 006 – France Victimes : information et accompagnement des victimes d'infractions.</li>
-				<li>3018 : aide aux victimes de harcèlement et de violences numériques, notamment les jeunes.</li>
-				<li>17 ou 112 : en cas de danger immédiat.</li>
-			</ul>
-		Vous pouvez également vous rapprocher d'une association féministe ou spécialisée dans les violences faites aux femmes en Île-de-France.</p>
-		<p><strong>Vous avez le droit d'être protégée, crue et accompagnée. Vous n'avez pas à affronter seule les violences numériques.<strong></p>
+        <article>
+
+            <!-- INTRODUCTION -->
+            <header class="introduction-page">
+
+                <h2>Victime de cyberviolences : que faire ?</h2>
+
+                <p>
+                    Cyberharcèlement, menaces, insultes sexistes,
+                    diffusion d'images intimes sans consentement,
+                    chantage ou usurpation d'identité :
+                    les violences en ligne peuvent prendre
+                    différentes formes.
+                </p>
+
+                <p>
+                    Lorsqu'on est confrontée à ces situations,
+                    il n'est pas toujours facile de savoir
+                    comment réagir.
+                    Cette page présente les principales démarches
+                    pour se protéger, conserver des preuves,
+                    signaler les faits et trouver de l'aide.
+                </p>
+
+                <p>
+                    <strong>
+                        La priorité est de préserver votre sécurité
+                        physique et psychologique.
+                    </strong>
+                </p>
+
+            </header>
+
+            <!-- SOMMAIRE -->
+            <nav aria-label="Sommaire des démarches">
+
+                <h2>Sur cette page</h2>
+
+                <ol>
+                    <li>
+                        <a href="#securite">
+                            Se mettre en sécurité
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#preuves">
+                            Conserver les preuves
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#signaler">
+                            Signaler un contenu
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#bloquer">
+                            Bloquer un compte
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#pharos">
+                            Signaler un contenu illégal
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#plainte">
+                            Porter plainte
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#surveillance">
+                            Réagir en cas de surveillance numérique
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#video">
+                            Vidéo explicative
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#aide">
+                            Trouver de l'aide
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#sources">
+                            Sources
+                        </a>
+                    </li>
+                </ol>
+
+            </nav>
+
+            <!-- INFORMATIONS D'URGENCE -->
+            <aside id="urgence"
+                   aria-labelledby="titre-urgence">
+
+                <h2 id="titre-urgence">
+                    En cas de danger immédiat
+                </h2>
+
+                <p>
+                    Si vous êtes en danger,
+                    appelez le
+                    <strong><a href="tel:17">17</a></strong>
+                    ou le
+                    <strong><a href="tel:112">112</a></strong>.
+                </p>
+
+                <p>
+                    Si vous ne pouvez pas parler,
+                    vous pouvez contacter le
+                    <a href="https://www.info.urgence114.fr/">
+                        114
+                    </a>,
+                    notamment par SMS.
+                </p>
+
+                <p>
+                    Ces dispositifs sont destinés
+                    aux situations d'urgence.
+                </p>
+
+            </aside>
+
+            <!-- 1. SÉCURITÉ -->
+            <section id="securite">
+
+                <h2>1. Se mettre en sécurité</h2>
+
+                <p>
+                    Face aux cyberviolences,
+                    il est important de ne pas réagir
+                    dans la précipitation.
+                    Certaines actions peuvent involontairement
+                    aggraver une situation dangereuse.
+                </p>
+
+                <h3>Parler à une personne de confiance</h3>
+
+                <p>
+                    Vous pouvez vous adresser à une personne
+                    de confiance, à une professionnelle
+                    ou à une association spécialisée.
+                </p>
+
+                <p>
+                    Un accompagnement permet de mieux comprendre
+                    la situation et d'envisager les démarches
+                    les plus adaptées.
+                </p>
+
+                <h3>Évaluer les risques avant d'agir</h3>
+
+                <p>
+                    Si vous pensez être surveillée ou contrôlée
+                    par un conjoint, un ex-conjoint
+                    ou une autre personne :
+                </p>
+
+                <ul>
+                    <li>
+                        Évitez de confronter directement
+                        la personne si cela risque
+                        de provoquer une réaction violente.
+                    </li>
+
+                    <li>
+                        Ne bloquez pas immédiatement
+                        ses comptes si cette action
+                        peut vous mettre davantage en danger.
+                    </li>
+
+                    <li>
+                        Ne modifiez pas tous vos mots de passe
+                        ou vos paramètres de confidentialité
+                        sans avoir évalué les conséquences possibles.
+                    </li>
+
+                    <li>
+                        Ne supprimez pas précipitamment
+                        les messages ou applications suspects.
+                    </li>
+                </ul>
+
+                <p>
+                    <strong>Attention :</strong>
+                    certains changements sur un téléphone
+                    ou un compte peuvent être visibles
+                    par la personne qui exerce les violences.
+                </p>
+
+                <h3>Utiliser un appareil sûr</h3>
+
+                <p>
+                    Si vous suspectez une surveillance
+                    de votre téléphone ou de votre ordinateur,
+                    privilégiez un appareil auquel
+                    cette personne n'a pas accès
+                    pour effectuer vos recherches
+                    et contacter une association.
+                </p>
+
+                <p>
+                    La navigation privée ne garantit pas
+                    l'absence de surveillance,
+                    notamment si l'appareil lui-même
+                    est compromis.
+                </p>
+
+            </section>
+
+            <!-- 2. PREUVES -->
+            <section id="preuves">
+
+                <h2>2. Conserver les preuves</h2>
+
+                <p>
+                    Les preuves peuvent être utiles
+                    pour effectuer un signalement,
+                    demander le retrait d'un contenu
+                    ou déposer plainte.
+                </p>
+
+                <p>
+                    Dans la mesure du possible,
+                    conservez les éléments suivants :
+                </p>
+
+                <ul>
+                    <li>
+                        Des captures d'écran
+                        des messages, commentaires
+                        et publications concernés.
+                    </li>
+
+                    <li>
+                        Les liens vers les profils,
+                        les comptes et les contenus.
+                    </li>
+
+                    <li>
+                        Les dates et les heures
+                        auxquelles les faits se sont produits.
+                    </li>
+
+                    <li>
+                        Les courriels, SMS
+                        et autres messages reçus.
+                    </li>
+
+                    <li>
+                        Les éventuels témoignages
+                        de personnes ayant constaté les faits.
+                    </li>
+                </ul>
+
+                <h3>Protéger les éléments recueillis</h3>
+
+                <p>
+                    Lorsque cela est possible,
+                    conservez les preuves
+                    dans un espace sécurisé
+                    auquel la personne soupçonnée
+                    ne peut pas accéder.
+                </p>
+
+                <p>
+                    Évitez de modifier les documents originaux
+                    et conservez les informations
+                    permettant de comprendre
+                    le contexte des faits.
+                </p>
+
+                <p>
+                    <strong>
+                        Ne prenez pas de risques
+                        pour récupérer des preuves.
+                        Votre sécurité reste prioritaire.
+                    </strong>
+                </p>
+
+            </section>
+
+            <!-- 3. SIGNALEMENT SUR LES PLATEFORMES -->
+            <section id="signaler">
+
+                <h2>3. Signaler un contenu ou un compte</h2>
+
+                <p>
+                    La plupart des réseaux sociaux
+                    et plateformes numériques proposent
+                    des outils permettant de signaler
+                    une publication ou un compte.
+                </p>
+
+                <p>
+                    Le signalement permet d'informer
+                    la plateforme qu'un contenu
+                    pourrait enfreindre ses règles
+                    ou être contraire à la loi.
+                </p>
+
+                <h3>Comment effectuer un signalement ?</h3>
+
+                <p>
+                    La procédure varie selon les plateformes,
+                    mais les étapes sont généralement
+                    les suivantes :
+                </p>
+
+                <ol>
+                    <li>
+                        Ouvrez la publication,
+                        la photographie, la vidéo
+                        ou le commentaire concerné.
+                    </li>
+
+                    <li>
+                        Recherchez le menu des options,
+                        souvent représenté
+                        par trois points.
+                    </li>
+
+                    <li>
+                        Sélectionnez l'option
+                        « Signaler ».
+                    </li>
+
+                    <li>
+                        Choisissez le motif correspondant :
+                        harcèlement, menaces,
+                        insultes, discrimination
+                        ou diffusion non consentie
+                        de contenus intimes.
+                    </li>
+
+                    <li>
+                        Ajoutez des informations complémentaires
+                        si la plateforme le permet.
+                    </li>
+
+                    <li>
+                        Validez le signalement.
+                    </li>
+                </ol>
+
+                <h3>Que se passe-t-il après ?</h3>
+
+                <p>
+                    La plateforme peut examiner
+                    le signalement et décider,
+                    selon ses règles et ses obligations,
+                    de retirer le contenu,
+                    d'en limiter la diffusion
+                    ou de prendre des mesures
+                    concernant le compte.
+                </p>
+
+                <p>
+                    Le signalement ne garantit pas
+                    la suppression du contenu.
+                </p>
+
+                <p>
+                    Il est également important
+                    de rappeler qu'un signalement
+                    auprès d'un réseau social
+                    ne constitue pas un dépôt de plainte.
+                </p>
+
+            </section>
+
+            <!-- 4. BLOQUER UN COMPTE -->
+            <section id="bloquer">
+
+                <h2>4. Bloquer un compte</h2>
+
+                <p>
+                    Le blocage permet de limiter
+                    les interactions avec un utilisateur
+                    sur une plateforme.
+                </p>
+
+                <p>
+                    Pour bloquer un compte,
+                    la procédure habituelle consiste à :
+                </p>
+
+                <ol>
+                    <li>
+                        Ouvrir le profil de la personne concernée.
+                    </li>
+
+                    <li>
+                        Cliquer sur le menu des options,
+                        souvent représenté par trois points.
+                    </li>
+
+                    <li>
+                        Sélectionner « Bloquer ».
+                    </li>
+
+                    <li>
+                        Confirmer le blocage
+                        si la plateforme le demande.
+                    </li>
+                </ol>
+
+                <p>
+                    Selon la plateforme,
+                    le blocage peut empêcher
+                    la personne de vous contacter,
+                    de consulter certaines informations
+                    ou d'interagir avec votre profil.
+                </p>
+
+                <p>
+                    <strong>Attention :</strong>
+                    bloquer un compte
+                    ne supprime pas automatiquement
+                    les contenus déjà publiés.
+                </p>
+
+                <p>
+                    Il peut donc être nécessaire
+                    de signaler également
+                    les publications problématiques.
+                </p>
+
+                <p>
+                    <strong>
+                        Si la personne concernée exerce
+                        des violences ou une surveillance
+                        dans votre entourage,
+                        évaluez les risques avant de la bloquer.
+                    </strong>
+                </p>
+
+            </section>
+
+            <!-- 5. PHAROS -->
+            <section id="pharos">
+
+                <h2>5. Signaler un contenu illégal avec PHAROS</h2>
+
+                <p>
+                    En France, la plateforme officielle
+                    PHAROS permet de signaler
+                    certains contenus ou comportements
+                    potentiellement illicites
+                    rencontrés sur Internet.
+                </p>
+
+                <p>
+                    Elle est notamment destinée
+                    au signalement de contenus publics,
+                    comme certaines menaces,
+                    incitations à la haine,
+                    incitations à la violence
+                    ou publications illicites.
+                </p>
+
+                <h3>Comment utiliser PHAROS ?</h3>
+
+                <ol>
+                    <li>
+                        Rendez-vous sur le portail officiel
+                        de signalement.
+                    </li>
+
+                    <li>
+                        Consultez les catégories de contenus
+                        pouvant être signalés.
+                    </li>
+
+                    <li>
+                        Complétez le formulaire
+                        avec les informations disponibles.
+                    </li>
+
+                    <li>
+                        Transmettez le signalement
+                        selon les instructions du service.
+                    </li>
+                </ol>
+
+                <p>
+                    <a href="https://internet-signalement.gouv.fr/">
+                        Accéder au portail officiel PHAROS
+                    </a>.
+                </p>
+
+                <!-- BOUTON PHAROS : lien direct vers le formulaire officiel -->
+                <p>
+                    <a
+                        href="https://internet-signalement.gouv.fr/etape/contenu"
+                        style="display: inline-block;
+                               background-color: #28134A;
+                               color: #FFFFFF;
+                               padding: 14px 22px;
+                               border-radius: 9px;
+                               text-decoration: none;
+                               font-weight: bold;
+                               text-align: center;
+                               line-height: 1.5;">
+                        Faire un signalement sur PHAROS
+                    </a>
+                </p>
+
+                <h3>Quand utiliser un autre dispositif ?</h3>
+
+                <p>
+                    PHAROS ne constitue pas
+                    une procédure générale de dépôt de plainte
+                    et ne convient pas à toutes les situations.
+                </p>
+
+                <p>
+                    Les messages privés échangés
+                    avec une personne connue
+                    ou les violences nécessitant
+                    une prise en charge individuelle
+                    peuvent relever d'autres démarches,
+                    notamment auprès de la police,
+                    de la gendarmerie
+                    ou d'une association spécialisée.
+                </p>
+
+                <p>
+                    En cas de danger immédiat,
+                    contactez directement
+                    les services d'urgence.
+                </p>
+
+            </section>
+
+            <!-- 6. PLAINTE -->
+            <section id="plainte">
+
+                <h2>6. Connaître ses droits et déposer plainte</h2>
+
+                <p>
+                    Certaines violences commises
+                    au moyen d'Internet
+                    peuvent constituer
+                    des infractions pénales.
+                </p>
+
+                <p>
+                    Il est possible de déposer plainte
+                    dans un commissariat de police
+                    ou une brigade de gendarmerie.
+                </p>
+
+                <p>
+                    Si l'identité de la personne
+                    responsable des faits est inconnue,
+                    une plainte contre X peut être déposée.
+                </p>
+
+                <p>
+                    Les éléments de preuve
+                    que vous avez conservés
+                    peuvent être présentés
+                    lors de cette démarche.
+                </p>
+
+                <h3>Demander conseil aux forces de l'ordre</h3>
+
+                <p>
+                    Le service officiel
+                    de signalement du cyberharcèlement
+                    permet d'échanger en ligne
+                    avec un policier ou un gendarme
+                    afin de recevoir
+                    des premiers conseils.
+                </p>
+
+                <p>
+                    <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/R57286">
+                        Accéder au service de signalement
+                        du cyberharcèlement
+                    </a>.
+                </p>
+
+                <p>
+                    Pour les violences sexistes,
+                    sexuelles ou au sein du couple,
+                    le site gouvernemental
+                    Arrêtons les violences
+                    propose également
+                    un service d'échange
+                    avec les forces de l'ordre.
+                </p>
+
+                <p>
+                    <a href="https://arretonslesviolences.gouv.fr/">
+                        Consulter Arrêtons les violences
+                    </a>.
+                </p>
+
+                <p>
+                    <strong>À retenir :</strong>
+                    signaler un contenu,
+                    demander conseil,
+                    déposer plainte
+                    et obtenir une condamnation
+                    sont des démarches différentes.
+                </p>
+
+                <p>
+                    Pour mieux comprendre
+                    ces distinctions,
+                    consultez notre page
+                    <a href="droits.html">
+                        Comprendre ses droits
+                    </a>.
+                </p>
+
+            </section>
+
+            <!-- 7. SURVEILLANCE NUMÉRIQUE -->
+            <section id="surveillance">
+
+                <h2>7. Réagir en cas de piratage ou de surveillance numérique</h2>
+
+                <p>
+                    Lorsqu'un compte ou un appareil
+                    semble compromis,
+                    les mesures à prendre
+                    dépendent de la situation.
+                </p>
+
+                <h3>En cas de piratage d'un compte</h3>
+
+                <p>
+                    Si vous constatez une connexion inconnue,
+                    des messages envoyés sans votre accord
+                    ou une modification de vos accès,
+                    il peut être nécessaire
+                    de sécuriser le compte.
+                </p>
+
+                <p>
+                    Depuis un appareil de confiance,
+                    et si cela ne vous met pas en danger,
+                    vous pouvez notamment :
+                </p>
+
+                <ul>
+                    <li>
+                        modifier les mots de passe concernés ;
+                    </li>
+
+                    <li>
+                        vérifier les appareils connectés ;
+                    </li>
+
+                    <li>
+                        activer la double authentification ;
+                    </li>
+
+                    <li>
+                        vérifier les coordonnées
+                        de récupération du compte ;
+                    </li>
+
+                    <li>
+                        utiliser la procédure officielle
+                        de récupération de la plateforme.
+                    </li>
+                </ul>
+
+                <h3>En cas de surveillance par un proche</h3>
+
+                <p>
+                    Si vous pensez qu'un conjoint,
+                    un ex-conjoint ou une autre personne
+                    surveille vos comptes ou vos appareils,
+                    les précautions peuvent être différentes.
+                </p>
+
+                <ul>
+                    <li>
+                        Privilégiez un appareil sûr
+                        pour demander conseil.
+                    </li>
+
+                    <li>
+                        Évitez les modifications soudaines
+                        qui pourraient alerter
+                        la personne concernée.
+                    </li>
+
+                    <li>
+                        Ne réinitialisez pas immédiatement
+                        un téléphone suspect
+                        si cela risque de supprimer
+                        des preuves ou d'aggraver la situation.
+                    </li>
+
+                    <li>
+                        Contactez une association spécialisée
+                        pour évaluer les démarches possibles.
+                    </li>
+                </ul>
+
+                <p>
+                    Il n'existe pas une seule procédure
+                    adaptée à toutes les situations.
+                </p>
+
+                <p>
+                    Pour retrouver les conseils techniques
+                    sur les mots de passe,
+                    les appareils et les réseaux sociaux,
+                    consultez notre page :
+                    <a href="prevention.html">
+                        Prévention et protection
+                    </a>.
+                </p>
+
+            </section>
+
+            <!-- 8. VIDÉO -->
+            <section id="video">
+
+                <h2>8. Vidéo : comprendre les violences en ligne</h2>
+
+                <p>
+                    Cette vidéo complète
+                    les informations présentées
+                    sur les cyberviolences
+                    et les démarches possibles.
+                </p>
+
+                <!-- Vidéo conservée depuis l'ancienne page violenceenligne.html -->
+                <div class="video-container">
+
+                    <iframe
+                        src="https://www.youtube-nocookie.com/embed/zUW3JyLtYsQ"
+                        title="Vidéo explicative sur les violences en ligne, hébergée sur YouTube"
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+
+                </div>
+
+                <p>
+                    Si la vidéo ne s'affiche pas,
+                    vous pouvez
+                    <a href="https://www.youtube.com/watch?v=zUW3JyLtYsQ">
+                        la consulter directement sur YouTube
+                    </a>.
+                </p>
+
+                <p>
+                    Source : vidéo hébergée par YouTube.
+                    Le contenu et les droits associés
+                    restent ceux de son auteur.
+                </p>
+
+            </section>
+
+            <!-- 9. TROUVER DE L'AIDE -->
+            <section id="aide">
+
+                <h2>9. Où trouver de l'aide ?</h2>
+
+                <p>
+                    Plusieurs services peuvent vous informer,
+                    vous écouter ou vous orienter
+                    vers un accompagnement adapté.
+                </p>
+
+                <ul>
+                    <li>
+                        <strong>17 ou 112 :</strong>
+                        <a href="tel:17">17</a>
+                        ou <a href="tel:112">112</a>
+                        en cas de danger immédiat.
+                    </li>
+
+                    <li>
+                        <strong>114 :</strong>
+                        service d'urgence accessible
+                        notamment par SMS
+                        aux personnes ne pouvant
+                        pas téléphoner.
+                        <a href="https://www.info.urgence114.fr/">
+                            Consulter le service
+                        </a>.
+                    </li>
+
+                    <li>
+                        <strong>3919 - Violences Femmes Info :</strong>
+                        <a href="tel:3919">3919</a>.
+                        Écoute et orientation
+                        des femmes victimes de violences.
+                        Ce numéro n'est pas un service d'urgence.
+                    </li>
+
+                    <li>
+                        <strong>116 006 - France Victimes :</strong>
+                        <a href="tel:116006">116 006</a>.
+                        Information et accompagnement
+                        des victimes d'infractions.
+                    </li>
+
+                    <li>
+                        <strong>3018 :</strong>
+                        <a href="tel:3018">3018</a>.
+                        Aide face au cyberharcèlement
+                        et aux violences numériques,
+                        notamment pour les jeunes.
+                    </li>
+                </ul>
+
+                <h3>Les associations en Île-de-France</h3>
+
+                <p>
+                    Des associations spécialisées
+                    peuvent également accompagner
+                    les femmes victimes de violences
+                    et les aider à identifier
+                    les démarches adaptées.
+                </p>
+
+                <p>
+                    Elles en Ligne propose
+                    un répertoire d'associations
+                    avec leurs coordonnées
+                    et une carte interactive.
+                </p>
+
+                <p>
+                    <a href="associations.html">
+                        Consulter notre répertoire d'associations
+                    </a>.
+                </p>
+
+            </section>
+
+            <!-- 10. À RETENIR -->
+            <section id="a-retenir">
+
+                <h2>À retenir</h2>
+
+                <p>
+                    Face aux cyberviolences,
+                    il est possible de conserver
+                    des preuves, de signaler
+                    les contenus concernés,
+                    de déposer plainte
+                    et de demander de l'aide.
+                </p>
+
+                <p>
+                    Ces démarches doivent
+                    être adaptées à chaque situation.
+                    Lorsqu'une personne exerce
+                    une surveillance ou un contrôle,
+                    certaines réactions
+                    peuvent présenter des risques.
+                </p>
+
+                <p>
+                    <strong>
+                        Votre sécurité passe avant
+                        la sécurisation de vos comptes
+                        ou la collecte de preuves.
+                    </strong>
+                </p>
+
+            </section>
+
+            <!-- 11. SOURCES -->
+            <section id="sources">
+
+                <h2>Sources et vérification</h2>
+
+                <p>
+                    Cette page rassemble les contenus
+                    précédemment publiés dans
+                    « Victime de violences »,
+                    « Signaler les violences »
+                    et « Violences en ligne ».
+                </p>
+
+                <p>
+                    Les informations ont été réorganisées
+                    pour éviter les répétitions
+                    et faciliter la compréhension
+                    des différentes démarches.
+                </p>
+
+                <p>
+                    Les ressources institutionnelles
+                    suivantes permettent de vérifier
+                    et d'approfondir les informations :
+                </p>
+
+                <ul>
+                    <li>
+                        <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F32239">
+                            Service Public -
+                            Cyberharcèlement
+                        </a>.
+                    </li>
+
+                    <li>
+                        <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F31979">
+                            Service Public -
+                            Signaler un contenu illégal sur Internet
+                        </a>.
+                    </li>
+
+                    <li>
+                        <a href="https://internet-signalement.gouv.fr/">
+                            Ministère de l'Intérieur -
+                            PHAROS
+                        </a>.
+                    </li>
+
+                    <li>
+                        <a href="https://arretonslesviolences.gouv.fr/">
+                            Arrêtons les violences -
+                            Informations et accompagnement
+                        </a>.
+                    </li>
+
+                    <li>
+                        <a href="https://www.cybermalveillance.gouv.fr/">
+                            Cybermalveillance.gouv.fr -
+                            Sécurité numérique
+                        </a>.
+                    </li>
+                </ul>
+
+                <p>
+                    Les fonctionnalités
+                    et les procédures des plateformes
+                    peuvent évoluer.
+                    Il est recommandé de consulter
+                    leurs pages d'assistance officielles.
+                </p>
+
+            </section>
+
         </article>
-			
-<footer id="pied-de-page">
-    <p>© 2026 - Projet universitaire — Femmes et cyberviolences.</p>
-    <p><a href="mentions-legales.html">Mentions légales</a></p>
-    <p><a href="confidentialite.html">Politique de confidentialité</a> </p>
-        <p><a href="contacts.html">Nous contacter</a></p>
-         <!-- Mentions légales et licence de réutilisation à compléter. -->
-</footer>
+
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer id="pied-de-page">
+
+        <p>
+            © 2026 - Elles en Ligne -
+            Projet universitaire.
+        </p>
+
+        <p>
+            <a href="mentions-legales.html">
+                Mentions légales
+            </a>
+        </p>
+
+        <p>
+            <a href="confidentialite.html">
+                Politique de confidentialité
+            </a>
+        </p>
+
+        <p>
+            <a href="mailto:Narjis.Nouri@etu.univ-paris1.fr,Ann-Jessica.Dunston-Jeyakumar@etu.univ-paris1.fr?subject=Contact%20-%20Elles%20en%20Ligne&amp;body=Bonjour%20Narjis%20et%20Jessica%2C%0A%0A">
+                Nous contacter
+            </a>
+        </p>
+
+        <p>
+            Contenus originaux :
+            <a href="https://creativecommons.org/licenses/by/4.0/deed.fr"
+               rel="license">
+                CC BY 4.0
+            </a>.
+            Les ressources extérieures
+            conservent leurs propres licences.
+        </p>
+
+    </footer>
+
 </body>
 </html>
