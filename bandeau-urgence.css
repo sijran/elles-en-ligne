@@ -1,0 +1,207 @@
+
+/* ELLES EN LIGNE — BANDEAU FIXE DES NUMEROS UTILES
+   HTML5 d'abord : en gros, le contenu est un <aside> dans les pages.
+   La version mobile utilise <details>/<summary>, toujours sans JavaScript - Narjis. */
+
+/* Normalement, le bas du contenu reste accessible malgré le bandeau fixe. */
+body {
+    padding-bottom: 125px;
+}
+
+.bandeau-urgence,
+.bandeau-urgence * {
+    box-sizing: border-box;
+}
+
+.bandeau-urgence {
+    position: fixed;
+    left: 50%;
+    bottom: 10px;
+    transform: translateX(-50%);
+    z-index: 1000;
+    width: min(1200px, calc(100% - 24px));
+    border: 2px solid #28134A;
+    border-radius: 15px;
+    background: #FFF4B8;
+    color: #28134A;
+    box-shadow: 0 7px 25px rgba(40, 19, 74, .22);
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.bandeau-urgence a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    font-weight: 700;
+}
+
+.bandeau-urgence a:focus-visible,
+.bandeau-urgence summary:focus-visible {
+    outline: 3px solid #B64D74;
+    outline-offset: 3px;
+}
+
+.bandeau-urgence-ordinateur {
+    display: grid;
+    grid-template-columns: 1.5fr 1.2fr 1.15fr auto;
+    align-items: stretch;
+    min-height: 104px;
+}
+
+.bandeau-urgence-danger {
+    padding: 14px 19px;
+    background: #28134A;
+    color: #FFFFFF;
+    border-radius: 12px 0 0 12px;
+}
+
+.bandeau-urgence-titre {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+}
+
+.bandeau-urgence-numero {
+    display: block;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.bandeau-urgence-danger a {
+    color: #FFFFFF;
+}
+
+.bandeau-urgence-detail {
+    display: block;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.bandeau-urgence-contact {
+    align-self: center;
+    padding: 12px 17px;
+}
+
+.bandeau-urgence-contact .bandeau-urgence-numero {
+    color: #28134A;
+    font-size: 18px;
+}
+
+.bandeau-urgence-ordinateur .bandeau-urgence-quitter {
+    align-self: center;
+    margin: 10px 15px 10px 0;
+}
+
+.bandeau-urgence-quitter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 15px;
+    min-height: 44px;
+    background: #BF314F;
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+    border-radius: 8px;
+    font-weight: 800;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.bandeau-urgence-quitter:hover {
+    background: #9B1D3A;
+}
+
+/* Le panneau compact est réservé aux écrans mobiles. */
+.bandeau-urgence-telephone {
+    display: none;
+}
+
+@media (max-width: 760px) {
+    body {
+        padding-bottom: 90px;
+    }
+
+    /* Lorsque le volet est ouvert, on peut toujours faire défiler
+       le bas de la page au-dessus du panneau fixe. */
+    body:has(.bandeau-urgence-details[open]) {
+        padding-bottom: 320px;
+    }
+
+    .bandeau-urgence {
+        bottom: 8px;
+        width: calc(100% - 16px);
+        border-radius: 12px;
+        font-size: 13px;
+    }
+
+    .bandeau-urgence-ordinateur {
+        display: none;
+    }
+
+    .bandeau-urgence-telephone {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px;
+        padding: 8px;
+        align-items: end;
+    }
+
+    .bandeau-urgence-details {
+        min-width: 0;
+    }
+
+    .bandeau-urgence-details summary {
+        cursor: pointer;
+        list-style-position: inside;
+        padding: 11px 6px;
+        font-size: 13px;
+        font-weight: 800;
+        line-height: 1.5;
+    }
+
+    .bandeau-urgence-mobile-contenu {
+        max-height: 45vh;
+        overflow-y: auto;
+        margin: 8px 0 4px;
+        padding: 10px 12px;
+        background: #FFFCFA;
+        border-radius: 9px;
+        color: #28134A;
+    }
+
+    .bandeau-urgence-mobile-contenu p {
+        margin: 0 0 11px;
+        text-align: left;
+    }
+
+    .bandeau-urgence-mobile-contenu p:last-child {
+        margin-bottom: 0;
+    }
+
+    .bandeau-urgence-mobile-contenu strong {
+        display: block;
+        margin-bottom: 2px;
+    }
+
+    .bandeau-urgence-telephone .bandeau-urgence-quitter {
+        margin: 0;
+        padding: 10px 11px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 340px) {
+    .bandeau-urgence-details summary {
+        font-size: 12px;
+    }
+
+    .bandeau-urgence-telephone .bandeau-urgence-quitter {
+        padding: 10px 8px;
+        font-size: 11px;
+    }
+}
