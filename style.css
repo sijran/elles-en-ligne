@@ -713,3 +713,19 @@ body > footer#pied-de-page p {
         scroll-behavior: auto;
     }
 }
+
+
+/* Correction de la navigation :
+   je crée cette zone de passage invisible entre les rubriques
+   du menu et leurs sous-menus sur ordinateur. parce que quand je passe la souris dessus ça fait un truc zarb... - Narjis */
+
+@media (min-width: 651px) {
+    .menu-deroulant > ul::before {
+        content: '';
+        position: absolute;
+        top: -9px;
+        left: 0;
+        right: 0;
+        height: 10px;
+    }
+}
