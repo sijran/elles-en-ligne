@@ -1,301 +1,292 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Conseils pour se protéger des cyberviolences faites aux femmes : sécuriser ses comptes, conserver des preuves, signaler des faits et aider une victime.">
-    <title>Sécuriser ses comptes et ses appareils : protéger sa vie privée face aux violences en ligne</title>
-
-      <!-- Lien vers la feuille de style CSS -->
+    <meta name="description" content="Conseils pratiques pour prévenir les cyberviolences : protéger ses comptes, ses appareils, ses réseaux sociaux et réagir en cas de piratage ou de surveillance numérique.">
+    <title>Se protéger des cyberviolences - Elles en Ligne</title>
     <link rel="stylesheet" href="style.css">
-</head>
 
+    <!-- Le JavaScript sert uniquement à gérer l'ouverture des menus du site. -->
     <script>
-document.addEventListener("DOMContentLoaded", function () {
-
-    const menus = document.querySelectorAll(".menu-deroulant");
-
-    menus.forEach(function (menu) {
-
-        // Ouverture au passage de la souris
-        menu.addEventListener("mouseenter", function () {
-            menus.forEach(function (autreMenu) {
-                autreMenu.open = (autreMenu === menu);
-            });
-        });
-
-        // Fermeture lorsque la souris quitte la rubrique
-        menu.addEventListener("mouseleave", function () {
-            menu.open = false;
-        });
-
-        // Fermeture des autres menus lorsqu'un menu est ouvert
-        menu.addEventListener("toggle", function () {
-            if (menu.open) {
-                menus.forEach(function (autreMenu) {
-                    if (autreMenu !== menu) {
-                        autreMenu.open = false;
+        document.addEventListener("DOMContentLoaded", function () {
+            const menus = document.querySelectorAll(".menu-deroulant");
+            menus.forEach(function (menu) {
+                menu.addEventListener("mouseenter", function () {
+                    menus.forEach(function (autreMenu) {
+                        autreMenu.open = (autreMenu === menu);
+                    });
+                });
+                menu.addEventListener("mouseleave", function () {
+                    menu.open = false;
+                });
+                menu.addEventListener("toggle", function () {
+                    if (menu.open) {
+                        menus.forEach(function (autreMenu) {
+                            if (autreMenu !== menu) autreMenu.open = false;
+                        });
                     }
                 });
-            }
+            });
         });
-
-    });
-
-});
-</script>
-
+    </script>
+</head>
 <body>
-
-         <!-- EN-TÊTE : TITRE ET TEXTE  -->
-
     <header class="entete-site">
+        <div class="presentation-site">
+            <h1>Elles en Ligne</h1>
+            <p>S'informer, se protéger et trouver de l'aide face aux cyberviolences.</p>
+        </div>
+        <nav class="navigation-principale" aria-label="Navigation principale">
+            <a href="index.html" class="bouton-accueil" aria-label="Retour à l'accueil" title="Accueil">
+                <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m3 10 9-7 9 7"/>
+                    <path d="M5 9v12h14V9"/>
+                    <path d="M9 21v-7h6v7"/>
+                </svg>
+            </a>
+            <details class="menu-deroulant">
+                <summary>Trouver de l'aide</summary>
+                <ul>
+                    <li><a href="associations.html">Associations</a></li>
+                    <li><a href="ressources.html">Ressources</a></li>
+                </ul>
+            </details>
+            <details class="menu-deroulant">
+                <summary>Comprendre ses droits</summary>
+                <ul>
+                    <li><a href="droits.html">Comprendre ses droits</a></li>
+                    <li><a href="chronologie.html">Chronologie</a></li>
+                </ul>
+            </details>
+            <details class="menu-deroulant">
+                <summary>Se protéger et prévenir</summary>
+                <ul>
+                    <li><a href="prevention.html" aria-current="page">Prévention et protection</a></li>
+                </ul>
+            </details>
+            <details class="menu-deroulant">
+                <summary>Faire face aux violences</summary>
+                <ul>
+                    <li><a href="victimedeviolence.html">Victime de violences</a></li>
+                    <li><a href="demarchespoursignaler.html">Signaler les violences</a></li>
+                    <li><a href="violenceenligne.html">Violences en ligne</a></li>
+                </ul>
+            </details>
+        </nav>
+    </header>
 
-    <div class="presentation-site">
-        <h1>Femmes et cyberviolences</h1>
-        <p>S'informer, se protéger et trouver de l'aide en Île-de-France.</p>
-    </div>
-
-        
-    <!-- MENU PRINCIPAL -->
-    <nav class="navigation-principale" aria-label="Navigation principale">
-
-         <!-- BOUTON ACCUEIL AVEC LOGO MAISON -->
-    <a href="index.html"
-       class="bouton-accueil"
-       aria-label="Retour à l'accueil"
-       title="Accueil">
-
-        <svg xmlns="http://www.w3.org/2000/svg"
-             width="23"
-             height="23"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="1.8"
-             stroke-linecap="round"
-             stroke-linejoin="round"
-             aria-hidden="true">
-
-            <path d="m3 10 9-7 9 7"/>
-            <path d="M5 9v12h14V9"/>
-            <path d="M9 21v-7h6v7"/>
-
-        </svg>
-
-    </a>
-
-        <details class="menu-deroulant">
-            <summary>Trouver de l'aide</summary>
-            <ul>
-                <li><a href="associations.html">Associations</a></li>
-                <li><a href="ressources.html">Ressources</a></li>
-            </ul>
-        </details>
-
-        <details class="menu-deroulant">
-            <summary>Comprendre ses droits</summary>
-            <ul>
-                <li><a href="droits.html">Comprendre ses droits</a></li>
-                <li><a href="chronologie.html">Chronologie</a></li>
-            </ul>
-        </details>
-
-        <details class="menu-deroulant">
-            <summary>Se protéger et prévenir</summary>
-            <ul>
-                <li><a href="prevention.html">Prévention</a></li>
-                <li><a href="protegersescomptes.html">Protéger ses comptes</a></li>
-            </ul>
-        </details>
-
-        <details class="menu-deroulant">
-            <summary>Faire face aux violences</summary>
-            <ul>
-                <li><a href="victimedeviolence.html">Victime de violences</a></li>
-                <li><a href="demarchespoursignaler.html">Signaler les violences</a></li>
-                <li><a href="violenceenligne.html">Violences en ligne</a></li>
-            </ul>
-        </details>
-         </nav>
-</header>
-
-     <!-- CONTENU SPÉCIFIQUE À CETTE PAGE -->
     <main class="pages-contenu">
-    
-<body> 
-    <article>
-        <h1>Sécuriser ses comptes et ses appareils : protéger sa vie privée face aux violences en ligne</h1>
-        <p>Les outils numériques peuvent devenir des moyens de contrôle, d'intimidation et de surveillance. Sécuriser ses comptes et ses appareils permet de reprendre progressivement le contrôle de ses informations personnelles et de limiter les risques d'intrusion.Il est toutefois important de rappeler qu'aucune mesure technique ne garantit une protection absolue. 
-        <b>La sécurité numérique doit avant tout s'adapter à la situation de chaque personne et à son niveau de risque.</b></p>
-        <h2>1. Sécuriser ses comptes en ligne</h2>
-        <p>Les comptes de messagerie, les réseaux sociaux, les services de stockage de photos et les comptes associés au téléphone contiennent de nombreuses informations personnelles. Ils peuvent notamment permettre d'accéder à des conversations privées, des photographies, des contacts ou des données de localisation.</p>
-        <h3>Choisir des mots de passe solides et différents</h3>
-        <p>Un mot de passe constitue une première barrière contre les accès non autorisés. Quelques bonnes pratiques : 
-            <ul>
-                <li>Utiliser un mot de passe différent pour chaque compte important.</li>
-                <li>Choisir des mots de passe longs, difficiles à deviner et sans lien avec sa vie personnelle (date de naissance, prénom d'un proche, nom d'un animal, etc.).</li>
-                <li>Éviter les informations personnelles ou les combinaisons faciles à retrouver.</li>
-                    <li>Utiliser un gestionnaire de mots de passe pour créer et conserver des mots de passe uniques.</li>
-                    <li>Ne jamais communiquer ses mots de passe, même à une personne de confiance.</li> 
-            </ul>
-        </p>
-        <p>Si vous pensez qu'une personne connaît votre mot de passe, il peut être nécessaire de le modifier. Cependant, si cette personne surveille vos comptes ou vos appareils, un changement soudain peut attirer son attention. Il est alors préférable de réfléchir aux conséquences possibles avant d'agir.</p>
-        <h3>Activer la double activation</h3>
-        <p>La double authentification (également appelée authentification à deux facteurs ou 2FA) ajoute une étape de vérification lors de la connexion à un compte.En plus du mot de passe, un code ou une validation supplémentaire est demandé. Selon les services, cette vérification peut se faire par une application d'authentification, une clé de sécurité ou un SMS.</p>
-        <p>Dans la mesure du possible :
-        <ul>
-            <li>Privilégier une application d'authentification ou une clé de sécurité.</li>
-                <li>Vérifier que le numéro de téléphone et l'adresse électronique de récupération vous appartiennent.</li>
-                <li>Conserver les codes de secours dans un endroit sécurisé.</li>
-                <li>Ne jamais transmettre un code de validation reçu par SMS ou notification.</li>
-        </ul>
-        </p>
-        <p>Attention : si une personne a accès à votre téléphone ou à votre messagerie, elle peut parfois contourner cette protection.</p>
-        <h3>Vérifier les appareils et les connexions associés à ses comptes</h3>
-        <p>Certains services permettent de consulter la liste des appareils connectés et des sessions ouvertes. Prenez le temps de vérifier : 
-            <ul>
-                <li>Les téléphones, ordinateurs et tablettes associés à vos comptes.</li>
-                <li>Les connexions que vous ne reconnaissez pas.</li>
-                <li>Les adresses électroniques et numéros de récupération.</li>
-                <li>Les applications tierces autorisées à accéder à vos données.</li> 
-                <li>Les éventuelles règles de transfert automatique de vos courriels.</li>
-        </ul>
-        </p>
-        <p>Une connexion inconnue peut être un signe d'accès non autorisé, mais elle ne constitue pas à elle seule une preuve de surveillance. Avant de fermer une session ou de supprimer un accès, évaluez les risques éventuels si une personne est susceptible de remarquer ce changement.</p>
-        <h2>2. Protéger ses appareils numériques</h2>
-        <p>Un téléphone ou un ordinateur peut contenir des informations particulièrement sensibles : messages, photos, documents administratifs, coordonnées bancaires, historique de navigation ou localisation.</p>
-        <h3>Protéger l'accès à son téléphone et à son ordinateur</h3>
-        <p>
-            <ul>
-                <li>Utiliser un code de déverrouillage difficile à deviner.</li>
-                <li>Éviter les codes simples comme 0000, 1234 ou une date de naissance.</li> 
-                <li>Configurer le verrouillage automatique de l'écran.</li>
-                <li>Ne pas laisser ses appareils déverrouillés sans surveillance.</li> 
-                <li>Installer les mises à jour du système et des applications.</li>
-                <li>Télécharger les applications uniquement depuis les boutiques officielles ou les sites de leurs éditeurs.</li>
-                <li>Vérifier régulièrement les autorisations accordées aux applications.</li>
-            </ul>
-        </p>
-        <p>Si vous pensez que votre appareil est surveillé, évitez de réaliser immédiatement une réinitialisation ou de supprimer des applications suspectes : cela pourrait alerter la personne à l'origine de la surveillance ou faire disparaître des éléments utiles.</p>
-        <h3>Vérifier les autorisations des applications</h3>
-        <p>Certaines applications peuvent accéder au microphone, à l'appareil photo, aux contacts, aux photos ou à la localisation. Dans les paramètres de votre téléphone, examinez les autorisations accordées et demandez-vous si elles sont réellement nécessaires au fonctionnement des applications. Soyez particulièrement attentive aux accès : 
-            <ul>
-                <li>À la localisation, notamment en arrière-plan.</li> 
-                <li>Au microphone et à la caméra.</li> 
-                <li>Aux contacts et aux messages.</li>
-                <li>Aux photos et aux fichiers.</li>
-                <li>Aux notifications et aux données de santé, lorsqu'elles sont concernées.</li>
-            </ul>
-        </p>
-        <h3>Faire attention à la géolocalisation</h3>
-        <p>La localisation peut être partagée sans que l'on y pense : applications de cartographie, réseaux sociaux, albums photos, applications de rencontre ou comptes familiaux.Pensez à vérifier : 
-            <ul>
-                <li>Le partage de position avec vos contacts.</li> 
-                <li>Les autorisations de localisation des applications.</li>
-                <li>Les albums photos partagés.</li>
-                <li>Les publications qui indiquent votre présence dans un lieu précis.</li> 
-                <li>Les métadonnées de localisation éventuellement associées aux photos.</li>
-            </ul>
-        </p>
-        <p>Le partage de position peut aussi être activé depuis un compte Apple, Google ou un service familial. Il faut donc vérifier les paramètres de ces comptes, et pas uniquement ceux des réseaux sociaux.</p>
-        <h2>3. Régler les paramètres de confidentialité des réseaux sociaux</h2>
-        <p>Les réseaux sociaux permettent de partager des informations, des photographies et des moments de vie. Mais certaines données peuvent être utilisées pour identifier, localiser, contacter ou harceler une personne.Il est possible de renforcer la confidentialité de ses profils en adaptant les paramètres à ses besoins.</p>
-        <h3>Instagram</h3>
-        <p>PRIVATE_PERSON peut notamment :
-            <ul>
-                <li>Passer son compte en mode privé pour limiter l'accès aux publications aux abonnés acceptés.</li>
-                <li>Vérifier régulièrement sa liste d'abonnés et retirer les comptes inconnus.</li>
-                <li>Restreindre, bloquer ou signaler les comptes qui adoptent un comportement abusif.</li>
-                <li>Limiter les personnes autorisées à commenter les publications.</li>
-                <li>Contrôler qui peut vous identifier ou vous mentionner.</li>
-                <li>Limiter les messages privés provenant de personnes inconnues.</li>
-                <li>Désactiver ou limiter le statut d'activité.</li>
-                <li>Vérifier les paramètres de partage des stories.</li>
-                <li>Désactiver la synchronisation des contacts si elle n'est pas souhaitée.</li>
-            </ul>
-        </p>
-        <p>Un compte privé ne signifie pas que les contenus sont totalement protégés : une personne autorisée à consulter une publication peut toujours en faire une capture d'écran ou la partager.</p>
-        <h3>Facebook</h3>
-        <p>Les paramètres de confidentialité permettent notamment de :
-            <ul>
-                <li>Choisir qui peut consulter les futures publications.</li>
-                <li>Limiter la visibilité des anciennes publications.</li>
-                <li>Vérifier les informations visibles sur son profil.</li>
-                <li>Contrôler qui peut envoyer une invitation ou rechercher son profil.</li>
-                <li>Limiter les identifications et les publications sur son journal.</li>
-                <li>Vérifier les connexions actives et les appareils associés au compte.</li>
-                <li>Gérer les applications et sites connectés à Facebook.</li>
-                <li>Désactiver ou limiter le partage de sa localisation lorsque cette option est proposée.</li>
-            </ul>
-        </p>
-        <p>Il est également possible de bloquer un profil, de signaler un contenu ou de restreindre les interactions avec certaines personnes.</p>
-        <h3>TikTok</h3>
-        <p>Pour limiter l'exposition de son compte :
-            <ul>
-                <li>Activer le mode privé.</li>
-                <li>Choisir qui peut commenter les vidéos.</li>
-                <li>Limiter les messages directs aux personnes autorisées.</li>
-                <li>Contrôler les possibilités de téléchargement des vidéos.</li>
-                <li>Vérifier les paramètres de mention et d'identification.</li>
-                <li>Désactiver la synchronisation des contacts si nécessaire.</li>
-                <li>Vérifier les paramètres de personnalisation et de publicité.</li>
-            </ul>
-        </p>
-        <p>Il est important de garder à l'esprit qu'une vidéo publiée peut être enregistrée ou diffusée ailleurs, même si le compte est privé.</p>
-        <h3>Snapchat</h3>
-        <p>Plusieurs réglages permettent de limiter les interactions :
-            <ul>
-                <li>Choisir qui peut vous contacter.</li>
-                <li>Choisir qui peut consulter vos stories.</li>
-                <li>Vérifier les paramètres de Snap Map.</li>
-                <li>Activer le mode Fantôme pour ne pas partager sa position sur la carte.</li>
-                <li>Contrôler les personnes autorisées à voir sa localisation.</li>
-                <li>Vérifier les appareils et les sessions connectés au compte.</li>
-            </ul>
-        </p>
-        <p>La Snap Map mérite une attention particulière : le partage de position peut permettre à des personnes de connaître vos déplacements.</p>
-        <h3>Quelques réflexes communs à tous les réseaux sociaux</h3>
-        <p>Quel que soit le réseau utilisé :
-            <ul>
-                <li>Éviter de publier des informations permettant de retrouver son domicile, son lieu de travail ou ses habitudes.</li>
-                <li>Ne pas publier sa localisation en temps réel.</li>
-                <li>Vérifier régulièrement les abonnés et les contacts.</li>
-                <li>Contrôler les paramètres de confidentialité après chaque mise à jour importante.</li>
-                <li>Utiliser les fonctions de blocage, de restriction et de signalement.</li>
-                <li>Éviter de partager des informations personnelles avec des comptes inconnus.</li>
-                <li>Se méfier des liens et des messages qui demandent des informations confidentielles.</li>
-            </ul>
-        </p>
-        <p>Les intitulés et les emplacements des paramètres peuvent évoluer. Il est donc utile de consulter les centres d'aide officiels des plateformes pour retrouver les réglages à jour.</p>
-        <h2>4. Que faire si l'on pense être surveillée ou victime d'un piratage ?</h2>
-        <p>Si vous constatez des connexions inconnues, des messages envoyés sans votre accord, des modifications de paramètres ou des informations privées diffusées sans votre consentement, il est important de ne pas rester seul.e face à la situation.Quelques précautions peuvent être utiles :
-            <ul>
-                <li>Conserver des captures d'écran des messages, menaces et connexions suspectes, lorsque cela peut être fait sans danger.</li>
-                <li>Noter les dates, les heures et les événements observés.</li>
-                <li>Conserver les liens des publications ou des profils concernés.</li>
-                <li>Utiliser, si possible, un appareil auquel la personne susceptible de surveiller vos activités n'a pas accès pour chercher de l'aide.</li>
-                <li>Ne pas confronter directement l'auteur présumé si cela risque d'aggraver la situation.</li>
-                <li>Se faire accompagner avant de modifier les paramètres ou de supprimer des contenus susceptibles de constituer des preuves.</li>
-            </ul>
-        </p>
-        <p>Si vous pensez que votre téléphone est surveillé, utilisez un appareil plus sûr pour contacter une association ou un service spécialisé. La réinitialisation de l'appareil n'est pas systématiquement la meilleure première réponse.</p>
-        <h2>5. Ne pas rester seule face aux violences numériques</h2>
-        <p>Les violences en ligne ne sont jamais anodines. Elles peuvent avoir des conséquences sur la sécurité, la vie privée, la santé psychologique et la liberté de mouvement des personnes concernées.</p>
-        <p>Il est important de rappeler que la responsabilité des violences appartient à leur auteur, et non à la victime. Une personne n'est pas responsable du harcèlement qu'elle subit parce que son compte était public, qu'elle a partagé une photographie ou qu'elle n'a pas immédiatement modifié ses paramètres de confidentialité.</p>
-        <p>Demander de l'aide peut permettre d'évaluer les risques, de réfléchir à une stratégie de sécurisation adaptée et d'être accompagnée dans les démarches nécessaires.</p>
-        <p><b>En cas de danger immédiat, contactez les services d'urgence.</b>En France, le 17 ou le 112 permettent de joindre les secours. Le 114 est accessible notamment par SMS.</p>
-        <p>Pour les violences faites aux femmes, le 3919 propose une écoute et une orientation. Ce numéro n'est pas un numéro d'urgence.</p> 
-        <p>Les personnes victimes de cyberviolences peuvent également se rapprocher d'associations spécialisées dans l'accompagnement des femmes et la lutte contre les violences numériques, notamment en Île-de-France.</p>
-        <p><b>Se protéger ne signifie pas devoir tout gérer seule. La sécurité numérique est un droit, et l'accompagnement doit permettre à chacune de retrouver de la liberté et du pouvoir d'agir.</b></p>
+        <article>
+            <header class="introduction-page">
+                <h2>Se protéger des cyberviolences</h2>
+                <p>Les comptes en ligne, les téléphones et les réseaux sociaux peuvent être utilisés pour intimider, surveiller ou harceler une personne. Quelques réglages permettent de limiter les risques et de mieux protéger sa vie privée.</p>
+                <p><strong>La sécurité passe d'abord par votre situation personnelle :</strong> si vous pensez être surveillée par un conjoint, un ex-conjoint ou une autre personne, modifier soudainement vos accès peut l'alerter. Privilégiez un appareil sûr et demandez conseil avant d'agir.</p>
+            </header>
+
+            <!-- Sommaire cliquable : liens vers les sections de l'article -->
+            <nav aria-label="Sommaire de la prévention">
+                <h2>Sur cette page</h2>
+                <ol>
+                    <li><a href="#comptes">Protéger ses comptes</a></li>
+                    <li><a href="#attaques">Reconnaître les tentatives de piratage</a></li>
+                    <li><a href="#appareils">Sécuriser ses appareils et sa localisation</a></li>
+                    <li><a href="#reseaux">Régler ses réseaux sociaux</a></li>
+                    <li><a href="#associations">Protéger les comptes associatifs</a></li>
+                    <li><a href="#reagir">Réagir en cas de piratage ou de surveillance</a></li>
+                    <li><a href="#accompagnement">Trouver de l'aide</a></li>
+                    <li><a href="#sources">Sources et vérification</a></li>
+                </ol>
+            </nav>
+
+            <section id="comptes">
+                <h2>1. Protéger ses comptes en ligne</h2>
+                <p>La messagerie, les réseaux sociaux et les espaces de stockage peuvent contenir des conversations privées, des photographies et des informations personnelles. Sécuriser ces comptes réduit les risques d'accès non autorisé.</p>
+
+                <h3>Choisir des mots de passe solides</h3>
+                <ul>
+                    <li>Choisissez un mot de passe long et différent pour chaque compte important.</li>
+                    <li>Évitez les informations faciles à deviner : prénom, date de naissance ou nom d'une association.</li>
+                    <li>Utilisez, si possible, un gestionnaire de mots de passe.</li>
+                    <li>Ne communiquez jamais vos identifiants, même à une personne qui prétend représenter un service officiel.</li>
+                </ul>
+                <p>Si un site subit une fuite de données, un mot de passe unique limite le risque de piratage de vos autres comptes.</p>
+
+                <h3>Activer la double authentification</h3>
+                <p>La double authentification, ou 2FA, ajoute une vérification lors de la connexion : application d'authentification, clé de sécurité ou parfois SMS.</p>
+                <ol>
+                    <li>Ouvrez les paramètres du compte, puis la rubrique « Sécurité » ou « Connexion ».</li>
+                    <li>Recherchez « Authentification à deux facteurs » ou « Validation en deux étapes ».</li>
+                    <li>Choisissez une méthode de vérification. Si elle est disponible, privilégiez une application d'authentification ou une clé de sécurité.</li>
+                    <li>Conservez vos codes de récupération dans un endroit sûr.</li>
+                </ol>
+                <p><strong>Ne validez jamais une demande de connexion que vous n'avez pas initiée.</strong> Une double authentification ne protège pas totalement si une autre personne contrôle déjà votre téléphone ou votre messagerie.</p>
+
+                <h3>Vérifier les sessions et les accès</h3>
+                <ul>
+                    <li>Consultez les appareils connectés et les sessions ouvertes.</li>
+                    <li>Vérifiez les adresses e-mail et les numéros utilisés pour récupérer les comptes.</li>
+                    <li>Contrôlez les applications tierces autorisées.</li>
+                    <li>Dans votre messagerie, recherchez d'éventuelles règles de transfert automatique inconnues.</li>
+                </ul>
+                <p>Une connexion inconnue est un signal à examiner, mais ne prouve pas à elle seule une surveillance. Si vous êtes menacée ou surveillée, évaluez les risques avant de déconnecter un appareil.</p>
+            </section>
+
+            <section id="attaques">
+                <h2>2. Reconnaître les tentatives de piratage</h2>
+                <p>La protection des comptes passe aussi par la reconnaissance des méthodes employées pour obtenir des identifiants ou des codes de connexion.</p>
+
+                <h3>Hameçonnage (phishing)</h3>
+                <p>Un faux e-mail ou SMS imite une plateforme connue et vous invite à ouvrir un lien ou à communiquer votre mot de passe. Vérifiez l'adresse réelle du site avant de saisir vos identifiants et méfiez-vous des pièces jointes inattendues.</p>
+
+                <h3>Manipulation psychologique</h3>
+                <p>Une personne se fait passer pour un proche, un membre d'association ou une assistance technique et joue sur l'urgence ou la peur pour vous faire révéler un code. Prenez le temps de vérifier son identité par un autre moyen.</p>
+
+                <h3>Détournement du numéro de téléphone</h3>
+                <p>Le « SIM swapping » consiste à tenter de prendre le contrôle d'un numéro afin de recevoir certains SMS de connexion. C'est l'une des raisons pour lesquelles une clé de sécurité ou une application d'authentification peut être préférable au SMS.</p>
+
+                <h3>Logiciels espions et notifications répétées</h3>
+                <p>Un logiciel malveillant peut récupérer des informations sur un appareil. Des demandes répétées de validation peuvent aussi pousser une personne à accepter une connexion qu'elle n'a pas demandée.</p>
+
+                <p><strong>À retenir :</strong> ne transmettez jamais un code temporaire, refusez les demandes de connexion inconnues et ouvrez directement le site ou l'application officielle plutôt que de passer par un lien suspect.</p>
+            </section>
+
+            <section id="appareils">
+                <h2>3. Sécuriser ses appareils et sa localisation</h2>
+
+                <h3>Protéger son téléphone et son ordinateur</h3>
+                <ul>
+                    <li>Utilisez un code de déverrouillage difficile à deviner et activez le verrouillage automatique.</li>
+                    <li>Installez les mises à jour de sécurité du système et des applications.</li>
+                    <li>Téléchargez les applications depuis des sources reconnues.</li>
+                    <li>Ne laissez pas vos appareils déverrouillés sans surveillance.</li>
+                </ul>
+
+                <h3>Contrôler les autorisations</h3>
+                <p>Dans les réglages du téléphone, vérifiez quelles applications ont accès à la localisation, au microphone, à la caméra, aux contacts, aux photos et aux fichiers. Limitez les autorisations qui ne sont pas nécessaires.</p>
+
+                <h3>Faire attention au partage de position</h3>
+                <ul>
+                    <li>Vérifiez les personnes avec lesquelles votre localisation est partagée.</li>
+                    <li>Contrôlez les comptes Apple, Google et les services familiaux, en plus des réseaux sociaux.</li>
+                    <li>Évitez de publier vos déplacements en temps réel.</li>
+                    <li>Prêtez attention aux lieux visibles dans vos photos ou leurs métadonnées.</li>
+                </ul>
+                <p><strong>En cas de suspicion de surveillance :</strong> évitez de réinitialiser immédiatement le téléphone ou de supprimer une application suspecte. Cela pourrait alerter la personne qui surveille l'appareil ou faire disparaître des preuves. Demandez conseil depuis un appareil auquel elle n'a pas accès.</p>
+            </section>
+
+            <section id="reseaux">
+                <h2>4. Régler la confidentialité de ses réseaux sociaux</h2>
+                <p>Les plateformes proposent des réglages pour limiter les contacts indésirables, les identifications et le partage d'informations personnelles. Le nom des menus peut changer : consultez les centres d'aide officiels si vous ne retrouvez pas une option.</p>
+
+                <h3>Instagram</h3>
+                <ul>
+                    <li>Passer le compte en mode privé et vérifier les abonnés.</li>
+                    <li>Limiter les commentaires, mentions, identifications et messages provenant d'inconnus.</li>
+                    <li>Vérifier le partage des stories, le statut d'activité et la synchronisation des contacts.</li>
+                    <li>Utiliser les fonctions de restriction, blocage ou signalement si nécessaire.</li>
+                </ul>
+
+                <h3>Facebook</h3>
+                <ul>
+                    <li>Choisir qui peut voir les nouvelles et anciennes publications.</li>
+                    <li>Limiter les informations personnelles affichées sur le profil et les possibilités d'identification.</li>
+                    <li>Contrôler les invitations, les sessions ouvertes et les applications connectées.</li>
+                </ul>
+
+                <h3>TikTok</h3>
+                <ul>
+                    <li>Adapter le mode privé, les commentaires et les messages directs.</li>
+                    <li>Vérifier les options de téléchargement, de mention et de synchronisation des contacts.</li>
+                    <li>Examiner les réglages de personnalisation et de publicité.</li>
+                </ul>
+
+                <h3>Snapchat</h3>
+                <ul>
+                    <li>Choisir qui peut vous contacter et consulter vos stories.</li>
+                    <li>Vérifier les réglages de Snap Map et, si nécessaire, activer le mode Fantôme.</li>
+                    <li>Contrôler les personnes autorisées à voir votre position et les appareils connectés.</li>
+                </ul>
+
+                <p><strong>Quel que soit le réseau :</strong> vérifiez régulièrement vos contacts et vos paramètres. Un compte privé ne garantit pas la confidentialité absolue : des publications peuvent être enregistrées ou repartagées.</p>
+            </section>
+
+            <section id="associations">
+                <h2>5. Protéger les comptes des associations</h2>
+                <p>Pour les associations qui accompagnent des femmes victimes de violences, la compromission d'un compte peut aussi exposer des personnes aidées, des bénévoles et des témoignages confidentiels.</p>
+                <p>Un accès non autorisé peut notamment permettre d'usurper l'identité de l'association, de publier des messages à sa place ou de consulter des échanges privés.</p>
+                <ul>
+                    <li>Réserver les accès aux personnes qui en ont réellement besoin.</li>
+                    <li>Utiliser des mots de passe individuels et la double authentification pour les comptes importants.</li>
+                    <li>Retirer les accès des anciennes administratrices et des anciens bénévoles.</li>
+                    <li>Prévoir des sauvegardes et une procédure de récupération des comptes.</li>
+                    <li>Être particulièrement attentif aux messages demandant des identifiants ou aux connexions inhabituelles.</li>
+                </ul>
+            </section>
+
+            <section id="reagir">
+                <h2>6. Que faire en cas de piratage ou de surveillance ?</h2>
+
+                <h3>Si un compte a été piraté</h3>
+                <p>Si vous constatez des messages envoyés sans votre accord, des publications inconnues ou une connexion suspecte, et que vous pouvez agir sans vous mettre en danger :</p>
+                <ol>
+                    <li>Depuis un appareil de confiance, modifiez le mot de passe du compte concerné et de tout compte utilisant le même mot de passe.</li>
+                    <li>Fermez les sessions inconnues et vérifiez les coordonnées de récupération du compte.</li>
+                    <li>Activez ou rétablissez la double authentification.</li>
+                    <li>Conservez les preuves utiles : captures d'écran, messages, liens et dates.</li>
+                    <li>Signalez le piratage à la plateforme et prévenez vos contacts si des messages frauduleux ont pu leur être envoyés.</li>
+                </ol>
+                <p>Si vous ne pouvez plus accéder au compte, utilisez la procédure officielle de récupération de la plateforme.</p>
+
+                <h3>Si vous pensez être surveillée par une personne de votre entourage</h3>
+                <p>La priorité n'est pas forcément de modifier immédiatement les paramètres. Une personne qui surveille vos comptes ou vos appareils peut remarquer les changements et réagir.</p>
+                <ul>
+                    <li>Essayez de rechercher de l'aide depuis un appareil plus sûr.</li>
+                    <li>Conservez des éléments de preuve uniquement si cela ne vous expose pas à davantage de risques.</li>
+                    <li>Évitez de confronter directement la personne si cela peut aggraver la situation.</li>
+                    <li>Contactez une association ou un service spécialisé avant des modifications sensibles.</li>
+                </ul>
+                <p>Un piratage classique et une situation de cybersurveillance dans un contexte de violences ne demandent pas toujours la même réaction.</p>
+            </section>
+
+            <section id="accompagnement">
+                <h2>7. Trouver de l'aide</h2>
+                <p>Les cyberviolences peuvent avoir des conséquences sur la vie privée et la sécurité. Il est possible de se faire accompagner pour évaluer la situation et choisir les démarches adaptées.</p>
+                <ul>
+                    <li><strong>Danger immédiat :</strong> <a href="tel:17">17</a> ou <a href="tel:112">112</a>.</li>
+                    <li><strong>Urgence par écrit :</strong> <a href="https://www.info.urgence114.fr/">114</a>, notamment accessible par SMS.</li>
+                    <li><strong>Écoute et orientation pour les femmes victimes de violences :</strong> <a href="tel:3919">3919</a> (ce n'est pas un numéro d'urgence).</li>
+                </ul>
+                <p><a href="associations.html">Trouver une association dans notre répertoire en Île-de-France</a>.</p>
+                <p><a href="victimedeviolence.html">Lire les démarches à envisager lorsqu'on est victime de violences</a>.</p>
+            </section>
+
+            <section id="sources">
+                <h2>Sources et vérification</h2>
+                <p>Cette page rassemble et réorganise les conseils précédemment publiés dans « Prévention » et « Protéger ses comptes ». Les explications ont été regroupées pour éviter les répétitions. Elles ont été rapprochées des ressources institutionnelles suivantes :</p>
+                <ul>
+                    <li><a href="https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/piratage-de-compte">Cybermalveillance.gouv.fr — Piratage de compte : que faire ?</a></li>
+                    <li><a href="https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/hameconnage-phishing">Cybermalveillance.gouv.fr — Hameçonnage</a></li>
+                    <li><a href="https://www.cnil.fr/fr/securite-utilisez-lauthentification-multifacteur-pour-vos-comptes-en-ligne">CNIL — Authentification multifacteur</a></li>
+                    <li><a href="https://arretonslesviolences.gouv.fr/">Arrêtons les violences — Informations et orientation</a></li>
+                </ul>
+                <p>Les réglages des plateformes peuvent changer : consultez leur documentation officielle pour connaître les étapes à jour.</p>
+            </section>
         </article>
-    
-   <footer id="pied-de-page">
-    <p>© 2026 - Projet universitaire — Femmes et cyberviolences.</p>
-    <p><a href="mentions-legales.html">Mentions légales</a></p>
-    <p><a href="confidentialite.html">Politique de confidentialité</a> </p>
-        <p><a href="contacts.html">Nous contacter</a></p>
-         <!-- Mentions légales et licence de réutilisation à compléter. -->
-</footer>
+    </main>
+
+    <!-- Footer provisoire : son harmonisation sur toutes les pages interviendra ensuite. -->
+    <footer id="pied-de-page">
+        <p>© 2026 - Elles en Ligne - Projet universitaire.</p>
+        <p><a href="mentions-legales.html">Mentions légales</a></p>
+        <p><a href="confidentialite.html">Politique de confidentialité</a></p>
+        <p>
+            <a href="mailto:Narjis.Nouri@etu.univ-paris1.fr,Ann-Jessica.Dunston-Jeyakumar@etu.univ-paris1.fr?subject=Contact%20-%20Elles%20en%20Ligne&amp;body=Bonjour%20Narjis%20et%20Jessica%2C%0A%0A">Nous contacter</a>
+        </p>
+        <p>Contenus originaux : <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" rel="license">CC BY 4.0</a>. Les ressources extérieures conservent leurs propres licences.</p>
+    </footer>
 </body>
 </html>
