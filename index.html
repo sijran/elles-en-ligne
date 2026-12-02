@@ -10,8 +10,9 @@
 
     <title>Elles en Ligne - Femmes et cyberviolences</title>
 
-    <!-- Feuille de style actuelle du site -->
+    <!-- Feuilles de style communes -->
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="bandeau-urgence.css">
 
     <!-- Styles réservés à la page d'accueil -->
     <style>
@@ -410,7 +411,7 @@
         </p>
 
         <p>
-            <a href="confidentialite.html">
+            <a href="mentions-legales.html#confidentialite">
                 Politique de confidentialité
             </a>
         </p>
@@ -430,6 +431,110 @@
 
     </footer>
 
+    <!-- BANDEAU D'AIDE FIXE : informations utiles, sans JavaScript. -->
+    <aside class="bandeau-urgence" aria-label="Numéros d'aide et sortie rapide">
+
+        <!-- Présentation horizontale sur ordinateur. -->
+        <div class="bandeau-urgence-ordinateur">
+
+            <div class="bandeau-urgence-danger">
+                <strong class="bandeau-urgence-titre">
+                    En cas de danger immédiat
+                </strong>
+
+                <span class="bandeau-urgence-numero">
+                    <a href="tel:17">17</a> /
+                    <a href="tel:112">112</a>
+                </span>
+
+                <span class="bandeau-urgence-detail">
+                    Police et secours ·
+                    <a href="https://www.info.urgence114.fr/">
+                        114 par SMS
+                    </a>
+                    si vous ne pouvez pas parler
+                </span>
+            </div>
+
+            <div class="bandeau-urgence-contact">
+                <span class="bandeau-urgence-numero">
+                    <a href="tel:3919">3919</a>
+                </span>
+                <span>
+                    Écoute et orientation pour les femmes victimes de violences
+                </span>
+            </div>
+
+            <div class="bandeau-urgence-contact">
+                <span class="bandeau-urgence-numero">
+                    <a href="tel:3018">3018</a>
+                </span>
+                <span>
+                    Harcèlement et violences numériques,
+                    notamment chez les jeunes
+                </span>
+            </div>
+
+            <a class="bandeau-urgence-quitter"
+               href="https://www.google.fr/"
+               title="Quitter le site (cela n'efface pas l'historique de navigation)">
+                Quitter le site
+            </a>
+        </div>
+
+        <!-- Version compacte sur téléphone -->
+        <div class="bandeau-urgence-telephone">
+
+            <details class="bandeau-urgence-details">
+                <summary>Besoin d'aide ? Numéros utiles</summary>
+
+                <div class="bandeau-urgence-mobile-contenu">
+                    <p>
+                        <strong>
+                            Urgence :
+                            <a href="tel:17">17</a> ou
+                            <a href="tel:112">112</a>
+                        </strong>
+                        Police et secours.
+                        <a href="https://www.info.urgence114.fr/">
+                            114 par SMS
+                        </a>
+                        si vous ne pouvez pas parler.
+                    </p>
+
+                    <p>
+                        <strong>
+                            <a href="tel:3919">3919</a>
+                            — Violences Femmes Info
+                        </strong>
+                        Écoute et orientation ;
+                        ce n'est pas un numéro d'urgence.
+                    </p>
+
+                    <p>
+                        <strong>
+                            <a href="tel:3018">3018</a>
+                            — Violences numériques
+                        </strong>
+                        Aide contre le harcèlement et les violences numériques,
+                        notamment pour les jeunes.
+                    </p>
+
+                    <p>
+                        Le bouton « Quitter » n'efface pas l'historique.
+                    </p>
+                </div>
+            </details>
+
+            <a class="bandeau-urgence-quitter"
+               href="https://www.google.fr/"
+               title="Quitter le site (cela n'efface pas l'historique de navigation)">
+                Quitter
+            </a>
+
+        </div>
+
+    </aside>
+
 </body>
 </html>
-
