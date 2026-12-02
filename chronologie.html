@@ -6,14 +6,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Chronologie des droits des femmes en France, des revendications de 1791 à l'inscription de l'IVG dans la Constitution.">
-    <title>Chronologie des droits des femmes - Femmes et cyberviolences</title>
+    <title>Chronologie des droits des femmes - Elles en Ligne</title>
 
-    <!-- Feuille de style actuelle du site -->
+    <!-- Feuille de style commune -->
     <link rel="stylesheet" href="style.css">
 
-    <!-- CSS de la frise, adapté du modèle MDBootstrap -->
+    <!-- Styles spécifiques à la frise : conservés -->
     <style>
-        /* Ligne verticale de la chronologie */
         #reperes .main-timeline-2 {
             position: relative;
             list-style: none;
@@ -32,7 +31,6 @@
             transform: translateX(-50%);
         }
 
-        /* Emplacement de chaque événement */
         #reperes .timeline-2 {
             position: relative;
             width: 50%;
@@ -40,7 +38,6 @@
             list-style: none;
         }
 
-        /* Cercles sur la ligne */
         #reperes .timeline-2::after {
             content: "";
             position: absolute;
@@ -55,7 +52,6 @@
             z-index: 2;
         }
 
-        /* Alternance gauche et droite */
         #reperes .left-2 {
             left: 0;
             padding: 0 40px 28px 0;
@@ -71,7 +67,6 @@
             right: auto;
         }
 
-        /* Petites flèches reliant les cartes à la ligne */
         #reperes .timeline-2::before {
             content: "";
             position: absolute;
@@ -95,7 +90,6 @@
             border-right: 10px solid white;
         }
 
-        /* Cartes des événements */
         #reperes .frise-card {
             background: #fff;
             border: 1px solid var(--lilas-moyen, #CDBBDD);
@@ -104,7 +98,6 @@
             box-shadow: 0 6px 20px rgba(40, 19, 74, .11);
         }
 
-        /* Images et crédits */
         #reperes .frise-image {
             margin: 0;
         }
@@ -126,7 +119,6 @@
             background: var(--ivoire, #FFFCFA);
         }
 
-        /* Textes des cartes */
         #reperes .frise-corps {
             padding: 20px;
         }
@@ -153,7 +145,6 @@
             margin: 0 0 12px;
         }
 
-        /* Sources historiques dépliables */
         #reperes .frise-sources {
             margin-top: 12px;
             border-top: 1px solid var(--lilas, #EAE1F2);
@@ -216,7 +207,6 @@
             }
         }
 
-        /* Léger effet au survol */
         @media (prefers-reduced-motion: no-preference) {
             #reperes .frise-card {
                 transition: transform .2s ease, box-shadow .2s ease;
@@ -229,47 +219,51 @@
         }
     </style>
 
-    <!-- Fonctionnement existant du menu déroulant -->
+    <!-- JavaScript existant : gestion des menus uniquement -->
     <script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const menus = document.querySelectorAll(".menu-deroulant");
+        document.addEventListener("DOMContentLoaded", function () {
+            const menus = document.querySelectorAll(".menu-deroulant");
 
-        menus.forEach(function (menu) {
-            menu.addEventListener("mouseenter", function () {
-                menus.forEach(function (autreMenu) {
-                    autreMenu.open = (autreMenu === menu);
+            menus.forEach(function (menu) {
+                menu.addEventListener("mouseenter", function () {
+                    menus.forEach(function (autreMenu) {
+                        autreMenu.open = (autreMenu === menu);
+                    });
+                });
+
+                menu.addEventListener("mouseleave", function () {
+                    menu.open = false;
+                });
+
+                menu.addEventListener("toggle", function () {
+                    if (menu.open) {
+                        menus.forEach(function (autreMenu) {
+                            if (autreMenu !== menu) {
+                                autreMenu.open = false;
+                            }
+                        });
+                    }
                 });
             });
-
-            menu.addEventListener("mouseleave", function () {
-                menu.open = false;
-            });
-
-            menu.addEventListener("toggle", function () {
-                if (menu.open) {
-                    menus.forEach(function (autreMenu) {
-                        if (autreMenu !== menu) {
-                            autreMenu.open = false;
-                        }
-                    });
-                }
-            });
         });
-    });
     </script>
 </head>
 
 <body>
 
-    <!-- EN-TÊTE DU SITE -->
+    <!-- EN-TÊTE COMMUN -->
     <header class="entete-site">
         <div class="presentation-site">
-            <h1>Femmes et cyberviolences</h1>
-            <p>S'informer, se protéger et trouver de l'aide en Île-de-France.</p>
+            <h1>Elles en Ligne</h1>
+            <p>
+                S'informer, se protéger et trouver de l'aide
+                en Île-de-France.
+            </p>
         </div>
 
-        <!-- MENU PRINCIPAL -->
-        <nav class="navigation-principale" aria-label="Navigation principale">
+        <!-- MENU PRINCIPAL HARMONISÉ -->
+        <nav class="navigation-principale"
+             aria-label="Navigation principale">
 
             <a href="index.html"
                class="bouton-accueil"
@@ -304,7 +298,8 @@
                 <ul>
                     <li><a href="droits.html">Comprendre ses droits</a></li>
                     <li>
-                        <a href="chronologie.html" aria-current="page">
+                        <a href="chronologie.html"
+                           aria-current="page">
                             Chronologie
                         </a>
                     </li>
@@ -314,28 +309,34 @@
             <details class="menu-deroulant">
                 <summary>Se protéger et prévenir</summary>
                 <ul>
-                    <li><a href="prevention.html">Prévention</a></li>
-                    <li><a href="protegersescomptes.html">Protéger ses comptes</a></li>
+                    <li>
+                        <a href="prevention.html">
+                            Prévention et protection
+                        </a>
+                    </li>
                 </ul>
             </details>
 
             <details class="menu-deroulant">
                 <summary>Faire face aux violences</summary>
                 <ul>
-                    <li><a href="victimedeviolence.html">Victime de violences</a></li>
-                    <li><a href="demarchespoursignaler.html">Signaler les violences</a></li>
-                    <li><a href="violenceenligne.html">Violences en ligne</a></li>
+                    <li>
+                        <a href="victimedeviolence.html">
+                            Victime de violences
+                        </a>
+                    </li>
                 </ul>
             </details>
+
         </nav>
     </header>
 
-    <!-- CONTENU DE LA PAGE -->
+    <!-- CONTENU PRINCIPAL -->
     <main class="pages-contenu">
         <article>
 
             <!-- INTRODUCTION -->
-            <div class="introduction-page">
+            <header class="introduction-page">
                 <h2>Chronologie des droits des femmes en France</h2>
 
                 <p>
@@ -350,7 +351,7 @@
                     Un événement historique ne signifie pas que toutes
                     les inégalités ont disparu à cette date.
                 </p>
-            </div>
+            </header>
 
             <!-- SOMMAIRE -->
             <nav aria-label="Sommaire de la chronologie">
@@ -363,7 +364,7 @@
                 </ul>
             </nav>
 
-            <!-- FRISE CHRONOLOGIQUE -->
+            <!-- FRISE CHRONOLOGIQUE CONSERVÉE -->
             <section id="reperes">
                 <h2>Les grandes dates</h2>
 
@@ -1006,13 +1007,42 @@
         </article>
     </main>
 
-    <!-- PIED DE PAGE -->
+    <!-- PIED DE PAGE COMMUN -->
     <footer id="pied-de-page">
-        <p>© 2026 - Projet universitaire - Femmes et cyberviolences.</p>
-        <p><a href="mentions-legales.html">Mentions légales</a></p>
-        <p><a href="confidentialite.html">Politique de confidentialité</a></p>
-        <p><a href="contacts.html">Nous contacter</a></p>
-        <!-- Licence de réutilisation du site à compléter -->
+
+        <p>
+            © 2026 - Elles en Ligne - Projet universitaire
+            de Narjis Nouri et Ann Jessica Dunston.
+        </p>
+
+        <p>
+            <a href="mentions-legales.html">
+                Mentions légales
+            </a>
+        </p>
+
+        <p>
+            <a href="confidentialite.html">
+                Politique de confidentialité
+            </a>
+        </p>
+
+        <p>
+            <a href="mailto:Narjis.Nouri@etu.univ-paris1.fr,Ann-Jessica.Dunston-Jeyakumar@etu.univ-paris1.fr?subject=Contact%20-%20Elles%20en%20Ligne&amp;body=Bonjour%20Narjis%20et%20Jessica%2C%0A%0A">
+                Nous contacter
+            </a>
+        </p>
+
+        <p>
+            Contenus originaux :
+            <a href="https://creativecommons.org/licenses/by/4.0/deed.fr"
+               rel="license">
+                CC BY 4.0
+            </a>.
+            Les ressources extérieures
+            conservent leurs propres licences.
+        </p>
+
     </footer>
 
 </body>
