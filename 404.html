@@ -1,16 +1,333 @@
+
 <!DOCTYPE html>
+<html lang="fr">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>404 - Page introuvable</title>
-  
-<!-- Lien vers la feuille de style CSS -->
-<link rel="stylesheet" href="style.css">
-  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Page introuvable sur Elles en Ligne. Retournez à l'accueil ou consultez notre répertoire d'associations d'aide aux femmes.">
+
+    <title>404 - Page introuvable - Elles en Ligne</title>
+
+    <!-- Chemin depuis la racine du projet GitHub Pages :
+         il fonctionne même si l'URL demandée est incorrecte. -->
+    <link rel="stylesheet" href="/elles-en-ligne/style.css">
+
+    <!-- Présentation spécifique à la page d'erreur -->
+    <style>
+        main.pages-contenu article > section#message-404 {
+            padding: clamp(30px, 5vw, 65px) 20px;
+            margin: 0;
+            text-align: center;
+            background: #F8F3FA;
+            border: 1px solid var(--bordure, #E3D8EA);
+            border-radius: 18px;
+        }
+
+        #message-404 .numero-erreur {
+            margin: 0 0 10px;
+            color: var(--violet, #593776);
+            font-size: clamp(4.5rem, 13vw, 7rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.05em;
+            text-align: center;
+        }
+
+        #message-404 h2 {
+            margin: 0 0 20px;
+            color: var(--violet-encre, #28134A);
+            text-align: center;
+        }
+
+        #message-404 p {
+            max-width: 650px;
+            margin: 0 auto 17px;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .actions-404 {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 30px;
+        }
+
+        .actions-404 a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 48px;
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-decoration: none;
+            text-align: center;
+            transition: background-color 0.2s ease;
+        }
+
+        .actions-404 .bouton-principal {
+            background: var(--violet-encre, #28134A);
+            color: #FFFFFF;
+        }
+
+        .actions-404 .bouton-principal:hover {
+            background: var(--violet, #593776);
+            color: #FFFFFF;
+        }
+
+        .actions-404 .bouton-secondaire {
+            background: #FFFFFF;
+            color: var(--violet-encre, #28134A);
+            border: 2px solid var(--violet, #593776);
+        }
+
+        .actions-404 .bouton-secondaire:hover {
+            background: var(--lilas, #EAE1F2);
+        }
+
+        @media (max-width: 500px) {
+            .actions-404 {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .actions-404 a {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .actions-404 a {
+                transition: none;
+            }
+        }
+    </style>
+
+    <!-- Même fonctionnement des menus que sur les autres pages -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const menus = document.querySelectorAll(".menu-deroulant");
+
+            menus.forEach(function (menu) {
+
+                menu.addEventListener("mouseenter", function () {
+                    menus.forEach(function (autreMenu) {
+                        autreMenu.open = (autreMenu === menu);
+                    });
+                });
+
+                menu.addEventListener("mouseleave", function () {
+                    menu.open = false;
+                });
+
+                menu.addEventListener("toggle", function () {
+                    if (menu.open) {
+                        menus.forEach(function (autreMenu) {
+                            if (autreMenu !== menu) {
+                                autreMenu.open = false;
+                            }
+                        });
+                    }
+                });
+            });
+        });
+    </script>
 </head>
+
 <body>
-  <h1>404</h1>
-  <p>Page introuvable.</p>
-  <a href="/">Retour à l'accueil</a>
+
+    <!-- EN-TÊTE COMMUN -->
+    <header class="entete-site">
+
+        <div class="presentation-site">
+            <h1>Elles en Ligne</h1>
+
+            <p>
+                S'informer, se protéger et trouver de l'aide
+                en Île-de-France.
+            </p>
+        </div>
+
+        <!-- MENU PRINCIPAL -->
+        <nav class="navigation-principale"
+             aria-label="Navigation principale">
+
+            <!-- Retour à l'accueil -->
+            <a href="/elles-en-ligne/index.html"
+               class="bouton-accueil"
+               aria-label="Retour à l'accueil"
+               title="Accueil">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="23"
+                     height="23"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="m3 10 9-7 9 7"/>
+                    <path d="M5 9v12h14V9"/>
+                    <path d="M9 21v-7h6v7"/>
+                </svg>
+            </a>
+
+            <details class="menu-deroulant">
+                <summary>Trouver de l'aide</summary>
+
+                <ul>
+                    <li>
+                        <a href="/elles-en-ligne/associations.html">
+                            Associations
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/elles-en-ligne/ressources.html">
+                            Ressources
+                        </a>
+                    </li>
+                </ul>
+            </details>
+
+            <details class="menu-deroulant">
+                <summary>Comprendre ses droits</summary>
+
+                <ul>
+                    <li>
+                        <a href="/elles-en-ligne/droits.html">
+                            Comprendre ses droits
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/elles-en-ligne/chronologie.html">
+                            Chronologie
+                        </a>
+                    </li>
+                </ul>
+            </details>
+
+            <details class="menu-deroulant">
+                <summary>Se protéger et prévenir</summary>
+
+                <ul>
+                    <li>
+                        <a href="/elles-en-ligne/prevention.html">
+                            Prévention et protection
+                        </a>
+                    </li>
+                </ul>
+            </details>
+
+            <details class="menu-deroulant">
+                <summary>Faire face aux violences</summary>
+
+                <ul>
+                    <li>
+                        <a href="/elles-en-ligne/victimedeviolence.html">
+                            Victime de violences
+                        </a>
+                    </li>
+                </ul>
+            </details>
+
+        </nav>
+
+    </header>
+
+    <!-- CONTENU PRINCIPAL DE LA PAGE 404 -->
+    <main class="pages-contenu">
+
+        <article>
+
+            <section id="message-404"
+                     aria-labelledby="titre-erreur">
+
+                <p class="numero-erreur">404</p>
+
+                <h2 id="titre-erreur">
+                    Oups, cette page est introuvable !
+                </h2>
+
+                <p>
+                    La page que vous recherchez n'existe pas
+                    ou a peut-être été déplacée.
+                </p>
+
+                <p>
+                    Pas d'inquiétude, vous pouvez retourner
+                    à l'accueil ou retrouver directement
+                    notre répertoire d'associations d'aide
+                    aux femmes en Île-de-France.
+                </p>
+
+                <!-- Liens pour retrouver les ressources principales -->
+                <div class="actions-404">
+
+                    <a href="/elles-en-ligne/index.html"
+                       class="bouton-principal">
+                        Retour à l'accueil
+                    </a>
+
+                    <a href="/elles-en-ligne/associations.html"
+                       class="bouton-secondaire">
+                        Trouver une association
+                    </a>
+
+                </div>
+
+            </section>
+
+        </article>
+
+    </main>
+
+    <!-- PIED DE PAGE COMMUN -->
+    <footer id="pied-de-page">
+
+        <p>
+            © 2026 - Elles en Ligne - Projet universitaire
+            de Narjis Nouri et Ann Jessica Dunston.
+        </p>
+
+        <p>
+            <a href="/elles-en-ligne/mentions-legales.html">
+                Mentions légales
+            </a>
+        </p>
+
+        <p>
+            <a href="/elles-en-ligne/mentions-legales.html#confidentialite">
+                Politique de confidentialité
+            </a>
+        </p>
+
+        <p>
+            <a href="mailto:Narjis.Nouri@etu.univ-paris1.fr,Ann-Jessica.Dunston-Jeyakumar@etu.univ-paris1.fr?subject=Contact%20-%20Elles%20en%20Ligne&amp;body=Bonjour%20Narjis%20et%20Jessica%2C%0A%0A">
+                Nous contacter
+            </a>
+        </p>
+
+        <p>
+            Contenus originaux :
+            <a href="https://creativecommons.org/licenses/by/4.0/deed.fr"
+               rel="license">
+                CC BY 4.0
+            </a>.
+            Les ressources extérieures
+            conservent leurs propres licences.
+        </p>
+
+    </footer>
+
 </body>
 </html>
