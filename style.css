@@ -741,11 +741,11 @@ body > footer#pied-de-page p {
         border-radius: 12px;
     }
 
-    main article > nav {
-        padding: 17px;
-        margin: 18px 0 26px;
-        border-radius: 12px;
-    }
+   main article > nav:not(.sommaire-page) {
+    padding: 17px;
+    margin: 18px 0 26px;
+    border-radius: 12px;
+}
 
     main.pages-contenu article > section {
         padding-top: 22px;
