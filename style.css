@@ -11,7 +11,7 @@
    pour éviter la connexion du navigateur aux serveurs Google. Si ça rend trop mal, je m'en occuperai - Narjis */
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
 
-/* 2. PALETTE ET MOTIF SILHOUETTES LIBRES
+/* 2. PALETTE ET MOTIF MAINS SOLIDAIRES
    Motif SVG intégré au CSS : aucun fichier image supplémentaire. */
 :root {
     --violet: #593776;
@@ -26,10 +26,8 @@
     --bordure: #E3D8EA;
     --ombre: 0 12px 35px rgba(40, 19, 74, 0.10);
 
-    /* Silhouettes féminines, profils et symboles de liberté */
-    --fleurs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg opacity='.30'%3E%3C!-- Profil féminin 1 --%3E%3Cpath d='M25 92 C12 78 17 53 34 44 C49 35 70 42 76 58 C81 70 75 82 66 88 C61 92 62 99 68 103 L79 109 C67 117 54 119 42 114 C30 109 25 101 25 92Z' fill='%23593776'/%3E%3Cpath d='M31 51 C39 35 63 35 75 52 C81 63 78 78 68 84' fill='none' stroke='%23FFFFFF' stroke-width='2'/%3E%3C!-- Chevelure --%3E%3Cpath d='M20 88 C8 72 14 43 34 36 C53 27 79 42 81 62 C67 51 59 49 48 52 C39 54 32 67 31 79Z' fill='%2328134A'/%3E%3C!-- Profil féminin 2 --%3E%3Cpath d='M155 175 C143 159 149 137 165 130 C180 123 198 131 203 146 C207 158 199 167 190 172 C186 175 188 182 194 186 L205 192 C191 200 174 200 163 192 C158 188 155 182 155 175Z' fill='%23945677'/%3E%3Cpath d='M154 153 C149 132 165 119 183 122 C199 124 211 140 207 157 C199 142 191 139 179 139 C168 139 161 147 154 153Z' fill='%23593776'/%3E%3C!-- Cheveux ondulés --%3E%3Cpath d='M151 159 C139 143 149 119 166 116 C183 108 207 120 211 141 C198 129 186 128 175 134 C165 139 162 150 151 159Z' fill='%23593776'/%3E%3C!-- Courbes de liberté --%3E%3Cpath d='M94 26 C111 44 111 64 94 79 C78 94 78 112 96 128' fill='none' stroke='%23945677' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M112 20 C130 38 130 60 113 76 C97 91 98 110 116 126' fill='none' stroke='%23CDBBDD' stroke-width='3' stroke-linecap='round'/%3E%3C!-- Symboles féministes --%3E%3Ccircle cx='205' cy='48' r='12' fill='none' stroke='%23593776' stroke-width='3'/%3E%3Cpath d='M205 60 V81 M195 72 H215' stroke='%23593776' stroke-width='3' stroke-linecap='round'/%3E%3C!-- Étoiles --%3E%3Cpath d='M117 157 L121 166 L130 170 L121 174 L117 183 L113 174 L104 170 L113 166Z' fill='%23945677'/%3E%3Ccircle cx='48' cy='177' r='4' fill='%23CDBBDD'/%3E%3Ccircle cx='88' cy='204' r='3' fill='%23F5E7ED'/%3E%3Ccircle cx='224' cy='207' r='4' fill='%23945677'/%3E%3C!-- Petites courbes décoratives --%3E%3Cpath d='M24 205 Q38 188 52 205 Q66 222 80 205' fill='none' stroke='%23CDBBDD' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M172 222 Q185 206 198 222' fill='none' stroke='%23945677' stroke-width='2.5' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
-}
-
+    /* Mains solidaires : entraide, union et sororité */
+    --fleurs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg opacity='.30' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Main gauche --%3E%3Cpath d='M28 103 C23 96 24 83 30 77 C35 72 42 75 44 83 L48 96 L48 61 C48 52 60 51 62 61 L64 91 L67 56 C68 47 80 49 81 58 L82 91 L87 65 C89 56 101 60 101 69
 /* 3. BASE DU DOCUMENT */
 *, *::before, *::after {
     box-sizing: border-box;
