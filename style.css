@@ -362,42 +362,75 @@ main.pages-contenu .introduction-page {
     border: 0;
 }
 
-
 /* ===========================================================
    SOMMAIRE DES PAGES — Identité visuelle Elles en ligne
    =========================================================== */
-
-main article > nav.sommaire-page {
+.sommaire-page {
+    display: block;
     margin: 30px 0 40px;
     padding: 28px 32px;
 
-    background-color: var(--violet-encre);
+    background: var(--violet-encre);
     border: 1px solid var(--violet);
     border-radius: 16px;
-
     box-shadow: var(--ombre);
 }
 
-/* Titre du sommaire */
-main article > nav.sommaire-page h2 {
+/* Titre */
+.sommaire-page h2 {
     margin: 0 0 20px;
     color: var(--ivoire);
     font-size: 1.4rem;
     font-weight: 700;
 }
 
-/* Liste des rubriques */
-main article > nav.sommaire-page ol {
+/* Liste */
+.sommaire-page ol {
     margin: 0;
     padding-left: 25px;
 }
 
-/* Éléments de la liste */
-main article > nav.sommaire-page li {
+/* Rubriques */
+.sommaire-page li {
     margin-bottom: 12px;
     padding-left: 5px;
     color: var(--rose-poudre);
     line-height: 1.6;
+}
+
+.sommaire-page li:last-child {
+    margin-bottom: 0;
+}
+
+/* Numéros */
+.sommaire-page li::marker {
+    color: var(--rose-poudre);
+    font-weight: 700;
+}
+
+/* Liens */
+.sommaire-page a,
+.sommaire-page a:visited {
+    color: var(--lilas);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.sommaire-page a:hover {
+    color: var(--rose-poudre);
+    text-decoration: underline;
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+    .sommaire-page {
+        padding: 22px 20px;
+        margin: 22px 0 28px;
+    }
+
+    .sommaire-page h2 {
+        font-size: 1.25rem;
+    }
 }
 
 /* Numérotation */
