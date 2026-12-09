@@ -4,16 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta name="description"
           content="Glossaire des cyberviolences, sources officielles et références bibliographiques sur les droits des femmes et la sécurité en ligne.">
 
+    <meta name="author"
+          content="Narjis Nouri, Ann Jessica Dunston">
+
+    <meta name="keywords"
+          content="glossaire, cyberviolences, cyberharcèlement, sitographie, bibliographie, Zotero">
+
     <title>Ressources documentaires - Elles en Ligne</title>
 
-    <!-- Feuille de style commune à toutes les pages -->
     <link rel="stylesheet" href="style.css">
 
-    <!-- Mise en forme propre au glossaire :
-         les définitions sont regroupées dans des encadrés espacés. -->
     <style>
         .glossaire-liste {
             display: grid;
@@ -41,12 +45,38 @@
             line-height: 1.8;
         }
 
+        .index-glossaire ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .index-glossaire a {
+            display: inline-block;
+            padding: 8px 12px;
+            border: 1px solid var(--bordure, #E3D8EA);
+            border-radius: 8px;
+            background-color: #F8F3FA;
+            text-decoration: none;
+        }
+
+        .index-glossaire a:hover,
+        .index-glossaire a:focus-visible {
+            text-decoration: underline;
+            background-color: var(--lilas, #EAE1F2);
+        }
+
+        .glossaire-entree dt[id] {
+            scroll-margin-top: 20px;
+        }
+
         .glossaire-entree dd strong {
             color: var(--violet-encre, #28134A);
             font-weight: 600;
         }
 
-        /* Espacement des références documentaires */
         #sitographie li,
         #bibliographie li {
             margin-bottom: 12px;
@@ -54,7 +84,6 @@
             border-bottom: 1px solid var(--bordure, #E3D8EA);
         }
 
-        /* Adaptation aux écrans de téléphone */
         @media (max-width: 650px) {
             .glossaire-liste {
                 gap: 12px;
@@ -66,7 +95,6 @@
         }
     </style>
 
-    <!-- Script existant pour le fonctionnement des menus -->
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             const menus = document.querySelectorAll(".menu-deroulant");
@@ -108,7 +136,6 @@
             </p>
         </div>
 
-        <!-- MENU PRINCIPAL HARMONISÉ -->
         <nav class="navigation-principale"
              aria-label="Navigation principale">
 
@@ -127,6 +154,7 @@
                      stroke-linecap="round"
                      stroke-linejoin="round"
                      aria-hidden="true">
+
                     <path d="m3 10 9-7 9 7"/>
                     <path d="M5 9v12h14V9"/>
                     <path d="M9 21v-7h6v7"/>
@@ -212,10 +240,18 @@
                 <h2>Sur cette page</h2>
 
                 <ol>
-                    <li><a href="#glossaire">Glossaire</a></li>
-                    <li><a href="#sitographie">Sitographie</a></li>
-                    <li><a href="#bibliographie">Bibliographie</a></li>
-                    <li><a href="#methode">Méthode et vérification</a></li>
+                    <li>
+                        <a href="#glossaire">Glossaire</a>
+                    </li>
+                    <li>
+                        <a href="#sitographie">Sitographie</a>
+                    </li>
+                    <li>
+                        <a href="#bibliographie">Bibliographie</a>
+                    </li>
+                    <li>
+                        <a href="#methode">Méthode et vérification</a>
+                    </li>
                 </ol>
             </nav>
 
@@ -231,9 +267,72 @@
                     <a href="droits.html">page sur les droits</a>.
                 </p>
 
-                <!-- La liste de définitions utilise dl, dt et dd.
-                     Chaque terme et sa définition sont regroupés
-                     dans un div pour faciliter leur présentation. -->
+                <!-- INDEX DES DÉFINITIONS -->
+                <nav class="index-glossaire"
+                     aria-label="Index des définitions">
+
+                    <h3>Accès rapide aux définitions</h3>
+
+                    <ul>
+                        <li>
+                            <a href="#cyberviolence">
+                                Cyberviolence
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#cyberharcelement">
+                                Cyberharcèlement
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#image-intime">
+                                Images intimes
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#usurpation">
+                                Usurpation d'identité
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#donnee">
+                                Donnée personnelle
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#confidentialite">
+                                Confidentialité
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#authentification">
+                                Double authentification
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#preuve">
+                                Preuve numérique
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#signalement">
+                                Signalement
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#plainte">
+                                Plainte
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#dereferencement">
+                                Déréférencement
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- DÉFINITIONS -->
                 <dl class="glossaire-liste">
 
                     <div class="glossaire-entree">
@@ -405,6 +504,23 @@
                         Cybermalveillance.gouv.fr
                     </a>.
                 </p>
+
+                <!-- CITATION -->
+                <blockquote cite="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006419288">
+                    <p>
+                        « Chacun a droit au respect de sa vie privée. »
+                    </p>
+                </blockquote>
+
+                <p>
+                    Article 9 du Code civil —
+                    <cite>
+                        <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006419288">
+                            Légifrance
+                        </a>
+                    </cite>.
+                </p>
+
             </section>
 
             <!-- SITOGRAPHIE -->
@@ -472,7 +588,6 @@
             <!-- BIBLIOGRAPHIE -->
             <section id="bibliographie">
                 <h2>Bibliographie : documents de référence</h2>
-            
 
                 <ol>
                     <li id="ref-cnil">
@@ -534,11 +649,6 @@
                     </li>
                 </ol>
 
-                <!-- Jessica : intégrer ici les notices définitives
-                     exportées de Zotero.
-                     Vérifier les auteurs, titres, dates et liens
-                     avant la publication finale. -->
-
                 <p>
                     Pour consulter la méthode employée :
                     <a href="https://www.zotero.org/support/dev/exposing_metadata/coins">
@@ -572,7 +682,6 @@
                         Distinguer les sources consultées
                         des textes rédigés par l'équipe.
                     </li>
-
                 </ul>
 
                 <p>
