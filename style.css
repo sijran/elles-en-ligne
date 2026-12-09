@@ -362,32 +362,86 @@ main.pages-contenu .introduction-page {
     border: 0;
 }
 
-/* Sommaires : <nav> indépendant du menu principal. */
-main article > nav {
-    margin: 24px 0 35px;
-    padding: 23px 27px;
-    border: 1px solid var(--bordure);
+
+/* ===========================================================
+   SOMMAIRE DES PAGES — Identité visuelle Elles en ligne
+   =========================================================== */
+
+main article > nav.sommaire-page {
+    margin: 30px 0 40px;
+    padding: 28px 32px;
+
+    background-color: var(--violet-encre);
+    border: 1px solid var(--violet);
     border-radius: 16px;
-    background: #F5EDF8;
+
+    box-shadow: var(--ombre);
 }
 
-main article > nav h2 {
-    font-size: 1.25rem;
-    margin-bottom: 12px;
+/* Titre du sommaire */
+main article > nav.sommaire-page h2 {
+    margin: 0 0 20px;
+    color: var(--ivoire);
+    font-size: 1.4rem;
+    font-weight: 700;
 }
 
-main article > nav ol,
-main article > nav ul {
+/* Liste des rubriques */
+main article > nav.sommaire-page ol {
     margin: 0;
-    padding-left: 23px;
+    padding-left: 25px;
 }
 
-main article > nav li {
-    margin-bottom: 6px;
+/* Éléments de la liste */
+main article > nav.sommaire-page li {
+    margin-bottom: 12px;
+    padding-left: 5px;
+    color: var(--rose-poudre);
+    line-height: 1.6;
 }
 
-main article > nav li:last-child {
+/* Numérotation */
+main article > nav.sommaire-page li::marker {
+    color: var(--rose-poudre);
+    font-weight: 700;
+}
+
+/* Liens du sommaire */
+main article > nav.sommaire-page a,
+main article > nav.sommaire-page a:visited {
+    color: var(--lilas);
+    font-weight: 500;
+    text-decoration: none;
+    text-underline-offset: 4px;
+    transition: color 0.2s ease;
+}
+
+/* Survol */
+main article > nav.sommaire-page a:hover {
+    color: var(--rose-poudre);
+    text-decoration: underline;
+}
+
+/* Dernier élément */
+main article > nav.sommaire-page li:last-child {
     margin-bottom: 0;
+}
+
+/* Adaptation mobile */
+@media (max-width: 650px) {
+    main article > nav.sommaire-page {
+        padding: 22px 20px;
+        margin: 22px 0 28px;
+        border-radius: 13px;
+    }
+
+    main article > nav.sommaire-page h2 {
+        font-size: 1.25rem;
+    }
+
+    main article > nav.sommaire-page li {
+        margin-bottom: 13px;
+    }
 }
 
 /* 8. LIENS : soulignés pour être distingués des titres. */
