@@ -730,87 +730,10 @@ body > footer#pied-de-page p {
     }
 }
 
+
 /* ===========================================================
    16. BOUTON RETOUR EN HAUT DE PAGE
    =========================================================== */
-
-#backToTop {
-    position: fixed;
-    right: 25px;
-    bottom: 25px;
-    z-index: 100;
-
-    margin: 0;
-    padding: 0;
-}
-
-#backToTop a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-
-    width: 52px;
-    height: 52px;
-
-    background-color: var(--violet-encre);
-    color: var(--blanc);
-
-    border: 2px solid var(--blanc);
-    border-radius: 50%;
-
-    box-shadow: var(--ombre);
-    text-decoration: none;
-
-    transition: background-color 0.2s ease,
-                transform 0.2s ease;
-}
-
-#backToTop a:hover {
-    background-color: var(--rose-accent);
-    color: var(--blanc);
-    transform: translateY(-4px);
-}
-
-#backToTop i {
-    font-size: 24px;
-}
-
-/* Masquer le texte visuellement, mais le conserver
-   pour les technologies d'assistance. */
-#backToTop .ds44-icoTxtWrapper {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-}
-
-/* Adaptation mobile */
-@media (max-width: 650px) {
-    #backToTop {
-        right: 15px;
-        bottom: 15px;
-    }
-
-    #backToTop a {
-        width: 46px;
-        height: 46px;
-    }
-}
-
-/* Respect des préférences de réduction des animations */
-@media (prefers-reduced-motion: reduce) {
-    #backToTop a {
-        transition: none;
-    }
-}
-
-/* Bouton retour en haut de page */
 
 #backToTop {
     position: fixed;
@@ -831,16 +754,19 @@ body > footer#pied-de-page p {
     background-color: var(--violet-encre);
     color: var(--blanc);
 
-    border-radius: 30px;
     border: 1px solid var(--violet-encre);
+    border-radius: 30px;
 
-    font-weight: 700;
-    text-decoration: none;
     box-shadow: var(--ombre);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
 
-    transition: background-color 0.2s ease;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
 }
 
+/* Flèche vers le haut */
 #backToTop a span:first-child {
     font-size: 25px;
     line-height: 1;
@@ -849,15 +775,23 @@ body > footer#pied-de-page p {
 #backToTop a:hover {
     background-color: var(--rose-accent);
     color: var(--blanc);
+    transform: translateY(-3px);
 }
 
+/* Adaptation mobile */
 @media (max-width: 650px) {
     #backToTop {
         right: 12px;
         bottom: 12px;
     }
+
+    #backToTop a {
+        padding: 10px 14px;
+        font-size: 0.8rem;
+    }
 }
 
+/* Accessibilité */
 @media (prefers-reduced-motion: reduce) {
     #backToTop a {
         transition: none;
