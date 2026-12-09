@@ -744,18 +744,16 @@ body > footer#pied-de-page p {
 }
 
 #backToTop a {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 12px 18px;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
     background-color: var(--violet-encre);
-    color: var(--blanc);
     border: 1px solid var(--violet-encre);
-    border-radius: 30px;
+    border-radius: 50%;
     box-shadow: var(--ombre);
     text-decoration: none;
-    font-weight: 700;
-    font-size: 0.9rem;
     transition: background-color 0.2s ease,
                 transform 0.2s ease;
 }
@@ -765,7 +763,7 @@ body > footer#pied-de-page p {
     border: solid var(--blanc);
     border-width: 0 2px 2px 0;
     display: inline-block;
-    padding: 4px;
+    padding: 5px;
 }
 
 /* Orientation vers le haut */
@@ -774,9 +772,9 @@ body > footer#pied-de-page p {
     -webkit-transform: rotate(-135deg);
 }
 
+/* Effet au survol */
 #backToTop a:hover {
     background-color: var(--rose-accent);
-    color: var(--blanc);
     transform: translateY(-3px);
 }
 
@@ -785,11 +783,6 @@ body > footer#pied-de-page p {
     #backToTop {
         right: 12px;
         bottom: 12px;
-    }
-
-    #backToTop a {
-        padding: 10px 14px;
-        font-size: 0.8rem;
     }
 }
 
