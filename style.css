@@ -809,3 +809,57 @@ body > footer#pied-de-page p {
         transition: none;
     }
 }
+
+/* Bouton retour en haut de page */
+
+#backToTop {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 100;
+    margin: 0;
+}
+
+#backToTop a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 12px 18px;
+
+    background-color: var(--violet-encre);
+    color: var(--blanc);
+
+    border-radius: 30px;
+    border: 1px solid var(--violet-encre);
+
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: var(--ombre);
+
+    transition: background-color 0.2s ease;
+}
+
+#backToTop a span:first-child {
+    font-size: 25px;
+    line-height: 1;
+}
+
+#backToTop a:hover {
+    background-color: var(--rose-accent);
+    color: var(--blanc);
+}
+
+@media (max-width: 650px) {
+    #backToTop {
+        right: 12px;
+        bottom: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #backToTop a {
+        transition: none;
+    }
+}
