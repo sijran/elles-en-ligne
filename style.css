@@ -11,6 +11,7 @@
    pour éviter la connexion du navigateur aux serveurs Google. Si ça rend trop mal, je m'en occuperai - Narjis */
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
 
+
 /* 2. PALETTE ET MOTIF MAINS SOLIDAIRES
    Motif SVG intégré au CSS : aucun fichier image supplémentaire. */
 :root {
@@ -27,8 +28,10 @@
     --ombre: 0 12px 35px rgba(40, 19, 74, 0.10);
 
     /* Mains solidaires : entraide, union et sororité */
-    --fleurs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg opacity='.30' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Main gauche --%3E%3Cpath d='M28 103 C23 96 24 83 30 77 C35 72 42 75 44 83 L48 96 L48 61 C48 52 60 51 62 61 L64 91 L67 56 C68 47 80 49 81 58 L82 91 L87 65 C89 56 101 60 101 69
-/* 3. BASE DU DOCUMENT */
+    --fleurs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg opacity='.30' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Main gauche --%3E%3Cpath d='M28 103 C23 96 24 83 30 77 C35 72 42 75 44 83 L48 96 L48 61 C48 52 60 51 62 61 L64 91 L67 56 C68 47 80 49 81 58 L82 91 L87 65 C89 56 101 60 101 69 L99 103 C110 91 120 91 124 99 C128 107 116 118 108 126 L91 149 C82 161 63 161 52 150 L31 129 C22 120 21 111 28 103Z' fill='%23CDBBDD' stroke='%23593776' stroke-width='2'/%3E%3C!-- Main droite --%3E%3Cpath d='M192 103 C197 96 196 83 190 77 C185 72 178 75 176 83 L172 96 L172 61 C172 52 160 51 158 61 L156 91 L153 56 C152 47 140 49 139 58 L138 91 L133 65 C131 56 119 60 119 69 L121 103 C110 91 100 91 96 99 C92 107 104 118 112 126 L129 149 C138 161 157 161 168 150 L189 129 C198 120 199 111 192 103Z' fill='%23F5E7ED' stroke='%23945677' stroke-width='2'/%3E%3C!-- Union des mains --%3E%3Cpath d='M91 125 Q110 139 129 125' stroke='%2328134A' stroke-width='3'/%3E%3C!-- Petits signes de solidarité --%3E%3Cpath d='M110 27 C104 18 90 23 94 33 C97 40 110 48 110 48 C110 48 123 40 126 33 C130 23 116 18 110 27Z' fill='%23945677' stroke='none'/%3E%3Cpath d='M33 183 Q45 170 57 183 Q69 196 81 183' stroke='%23593776' stroke-width='2.5'/%3E%3Cpath d='M139 183 Q151 170 163 183 Q175 196 187 183' stroke='%23945677' stroke-width='2.5'/%3E%3Cpath d='M110 174 L114 183 L123 187 L114 191 L110 200 L106 191 L97 187 L106 183Z' fill='%23CDBBDD' stroke='none'/%3E%3Ccircle cx='36' cy='38' r='4' fill='%23CDBBDD' stroke='none'/%3E%3Ccircle cx='185' cy='43' r='4' fill='%23945677' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+       /* 3. BASE DU DOCUMENT */
 *, *::before, *::after {
     box-sizing: border-box;
 }
